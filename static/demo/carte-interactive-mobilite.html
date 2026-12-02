@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte interactive [EXEMPLE] — Corridors de mobilités douces & polarités</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body, #map { height: 100%; margin: 0; background: #121212; font-family: system-ui, sans-serif; }
+    .map-badge {
+      position: absolute; top: 12px; left: 54px; z-index: 900;
+      background: rgba(18, 18, 18, 0.9); color: #fff;
+      border: 1px solid rgba(34, 211, 238, 0.4); border-radius: 999px;
+      padding: 6px 14px; font-size: 12px; backdrop-filter: blur(8px);
+    }
+    .map-badge span { color: #22d3ee; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="map-badge"><span>CARTE INTERACTIVE [EXEMPLE]</span> — Carte interactive [EXEMPLE] — Corridors de mobilités douces & polarités</div>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([47.2184, -1.5536], 13);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    }).addTo(map);
+    
+        const corridor = [[47.235, -1.585], [47.224, -1.565], [47.216, -1.552], [47.206, -1.535], [47.198, -1.515]];
+        L.polyline(corridor, { color: "#22d3ee", weight: 5, opacity: 0.9 })
+          .bindPopup("<strong>Corridor structurant vélo [Exemple]</strong><br/>Liaison inter-quartiers 6,4 km")
+          .addTo(map);
+        const nodes = [
+          { pos: [47.224, -1.565], label: "Pôle d'échange Nord [Exemple]" },
+          { pos: [47.216, -1.552], label: "Centralité urbaine [Exemple]" },
+          { pos: [47.206, -1.535], label: "Quartier en renouvellement [Exemple]" }
+        ];
+        nodes.forEach(n => {
+          L.circleMarker(n.pos, { radius: 8, color: "#22d3ee", fillColor: "#121212", fillOpacity: 1, weight: 3 })
+            .bindPopup(`<strong>${n.label}</strong><br/><em>Point d'analyse de démonstration</em>`)
+            .addTo(map);
+        });
+        
+  </script>
+</body>
+</html>

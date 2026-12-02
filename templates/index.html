@@ -1,0 +1,631 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if portfolio.profile.demo_notice %}
+<div class="demo-banner">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="demo-pill">Mode démonstration</span>
+    <span>{{ portfolio.profile.demo_notice }}</span>
+  </div>
+  <a href="/admin" class="btn-pill btn-pill-dark" style="padding:6px 14px;font-size:11px;">Personnaliser dans /admin</a>
+</div>
+{% endif %}
+
+<!-- ==================== 1. ACCUEIL / HERO ==================== -->
+<section id="accueil" class="section-block">
+  <div class="hero-card">
+    <div class="hero-visual">
+      <div class="hero-portrait-frame">
+        <img src="{{ portfolio.profile.hero_image_url or portfolio.profile.avatar_url or '/static/demo/portrait-demo.png' }}" alt="Portrait {{ portfolio.profile.full_name }}" />
+        <div class="hero-coord-tag">
+          <span>SIG · URBANISME</span>
+          <span>ATLAS PORTFOLIO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-meta-row">
+        {% if portfolio.profile.availability_badge %}
+        <span class="status-badge"><span class="status-dot"></span> {{ portfolio.profile.availability_badge }}</span>
+        {% endif %}
+        {% if portfolio.profile.location %}
+        <span class="location-chip">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ portfolio.profile.location }}
+        </span>
+        {% endif %}
+      </div>
+
+      <h1 class="hero-name">{{ portfolio.profile.full_name }}</h1>
+      <p class="hero-expertise">{{ portfolio.profile.expertise }}</p>
+      <p class="hero-intro">{{ portfolio.profile.hero_intro }}</p>
+
+      <div class="hero-actions">
+        <a href="#projets" class="btn-pill btn-pill-primary">Découvrir mes projets</a>
+        {% if portfolio.profile.cv_url %}
+        <a href="{{ portfolio.profile.cv_url }}" download class="btn-pill btn-pill-dark">{{ portfolio.profile.cv_label or "Télécharger mon CV" }}</a>
+        {% endif %}
+        <div class="social-row">
+          {% for social in portfolio.profile.socials %}
+          <a href="{{ social.url }}" target="_blank" rel="noopener" class="circle-icon-btn" title="{{ social.label }}" aria-label="{{ social.label }}">
+            {% if social.icon == 'linkedin' %}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            {% elif social.icon == 'mail' %}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            {% else %}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            {% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. À PROPOS & CHIFFRES CLÉS ==================== -->
+<section id="apropos" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">02 · À PROPOS & REPÈRES</p>
+      <h2 class="section-title">Démarche & repères</h2>
+    </div>
+  </div>
+
+  <div class="about-editorial">
+    <h3 class="about-headline">{{ portfolio.profile.about_headline }}</h3>
+    <p class="about-body">{{ portfolio.profile.about_body }}</p>
+  </div>
+
+  <div class="stats-grid">
+    {% for kf in portfolio.key_figures %}
+    <article class="stat-card">
+      <div class="stat-value">
+        <span class="stat-accent">{{ kf.value }}</span>
+        {% if kf.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+      </div>
+      <div class="stat-label">{{ kf.label }}</div>
+      {% if kf.detail %}<p class="stat-detail">{{ kf.detail }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==================== 3. PROJETS ==================== -->
+<section id="projets" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">03 · BIBLIOTHÈQUE DE PROJETS</p>
+      <h2 class="section-title">Travaux d'urbanisme, SIG & recherche</h2>
+      <p class="section-subtitle">Explorez chaque réalisation avec sa problématique, son territoire d'étude, ses cartes et documents associés.</p>
+    </div>
+  </div>
+
+  <!-- Vitrine Projets à la une -->
+  {% if featured_projects %}
+  <div class="showcase-card" aria-label="Projets mis en avant">
+    {% for fp in featured_projects %}
+    <div class="showcase-slide {% if loop.first %}active{% endif %}" data-slide-index="{{ loop.index0 }}">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tag-chip cyan">Projet à la une</span>
+          <span class="tag-chip">{{ fp.project_nature }}</span>
+          {% if fp.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+        </div>
+        <h3 style="font-size:22px;font-weight:800;margin:0;line-height:1.25;">{{ fp.title }}</h3>
+        <p style="font-size:14px;color:var(--text-secondary);margin:0;line-height:1.6;">{{ fp.summary }}</p>
+        <div style="font-size:12.5px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
+          {% if fp.territory %}<span><strong>Territoire :</strong> {{ fp.territory }}</span>{% endif %}
+          {% if fp.period %}<span><strong>Période :</strong> {{ fp.period }}</span>{% endif %}
+        </div>
+        <div style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/projets/{{ fp.slug }}" class="btn-pill btn-pill-primary">Découvrir le projet</a>
+        </div>
+      </div>
+      <div class="showcase-media">
+        <img src="{{ fp.cover_image or '/static/demo/cover-littoral.png' }}" alt="{{ fp.title }}" />
+      </div>
+    </div>
+    {% endfor %}
+
+    {% if featured_projects|length > 1 %}
+    <div class="showcase-controls">
+      <div class="showcase-dots">
+        {% for fp in featured_projects %}
+        <button type="button" class="showcase-dot {% if loop.first %}active{% endif %}" data-slide-dot="{{ loop.index0 }}" aria-label="Projet {{ loop.index }}"></button>
+        {% endfor %}
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" id="showcasePrev" class="btn-circle-dark" aria-label="Projet précédent">←</button>
+        <button type="button" id="showcaseNext" class="btn-circle-action" style="width:40px;height:40px;" aria-label="Projet suivant">→</button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Barre recherche & filtres catégories -->
+  <div class="filter-toolbar">
+    <div class="search-pill-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="projectSearchInput" class="search-pill-input" placeholder="Rechercher un projet par mot-clé, territoire, outil..." aria-label="Rechercher un projet" />
+    </div>
+
+    <div class="filter-pills" id="projectCategoryFilters" role="tablist" aria-label="Filtrer les projets par catégorie">
+      <button type="button" class="filter-pill active" data-project-filter="all">Tous les projets</button>
+      {% for cat in portfolio.project_categories %}
+      <button type="button" class="filter-pill" data-project-filter="{{ cat }}">{{ cat }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Grille de projets -->
+  <div class="cards-grid-3" id="projectsGrid">
+    {% for proj in projects %}
+    {% set cats_joined = (proj.categories or [proj.category]) | join('|') %}
+    {% set kw_joined = proj.keywords | join(' ') %}
+    <article
+      class="portfolio-card project-card"
+      data-categories="{{ cats_joined }}"
+      data-search="{{ (proj.title ~ ' ' ~ proj.subtitle ~ ' ' ~ proj.summary ~ ' ' ~ proj.territory ~ ' ' ~ proj.category ~ ' ' ~ kw_joined) | lower }}"
+    >
+      <div class="card-cover">
+        <img src="{{ proj.cover_image or '/static/demo/cover-littoral.png' }}" alt="{{ proj.title }}" loading="lazy" />
+        <span class="card-cover-badge">{{ proj.category }}</span>
+        <a href="/projets/{{ proj.slug }}" class="btn-circle-action card-cover-action" aria-label="Ouvrir {{ proj.title }}" title="Découvrir le projet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>{{ proj.period or proj.project_nature }}</span>
+          {% if proj.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+        </div>
+        <h3 class="card-title">{{ proj.title }}</h3>
+        <p class="card-desc">{{ proj.summary }}</p>
+        <div class="tag-row">
+          {% for kw in proj.keywords[:4] %}
+          <span class="tag-chip">{{ kw }}</span>
+          {% endfor %}
+        </div>
+        <div class="card-footer-actions">
+          <a href="/projets/{{ proj.slug }}" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
+          {% if proj.interactive_map_url %}
+          <button
+            type="button"
+            class="tag-chip cyan"
+            style="border:none;cursor:pointer;"
+            data-modal-type="iframe"
+            data-modal-title="{{ proj.title }}"
+            data-modal-badge="CARTE INTERACTIVE"
+            data-modal-src="{{ proj.interactive_map_url }}"
+          >Carte interactive</button>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div id="projectsEmptyState" class="empty-state" style="display:none;">
+    Aucun projet ne correspond à votre recherche ou au filtre sélectionné.
+  </div>
+</section>
+
+<!-- ==================== 4. CARTOGRAPHIE ET SIG ==================== -->
+<section id="cartographie" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">04 · ATLAS CARTOGRAPHIQUE & SIG</p>
+      <h2 class="section-title">Cartographie et SIG</h2>
+      <p class="section-subtitle">Cartes statiques haute lisibilité (PNG, JPG, PDF) et cartes web interactives (QGIS2Web, HTML, Leaflet, Mapbox).</p>
+    </div>
+  </div>
+
+  <div class="filter-pills" id="mapFilters">
+    <button type="button" class="filter-pill active" data-map-filter="all">Toutes les cartes</button>
+    <button type="button" class="filter-pill" data-map-filter="interactive">Cartes interactives</button>
+    <button type="button" class="filter-pill" data-map-filter="static">Cartes statiques</button>
+    <button type="button" class="filter-pill" data-map-filter="Cartographie des risques">Risques</button>
+    <button type="button" class="filter-pill" data-map-filter="Analyse spatiale">Analyse spatiale</button>
+    <button type="button" class="filter-pill" data-map-filter="Cartographie thématique">Thématique</button>
+  </div>
+
+  <div class="cards-grid-2" id="mapsGrid">
+    {% for mp in gis_maps %}
+    <article
+      class="portfolio-card map-card"
+      data-map-kind="{{ mp.map_kind }}"
+      data-analysis-type="{{ mp.analysis_type }}"
+    >
+      <div class="card-cover" style="aspect-ratio:16/9;">
+        <img src="{{ mp.preview_image or '/static/demo/carte-submersion-hd.png' }}" alt="{{ mp.title }}" loading="lazy" />
+        <span class="card-cover-badge">{{ mp.format_label }} · {{ "Interactive" if mp.map_kind == "interactive" else "Statique" }}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>{{ mp.analysis_type }}{% if mp.year %} · {{ mp.year }}{% endif %}</span>
+          {% if mp.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+        </div>
+        <h3 class="card-title">{{ mp.title }}</h3>
+        <p class="card-desc">{{ mp.description }}</p>
+
+        <div class="map-spec-list">
+          {% if mp.territory %}<div><strong>Territoire :</strong> {{ mp.territory }}</div>{% endif %}
+          {% if mp.methodology %}<div><strong>Méthodologie :</strong> {{ mp.methodology }}</div>{% endif %}
+          {% if mp.data_sources %}<div><strong>Sources :</strong> {{ mp.data_sources }}</div>{% endif %}
+        </div>
+
+        <div class="card-footer-actions">
+          {% set target_src = mp.asset_url or mp.external_url or mp.preview_image %}
+          {% set modal_kind = "iframe" if mp.map_kind == "interactive" else ("pdf" if target_src.lower().endswith(".pdf") else "image") %}
+          <button
+            type="button"
+            class="btn-pill btn-pill-primary"
+            style="padding:8px 16px;font-size:11.5px;"
+            data-modal-type="{{ modal_kind }}"
+            data-modal-title="{{ mp.title }}"
+            data-modal-badge="{{ mp.format_label }}"
+            data-modal-src="{{ target_src }}"
+            data-modal-external="{{ mp.external_url or mp.asset_url }}"
+          >Afficher en grand</button>
+
+          {% if mp.external_url %}
+          <a href="{{ mp.external_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-outline" style="padding:8px 14px;font-size:11.5px;">Lien externe</a>
+          {% elif mp.asset_url and mp.map_kind == 'static' %}
+          <a href="{{ mp.asset_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Ouvrir le fichier</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==================== 5. RECHERCHE ET PUBLICATIONS ==================== -->
+<section id="recherche" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">05 · TRAVAUX ACADÉMIQUES & ÉTUDES</p>
+      <h2 class="section-title">Recherche et publications</h2>
+      <p class="section-subtitle">Mémoires, rapports d'études, articles scientifiques et notes de synthèse consultables directement via la visionneuse PDF intégrée.</p>
+    </div>
+  </div>
+
+  <div class="filter-pills" id="pubFilters">
+    <button type="button" class="filter-pill active" data-pub-filter="all">Toutes les natures</button>
+    <button type="button" class="filter-pill" data-pub-filter="Mémoire universitaire">Mémoires</button>
+    <button type="button" class="filter-pill" data-pub-filter="Thèse de doctorat">Thèses</button>
+    <button type="button" class="filter-pill" data-pub-filter="Rapport d'étude">Rapports d'étude</button>
+    <button type="button" class="filter-pill" data-pub-filter="Article scientifique">Articles scientifiques</button>
+    <button type="button" class="filter-pill" data-pub-filter="Note de synthèse">Notes de synthèse</button>
+    <button type="button" class="filter-pill" data-pub-filter="Étude territoriale">Études territoriales</button>
+    <button type="button" class="filter-pill" data-pub-filter="Communication / Présentation">Communications</button>
+  </div>
+
+  <div class="pub-list" id="publicationsGrid">
+    {% for pub in publications %}
+    <article class="pub-card" data-pub-nature="{{ pub.nature }}">
+      <div class="pub-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tag-chip blue">{{ pub.nature }}</span>
+          {% if pub.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+        </div>
+        <span class="pub-year">{{ pub.year }}</span>
+      </div>
+
+      <h3 class="card-title">{{ pub.title }}</h3>
+      <div style="font-size:12.5px;color:var(--text-muted);">
+        <strong>Auteur :</strong> {{ pub.author }}
+        {% if pub.research_domain %} · <strong>Domaine :</strong> {{ pub.research_domain }}{% endif %}
+      </div>
+      <p class="card-desc">{{ pub.abstract }}</p>
+
+      <div class="tag-row">
+        {% for kw in pub.keywords %}
+        <span class="tag-chip">{{ kw }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="card-footer-actions">
+        {% if pub.pdf_url %}
+        <button
+          type="button"
+          class="btn-pill btn-pill-primary"
+          style="padding:8px 16px;font-size:11.5px;"
+          data-modal-type="pdf"
+          data-modal-title="{{ pub.title }}"
+          data-modal-badge="LECTEUR PDF"
+          data-modal-src="{{ pub.pdf_url }}"
+          data-modal-external="{{ pub.pdf_url }}"
+        >Lire le PDF</button>
+        <a href="{{ pub.pdf_url }}" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
+        {% endif %}
+        {% if pub.external_url %}
+        <a href="{{ pub.external_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-outline" style="padding:8px 14px;font-size:11.5px;">Publication externe</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==================== 6. AUDIOVISUEL ET VIDÉOS ==================== -->
+<section id="audiovisuel" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">06 · AUDIOVISUEL & TERRAIN</p>
+      <h2 class="section-title">Productions vidéo & reportages</h2>
+      <p class="section-subtitle">Intégration directe par URL (YouTube, Vimeo ou lecteur externe) sans hébergement vidéo lourd.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid-2" id="videosGrid">
+    {% for vid in videos %}
+    <article class="portfolio-card">
+      <div class="card-cover" style="aspect-ratio:16/9;">
+        <img src="{{ vid.resolved_thumbnail }}" alt="{{ vid.title }}" loading="lazy" />
+        <span class="card-cover-badge">{{ vid.category }} · {{ vid.parsed.provider if vid.parsed.valid else "Lien à vérifier" }}</span>
+        {% if vid.parsed.valid %}
+        <button
+          type="button"
+          class="btn-circle-action card-cover-action"
+          aria-label="Lire la vidéo {{ vid.title }}"
+          data-modal-type="video"
+          data-modal-title="{{ vid.title }}"
+          data-modal-badge="{{ vid.parsed.provider }}"
+          data-modal-src="{{ vid.parsed.embed_url }}"
+          data-modal-external="{{ vid.video_url }}"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>{{ vid.date }}</span>
+          {% if vid.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+        </div>
+        <h3 class="card-title">{{ vid.title }}</h3>
+        <p class="card-desc">{{ vid.description }}</p>
+
+        {% if not vid.parsed.valid %}
+        <div class="video-error-box">
+          <strong>Intégration impossible :</strong> {{ vid.parsed.error_message }}
+        </div>
+        {% else %}
+        <div class="card-footer-actions">
+          <button
+            type="button"
+            class="btn-pill btn-pill-primary"
+            style="padding:8px 16px;font-size:11.5px;"
+            data-modal-type="video"
+            data-modal-title="{{ vid.title }}"
+            data-modal-badge="{{ vid.parsed.provider }}"
+            data-modal-src="{{ vid.parsed.embed_url }}"
+            data-modal-external="{{ vid.video_url }}"
+          >Regarder la vidéo</button>
+          <a href="{{ vid.video_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Source ({{ vid.parsed.provider }})</a>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==================== 7. COMPÉTENCES ==================== -->
+<section id="competences" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">07 · COMPÉTENCES & MÉTHODOLOGIE</p>
+      <h2 class="section-title">Savoir-faire territoriaux, SIG & création</h2>
+      <p class="section-subtitle">Cliquez sur une compétence pour afficher sa mise en application ; l'ensemble des catégories reste modifiable depuis /admin.</p>
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    {% for cat in portfolio.skill_categories %}
+    <article class="skill-cat-card" data-skill-category>
+      <div class="skill-cat-head">
+        <div class="skill-cat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div>
+          <h3 style="margin:0;font-size:16.5px;">{{ cat.name }}</h3>
+          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">{{ cat.description }}</p>
+        </div>
+      </div>
+
+      <div class="skill-items-wrap">
+        {% for sk in cat.skills %}
+        <button
+          type="button"
+          class="skill-pill {% if loop.first %}active{% endif %}"
+          data-skill-desc="{{ sk.description or sk.name }}"
+        >{{ sk.name }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="skill-detail-box" data-skill-output>
+        {% if cat.skills %}{{ cat.skills[0].description or cat.skills[0].name }}{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <!-- Boîte à outils -->
+  {% if portfolio.toolkit %}
+  <div>
+    <p class="eyebrow" style="margin-bottom:12px;">BOÎTE À OUTILS TECHNIQUE</p>
+    <div class="toolkit-grid">
+      {% for tk in portfolio.toolkit %}
+      <div class="toolkit-card">
+        <div class="toolkit-code">{{ tk.short_code }}</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;">{{ tk.name }}</div>
+          <div style="font-size:12px;color:var(--text-secondary);">{{ tk.category }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Démarche en 4 temps -->
+  {% if portfolio.methodology_steps %}
+  <div>
+    <p class="eyebrow" style="margin-bottom:12px;">MÉTHODOLOGIE DE TRAVAIL</p>
+    <div class="method-grid">
+      {% for st in portfolio.methodology_steps %}
+      <div class="method-card">
+        <span class="method-num">ÉTAPE {{ st.step_number }}</span>
+        <h4 style="margin:6px 0 8px;font-size:16px;">{{ st.title }}</h4>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.55;">{{ st.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<!-- ==================== 8. EXPÉRIENCES ET FORMATION ==================== -->
+<section id="experiences" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">08 · PARCOURS CHRONOLOGIQUE</p>
+      <h2 class="section-title">Expériences et formation</h2>
+      <p class="section-subtitle">Parcours de démonstration structuré par type d'expérience, remplaçable intégralement depuis l'administration.</p>
+    </div>
+  </div>
+
+  <div class="filter-pills" id="expFilters">
+    <button type="button" class="filter-pill active" data-exp-filter="all">Tout le parcours</button>
+    <button type="button" class="filter-pill" data-exp-filter="Formation universitaire">Formation universitaire</button>
+    <button type="button" class="filter-pill" data-exp-filter="Expérience professionnelle">Expériences pro</button>
+    <button type="button" class="filter-pill" data-exp-filter="Stage">Stages</button>
+    <button type="button" class="filter-pill" data-exp-filter="Mobilité internationale">Mobilité internationale</button>
+    <button type="button" class="filter-pill" data-exp-filter="Projet de recherche">Projets de recherche</button>
+  </div>
+
+  <div class="timeline-list" id="experiencesList">
+    {% for exp in experiences %}
+    <article class="timeline-card" data-exp-kind="{{ exp.kind }}">
+      <div class="timeline-aside">
+        <span class="tag-chip blue" style="width:fit-content;">{{ exp.kind }}</span>
+        <span class="timeline-dates">{{ exp.dates }}</span>
+        {% if exp.location %}<span style="font-size:12px;color:var(--text-secondary);">{{ exp.location }}</span>{% endif %}
+        {% if exp.is_demo %}<span class="demo-pill" style="width:fit-content;">Exemple</span>{% endif %}
+      </div>
+      <div>
+        <h3 style="margin:0 0 4px;font-size:17.5px;">{{ exp.title }}</h3>
+        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">{{ exp.organization }}</div>
+        {% if exp.description %}
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">{{ exp.description }}</p>
+        {% endif %}
+        {% if exp.missions %}
+        <ul class="timeline-missions">
+          {% for m in exp.missions %}
+          <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if exp.skills %}
+        <div class="tag-row" style="margin-top:10px;">
+          {% for s in exp.skills %}
+          <span class="tag-chip">{{ s }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==================== 9. CONTACT ==================== -->
+<section id="contact" class="section-block reveal-ready">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">09 · PRISE DE CONTACT</p>
+      <h2 class="section-title">Échanger autour d'un projet ou d'une étude</h2>
+    </div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-panel" style="display:flex;flex-direction:column;gap:18px;">
+      <p style="margin:0;font-size:15px;color:var(--text-muted);line-height:1.65;">{{ portfolio.profile.contact_intro }}</p>
+
+      {% if portfolio.profile.email %}
+      <div style="background:var(--bg-interactive);padding:14px 16px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1.2px;">E-mail de contact</div>
+          <a href="mailto:{{ portfolio.profile.email }}" style="font-weight:700;color:var(--accent-cyan);">{{ portfolio.profile.email }}</a>
+        </div>
+        <a href="mailto:{{ portfolio.profile.email }}" class="btn-pill btn-pill-dark" style="padding:7px 14px;font-size:11px;">Écrire</a>
+      </div>
+      {% endif %}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        {% if portfolio.profile.cv_url %}
+        <a href="{{ portfolio.profile.cv_url }}" download class="btn-pill btn-pill-primary">{{ portfolio.profile.cv_label or "Télécharger mon CV" }}</a>
+        {% endif %}
+        {% for social in portfolio.profile.socials %}
+        {% if social.icon == 'linkedin' %}
+        <a href="{{ social.url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-outline">{{ social.label }}</a>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <form id="contactForm" class="form-grid" novalidate>
+        <div>
+          <label class="field-label" for="contactName">Nom et prénom *</label>
+          <input class="field-input" id="contactName" name="name" type="text" required minlength="2" placeholder="Votre nom complet" />
+        </div>
+        <div>
+          <label class="field-label" for="contactEmail">Adresse e-mail *</label>
+          <input class="field-input" id="contactEmail" name="email" type="email" required placeholder="vous@structure.fr" />
+        </div>
+        <div>
+          <label class="field-label" for="contactOrg">Structure / Organisme (facultatif)</label>
+          <input class="field-input" id="contactOrg" name="organization" type="text" placeholder="Collectivité, bureau d'études, laboratoire..." />
+        </div>
+        <div>
+          <label class="field-label" for="contactSubject">Objet *</label>
+          <input class="field-input" id="contactSubject" name="subject" type="text" required minlength="2" placeholder="Stage, collaboration, renseignement cartographique..." />
+        </div>
+        <div>
+          <label class="field-label" for="contactMessage">Message *</label>
+          <textarea class="field-textarea" id="contactMessage" name="message" rows="4" required minlength="10" placeholder="Précisez votre demande..."></textarea>
+        </div>
+        <div id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+        <div>
+          <button type="submit" id="contactSubmitBtn" class="btn-pill btn-pill-primary">Envoyer le message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Carte signature de bas de page inspirée de la référence -->
+  <footer class="signature-footer">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <img src="{{ portfolio.profile.avatar_url or '/static/demo/portrait-demo.png' }}" alt="{{ portfolio.profile.full_name }}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-cyan);" />
+      <div>
+        <div style="font-weight:800;font-size:16px;">{{ portfolio.profile.full_name }}</div>
+        <div style="font-size:13px;color:var(--text-secondary);">{{ portfolio.profile.title }}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Projets</a>
+      <a href="#cartographie">Cartes</a>
+      <a href="#recherche">Recherche</a>
+      <a href="/admin" style="color:var(--accent-cyan);font-weight:600;">Administration CMS</a>
+    </div>
+  </footer>
+</section>
+
+{% endblock %}

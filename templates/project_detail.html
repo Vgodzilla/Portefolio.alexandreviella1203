@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+  <a href="/#projets" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">← Retour aux projets</a>
+  {% if is_admin %}
+  <a href="/admin#projects" class="btn-pill btn-pill-outline" style="padding:8px 16px;font-size:11.5px;">Modifier ce projet</a>
+  {% endif %}
+</div>
+
+<!-- EN-TÊTE DU PROJET -->
+<article class="hero-card" style="grid-template-columns:1fr 380px;gap:28px;">
+  <div class="hero-content">
+    <div class="hero-meta-row">
+      <span class="tag-chip cyan">{{ project.project_nature }}</span>
+      {% for cat in (project.categories or [project.category]) %}
+      <span class="tag-chip blue">{{ cat }}</span>
+      {% endfor %}
+      {% if project.is_demo %}<span class="demo-pill">Exemple de démonstration</span>{% endif %}
+    </div>
+
+    <h1 class="hero-name" style="font-size:clamp(24px,3vw,36px);">{{ project.title }}</h1>
+    {% if project.subtitle %}
+    <p class="hero-expertise" style="font-size:15.5px;">{{ project.subtitle }}</p>
+    {% endif %}
+    <p class="hero-intro" style="margin-bottom:4px;">{{ project.summary }}</p>
+
+    <div class="map-spec-list" style="max-width:560px;">
+      {% if project.period %}<div><strong>Période :</strong> {{ project.period }}</div>{% endif %}
+      {% if project.territory %}<div><strong>Territoire d'étude :</strong> {{ project.territory }}</div>{% endif %}
+      {% if project.scale %}<div><strong>Échelle :</strong> {{ project.scale }}</div>{% endif %}
+    </div>
+
+    {% if project.keywords %}
+    <div class="tag-row">
+      {% for kw in project.keywords %}
+      <span class="tag-chip">{{ kw }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-portrait-frame" style="aspect-ratio:16/11;">
+      <img src="{{ project.cover_image or '/static/demo/cover-littoral.png' }}" alt="{{ project.title }}" />
+    </div>
+  </div>
+</article>
+
+<!-- BLOCS MODULAIRES PERSONNALISABLES SELON LA NATURE DU PROJET -->
+{% set active_blocks = project.blocks | selectattr("enabled") | list %}
+{% if active_blocks %}
+<section class="section-block">
+  <div class="cards-grid-2">
+    {% for block in active_blocks %}
+    <div class="skill-cat-card" style="border-top:2px solid {% if loop.index is odd %}var(--accent-blue){% else %}var(--accent-cyan){% endif %};">
+      <p class="eyebrow" style="margin-bottom:0;">{{ "%02d" % loop.index }} · {{ block.type | upper }}</p>
+      <h2 style="margin:0;font-size:19px;">{{ block.title }}</h2>
+      {% if block.content %}
+      <p style="margin:0;font-size:14.5px;color:var(--text-muted);line-height:1.65;white-space:pre-line;">{{ block.content }}</p>
+      {% endif %}
+      {% if block.items %}
+      <ul class="timeline-missions" style="margin:4px 0 0;">
+        {% for item in block.items %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- CARTE INTERACTIVE INTÉGRÉE DANS LA PAGE PROJET -->
+{% if project.interactive_map_url %}
+<section class="section-block">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">CARTOGRAPHIE INTERACTIVE</p>
+      <h2 class="section-title">Exploration spatiale du projet</h2>
+    </div>
+    <button
+      type="button"
+      class="btn-pill btn-pill-primary"
+      style="padding:8px 16px;font-size:11.5px;"
+      data-modal-type="iframe"
+      data-modal-title="{{ project.title }}"
+      data-modal-badge="CARTE INTERACTIVE"
+      data-modal-src="{{ project.interactive_map_url }}"
+      data-modal-external="{{ project.interactive_map_url }}"
+    >Afficher en plein écran</button>
+  </div>
+
+  <div class="showcase-card" style="padding:14px;">
+    <iframe
+      src="{{ project.interactive_map_url }}"
+      title="Carte interactive — {{ project.title }}"
+      style="width:100%;height:460px;border:none;border-radius:var(--radius-md);background:#0d1117;"
+      loading="lazy"
+    ></iframe>
+  </div>
+</section>
+{% endif %}
+
+<!-- CARTES ET ILLUSTRATIONS -->
+{% if project.maps %}
+<section class="section-block">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">CARTES & ILLUSTRATIONS</p>
+      <h2 class="section-title">Productions cartographiques associées</h2>
+    </div>
+  </div>
+  <div class="cards-grid-2">
+    {% for mp in project.maps %}
+    <article class="portfolio-card">
+      <div class="card-cover" style="aspect-ratio:16/10;">
+        <img src="{{ mp.url }}" alt="{{ mp.caption or project.title }}" loading="lazy" />
+        <button
+          type="button"
+          class="btn-circle-action card-cover-action"
+          aria-label="Agrandir la carte"
+          data-modal-type="image"
+          data-modal-title="{{ mp.caption or project.title }}"
+          data-modal-badge="CARTE HD"
+          data-modal-src="{{ mp.url }}"
+        >⤢</button>
+      </div>
+      {% if mp.caption %}
+      <div class="card-body">
+        <p class="card-desc" style="color:var(--text-base);">{{ mp.caption }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- PHOTOGRAPHIES -->
+{% if project.photos %}
+<section class="section-block">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">TERRAIN & ICONOGRAPHIE</p>
+      <h2 class="section-title">Photographies</h2>
+    </div>
+  </div>
+  <div class="cards-grid-3">
+    {% for ph in project.photos %}
+    <article class="portfolio-card">
+      <div class="card-cover" style="aspect-ratio:16/10;">
+        <img src="{{ ph.url }}" alt="{{ ph.caption or project.title }}" loading="lazy" />
+        <button
+          type="button"
+          class="btn-circle-action card-cover-action"
+          aria-label="Agrandir la photo"
+          data-modal-type="image"
+          data-modal-title="{{ ph.caption or project.title }}"
+          data-modal-badge="PHOTOGRAPHIE"
+          data-modal-src="{{ ph.url }}"
+        >⤢</button>
+      </div>
+      {% if ph.caption %}
+      <div class="card-body">
+        <p class="card-desc">{{ ph.caption }}</p>
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- VIDÉOS INTÉGRÉES PAR URL -->
+{% if parsed_videos %}
+<section class="section-block">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">AUDIOVISUEL</p>
+      <h2 class="section-title">Vidéos associées</h2>
+    </div>
+  </div>
+  <div class="cards-grid-2">
+    {% for pv in parsed_videos %}
+    <div class="skill-cat-card">
+      {% if pv.valid %}
+      <div class="modal-video-wrap">
+        <iframe src="{{ pv.embed_url }}" title="Vidéo {{ project.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);">Source : {{ pv.provider }}</div>
+      {% else %}
+      <div class="video-error-box">
+        <strong>URL vidéo invalide ou non reconnue :</strong> {{ pv.error_message }}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- DOCUMENTS TÉLÉCHARGEABLES & LIENS EXTERNES -->
+{% if project.documents or project.external_links %}
+<section class="section-block">
+  <div class="cards-grid-2">
+    {% if project.documents %}
+    <div class="skill-cat-card">
+      <p class="eyebrow">RESSOURCES PDF</p>
+      <h2 style="margin:0;font-size:18px;">Documents téléchargeables</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        {% for doc in project.documents %}
+        <div style="background:var(--bg-interactive);padding:12px 14px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700;font-size:14px;">{{ doc.title }}</div>
+            <div style="font-size:12px;color:var(--text-secondary);">{{ doc.file_type }}{% if doc.size_label %} · {{ doc.size_label }}{% endif %}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button
+              type="button"
+              class="btn-pill btn-pill-primary"
+              style="padding:7px 14px;font-size:11px;"
+              data-modal-type="pdf"
+              data-modal-title="{{ doc.title }}"
+              data-modal-badge="PDF"
+              data-modal-src="{{ doc.url }}"
+              data-modal-external="{{ doc.url }}"
+            >Lire</button>
+            <a href="{{ doc.url }}" download class="btn-pill btn-pill-dark" style="padding:7px 14px;font-size:11px;">Télécharger</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if project.external_links %}
+    <div class="skill-cat-card">
+      <p class="eyebrow">LIENS & RÉFÉRENCES</p>
+      <h2 style="margin:0;font-size:18px;">Liens externes</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        {% for lnk in project.external_links %}
+        <a href="{{ lnk.url }}" target="_blank" rel="noopener" style="background:var(--bg-interactive);padding:12px 14px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span style="font-weight:600;font-size:14px;color:var(--accent-cyan);">{{ lnk.label }}</span>
+          <span style="font-size:12px;color:var(--text-secondary);">↗</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- NAVIGATION INTER-PROJETS -->
+<nav class="signature-footer" aria-label="Navigation entre projets">
+  {% if prev_project %}
+  <a href="/projets/{{ prev_project.slug }}" class="btn-pill btn-pill-dark">← {{ prev_project.title[:36] }}{% if prev_project.title|length > 36 %}…{% endif %}</a>
+  {% else %}
+  <a href="/#projets" class="btn-pill btn-pill-dark">Tous les projets</a>
+  {% endif %}
+
+  {% if next_project %}
+  <a href="/projets/{{ next_project.slug }}" class="btn-pill btn-pill-primary">{{ next_project.title[:36] }}{% if next_project.title|length > 36 %}…{% endif %} →</a>
+  {% endif %}
+</nav>
+
+{% endblock %}

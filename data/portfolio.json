@@ -1,0 +1,1000 @@
+{
+  "profile": {
+    "full_name": "Alexandre Viella",
+    "title": "Urbanisme · Aménagement urbain et littoral · Cartographie & Recherche",
+    "expertise": "Master 1 Urbanisme & Aménagement — Dynamiques territoriales, littoral & SIG",
+    "location": "Dunkerque / Littoral Côte d'Opale · France",
+    "avatar_url": "/static/uploads/portfolio_import/portrait-alexandre-viella.png",
+    "hero_image_url": "/static/uploads/portfolio_import/portrait-alexandre-viella.png",
+    "hero_intro": "Étudiant en Master Aménagement et Urbanisme (Université du Littoral Côte d'Opale), spécialisé dans les dynamiques territoriales, l'aménagement littoral et les politiques environnementales. Je m'intéresse aux transformations des territoires, aux enjeux de transition écologique et aux outils de représentation et d'analyse spatiale.",
+    "about_headline": "Articuler diagnostic territorial, planification maritime et analyse spatiale sous SIG pour éclairer les transitions des espaces littoraux et urbains.",
+    "about_body": "Issu d'une Licence d'Histoire mention Art et Patrimoine (Université de Pau, Mention Bien) et actuellement en Master 1 Urbanisme et Aménagement à l'ULCO (Dunkerque), j'ai complété mon parcours par un stage de recherche à l'Université de Thessalie (Volos, Grèce) sur les indicateurs spatiaux de planification maritime.",
+    "cv_url": "/static/uploads/cv-alexandre-viella-6e71cb5d.pdf",
+    "cv_label": "Télécharger mon CV (PDF)",
+    "email": "alexandreviella0@gmail.com",
+    "contact_intro": "Disponible pour échanger autour de projets d'urbanisme, d'aménagement littoral, de planification spatiale maritime, de cartographie SIG ou de collaborations de recherche.",
+    "availability_badge": "Master 1 Urbanisme & Aménagement · ULCO Dunkerque",
+    "demo_notice": "",
+    "socials": [
+      {
+        "label": "LinkedIn — Alexandre Viella",
+        "url": "https://www.linkedin.com",
+        "icon": "linkedin"
+      },
+      {
+        "label": "Site Google",
+        "url": "https://sites.google.com/view/alexandreviella",
+        "icon": "globe"
+      },
+      {
+        "label": "alexandreviella0@gmail.com",
+        "url": "mailto:alexandreviella0@gmail.com",
+        "icon": "mail"
+      }
+    ]
+  },
+  "key_figures": [
+    {
+      "id": "kf-projets",
+      "value": "05",
+      "label": "Projets & études",
+      "detail": "Mémoire M1, DAT Baie de Somme et études de cas",
+      "is_demo": false
+    },
+    {
+      "id": "kf-cartes",
+      "value": "02+",
+      "label": "Cartes importées",
+      "detail": "Isochrones Baie de Somme & carte bivariée IPS",
+      "is_demo": false
+    },
+    {
+      "id": "kf-recherche",
+      "value": "07",
+      "label": "Travaux & notes PDF",
+      "detail": "Mémoire, DAT, études risques & notes comparatives",
+      "is_demo": false
+    },
+    {
+      "id": "kf-territoires",
+      "value": "06",
+      "label": "Territoires analysés",
+      "detail": "Baie de Somme, France, Grèce, Espagne, Italie, Bam",
+      "is_demo": false
+    }
+  ],
+  "skill_categories": [
+    {
+      "id": "cat-urbanisme",
+      "name": "Urbanisme et aménagement",
+      "icon": "compass",
+      "accent": "blue",
+      "description": "Planification stratégique urbaine, littorale et maritime.",
+      "skills": [
+        {
+          "id": "sk-1",
+          "name": "Planification territoriale & maritime",
+          "level": "",
+          "description": "SCoT, Directive 2014/89/UE, POEM et documents cadres"
+        },
+        {
+          "id": "sk-2",
+          "name": "Aménagement littoral",
+          "level": "",
+          "description": "Enjeux littoraux, recomposition et ancrage des réserves naturelles"
+        },
+        {
+          "id": "sk-3",
+          "name": "Politiques publiques territoriales",
+          "level": "",
+          "description": "Analyse réglementaire comparée (France, Grèce, Espagne, Italie)"
+        },
+        {
+          "id": "sk-4",
+          "name": "Diagnostic territorial",
+          "level": "",
+          "description": "Données territoriales, benchmark et perception des acteurs (DAT)"
+        },
+        {
+          "id": "sk-5",
+          "name": "Droit de l'urbanisme & littoral",
+          "level": "",
+          "description": "Cadres juridiques environnementaux et protection côtière"
+        }
+      ]
+    },
+    {
+      "id": "cat-sig",
+      "name": "SIG et cartographie",
+      "icon": "map",
+      "accent": "cyan",
+      "description": "Analyse spatiale et production cartographique sous QGIS.",
+      "skills": [
+        {
+          "id": "sk-6",
+          "name": "QGIS (7/10)",
+          "level": "",
+          "description": "Analyse isochrone, croisements de périmètres SCoT et mise en page"
+        },
+        {
+          "id": "sk-7",
+          "name": "Cartographie thématique",
+          "level": "",
+          "description": "Conception de planches cartographiques lisibles et légendées"
+        },
+        {
+          "id": "sk-8",
+          "name": "Indicateurs spatiaux",
+          "level": "",
+          "description": "Indicateurs appliqués à la planification spatiale maritime"
+        },
+        {
+          "id": "sk-9",
+          "name": "Gestion de données géographiques",
+          "level": "",
+          "description": "Structuration de couches territoriales et sources OpenStreetMap / IGN"
+        }
+      ]
+    },
+    {
+      "id": "cat-env",
+      "name": "Environnement et risques",
+      "icon": "shield-alert",
+      "accent": "sage",
+      "description": "Vulnérabilités naturelles, biodiversité littorale et gestion des risques.",
+      "skills": [
+        {
+          "id": "sk-10",
+          "name": "Gestion des risques naturels",
+          "level": "",
+          "description": "Études de cas sur les cyclones (Isaias 2020) et séismes (Bam 2003)"
+        },
+        {
+          "id": "sk-11",
+          "name": "Vulnérabilité territoriale",
+          "level": "",
+          "description": "Analyse des dommages sur les réseaux, l'habitat et la santé publique"
+        },
+        {
+          "id": "sk-12",
+          "name": "Gestion des espaces littoraux",
+          "level": "",
+          "description": "Réserve Naturelle de la Baie de Somme, ZNIEFF, Natura 2000"
+        },
+        {
+          "id": "sk-13",
+          "name": "Économie bleue & environnement",
+          "level": "",
+          "description": "Compatibilité de l'aquaculture et préservation du milieu marin"
+        }
+      ]
+    },
+    {
+      "id": "cat-recherche",
+      "name": "Recherche et analyse",
+      "icon": "book-open",
+      "accent": "blue",
+      "description": "Méthodologie universitaire, synthèse critique et rédaction.",
+      "skills": [
+        {
+          "id": "sk-14",
+          "name": "Recherche bibliographique",
+          "level": "",
+          "description": "Corpus scientifiques, rapports européens et sources institutionnelles"
+        },
+        {
+          "id": "sk-15",
+          "name": "Analyse documentaire",
+          "level": "",
+          "description": "Compétences acquises en Licence d'Histoire Art & Patrimoine (Mention Bien)"
+        },
+        {
+          "id": "sk-16",
+          "name": "Synthèse scientifique",
+          "level": "",
+          "description": "Comparaisons internationales multi-scalaires"
+        },
+        {
+          "id": "sk-17",
+          "name": "Rédaction de mémoires & rapports",
+          "level": "",
+          "description": "Mémoire M1 (69 p.) et Diagnostic d'Ancrage Territorial (160 p.)"
+        }
+      ]
+    },
+    {
+      "id": "cat-audio",
+      "name": "Création visuelle & outils numériques",
+      "icon": "film",
+      "accent": "cyan",
+      "description": "Édition graphique, modélisation 3D et mise en page éditoriale.",
+      "skills": [
+        {
+          "id": "sk-18",
+          "name": "Suite Adobe (8/10)",
+          "level": "",
+          "description": "Mise en page éditoriale, retouche et infographie"
+        },
+        {
+          "id": "sk-19",
+          "name": "Blender (6/10)",
+          "level": "",
+          "description": "Modélisation 3D et représentation spatiale"
+        },
+        {
+          "id": "sk-20",
+          "name": "Suite Google & bureautique (8/10)",
+          "level": "",
+          "description": "Rédaction collaborative, chiffrage et présentation"
+        },
+        {
+          "id": "sk-21",
+          "name": "Langues : Anglais (8/10) · Grec (4/10)",
+          "level": "",
+          "description": "Mobilité académique internationale et recherche en Grèce"
+        }
+      ]
+    }
+  ],
+  "toolkit": [
+    {
+      "id": "tk-1",
+      "name": "QGIS",
+      "category": "SIG & Cartographie (7/10)",
+      "short_code": "QG"
+    },
+    {
+      "id": "tk-2",
+      "name": "Suite Adobe",
+      "category": "Graphisme & Édition (8/10)",
+      "short_code": "AD"
+    },
+    {
+      "id": "tk-3",
+      "name": "Blender",
+      "category": "Modélisation 3D (6/10)",
+      "short_code": "BL"
+    },
+    {
+      "id": "tk-4",
+      "name": "Suite Google",
+      "category": "Analyse & Rédaction (8/10)",
+      "short_code": "GG"
+    },
+    {
+      "id": "tk-5",
+      "name": "LibreOffice / LaTeX",
+      "category": "Édition universitaire",
+      "short_code": "WR"
+    },
+    {
+      "id": "tk-6",
+      "name": "Leaflet / WebSIG",
+      "category": "Cartes interactives",
+      "short_code": "LF"
+    },
+    {
+      "id": "tk-7",
+      "name": "Anglais",
+      "category": "Langue de travail (8/10)",
+      "short_code": "EN"
+    },
+    {
+      "id": "tk-8",
+      "name": "Grec",
+      "category": "Mobilité Volos (4/10)",
+      "short_code": "EL"
+    }
+  ],
+  "methodology_steps": [
+    {
+      "step_number": "01",
+      "title": "Cadrage & sources",
+      "description": "Collecte documentaire, analyse des cadres réglementaires européens/nationaux et état de l'art."
+    },
+    {
+      "step_number": "02",
+      "title": "Analyse spatiale & SIG",
+      "description": "Traitement des périmètres d'étude, isochrones d'accessibilité et indicateurs spatiaux sous QGIS."
+    },
+    {
+      "step_number": "03",
+      "title": "Benchmark comparatif",
+      "description": "Mise en regard de cas d'études (France, Grèce, Espagne, Italie) et chiffrage territorial."
+    },
+    {
+      "step_number": "04",
+      "title": "Restitution éditoriale",
+      "description": "Production de mémoires illustrés, diagnostics territoriaux et planches cartographiques lisibles."
+    }
+  ],
+  "project_categories": [
+    "Urbanisme",
+    "Aménagement littoral",
+    "Cartographie / SIG",
+    "Environnement",
+    "Recherche scientifique",
+    "Audiovisuel",
+    "Projets universitaires",
+    "Projets professionnels"
+  ],
+  "projects": [
+    {
+      "id": "prj-memoire-psm",
+      "slug": "indicateurs-spatiaux-planification-maritime-france-grece",
+      "title": "Évaluation des enjeux environnementaux et planification spatiale maritime (France & Grèce)",
+      "subtitle": "Mémoire de Master 1 : les indicateurs spatiaux dans les plans maritimes en France et en Méditerranée",
+      "project_nature": "Mémoire universitaire (M1)",
+      "category": "Aménagement littoral",
+      "categories": [
+        "Aménagement littoral",
+        "Recherche scientifique",
+        "Environnement",
+        "Projets universitaires"
+      ],
+      "period": "2025 – 2026 (Stage Volos, Grèce)",
+      "territory": "France & Grèce (façades maritimes méditerranéennes)",
+      "scale": "Nationale et bassins maritimes",
+      "cover_image": "/static/demo/cover-littoral.png",
+      "summary": "Mémoire de Master 1 (69 pages) réalisé dans le cadre du stage de recherche à l'Université de Thessalie (Volos, Grèce), comparant les dispositifs de gestion maritime et les indicateurs environnementaux entre la France et la Grèce.",
+      "keywords": [
+        "Planification maritime",
+        "Indicateurs spatiaux",
+        "Directive 2014/89/UE",
+        "France",
+        "Grèce"
+      ],
+      "featured": true,
+      "order": 1,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-ctx-1",
+          "type": "context",
+          "title": "Présentation et contexte",
+          "enabled": true,
+          "content": "Mémoire en vue de l'obtention du Master 1 Urbanisme & Aménagement (Politiques d'aménagement urbain et littoral) à l'Université du Littoral Côte d'Opale (ULCO), réalisé durant un stage de recherche à l'Université de Thessalie (Volos, Grèce) sous l'encadrement de M. Thomas Wattez (ULCO) et M. Anestis Gourgiotis (Université de Thessalie).",
+          "items": []
+        },
+        {
+          "id": "b-prb-1",
+          "type": "problem",
+          "title": "Problématique",
+          "enabled": true,
+          "content": "Comment les indicateurs spatiaux intégrés aux plans de planification spatiale maritime permettent-ils d'évaluer les enjeux environnementaux et de concilier les usages en mer dans des contextes réglementaires contrastés comme la France et la Grèce ?",
+          "items": []
+        },
+        {
+          "id": "b-obj-1",
+          "type": "objectives",
+          "title": "Objectifs",
+          "enabled": true,
+          "content": "",
+          "items": [
+            "Comparer les cadres juridiques et institutionnels issus de la Directive 2014/89/UE.",
+            "Analyser les systèmes d'indicateurs environnementaux mobilisés en France et dans les pays méditerranéens.",
+            "Identifier les leviers d'une gestion durable de l'espace maritime et des interactions terre-mer."
+          ]
+        },
+        {
+          "id": "b-mth-1",
+          "type": "methodology",
+          "title": "Méthodologie",
+          "enabled": true,
+          "content": "Analyse juridique et documentaire comparée (France, Grèce, Espagne, Italie), étude des indicateurs spatiaux sectoriels (aquaculture, biodiversité, énergie) et rédaction d'une synthèse de 69 pages.",
+          "items": []
+        }
+      ],
+      "maps": [],
+      "photos": [],
+      "documents": [
+        {
+          "title": "Mémoire final M1 — Alexandre Viella (PDF, 69 pages)",
+          "url": "/static/uploads/portfolio_import/memoire-final-alexandre-viella.pdf",
+          "file_type": "PDF",
+          "size_label": "69 pages"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    },
+    {
+      "id": "prj-dat-bds",
+      "slug": "diagnostic-ancrage-territorial-baie-de-somme",
+      "title": "Diagnostic d'ancrage territorial de la Réserve Naturelle de la Baie de Somme",
+      "subtitle": "Atelier Master 1 Urbanisme & Aménagement : périmètre d'étude, isochrones et enjeux littoraux",
+      "project_nature": "Diagnostic territorial (M1)",
+      "category": "Urbanisme",
+      "categories": [
+        "Urbanisme",
+        "Aménagement littoral",
+        "Cartographie / SIG",
+        "Environnement",
+        "Projets universitaires"
+      ],
+      "period": "Octobre 2025 – Août 2026",
+      "territory": "Réserve Naturelle de la Baie de Somme & Côte Picarde",
+      "scale": "Intercommunale, SCoT et isochrones 20–40 min",
+      "cover_image": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
+      "summary": "Diagnostic d'Ancrage Territorial (160 pages) mené en Master 1 sous la direction de Mme Mao et M. Wattez, couplé à l'analyse cartographique sous QGIS de l'aire d'étude, du SCoT et des isochrones d'accessibilité.",
+      "keywords": [
+        "Baie de Somme",
+        "DAT",
+        "SCoT",
+        "Isochrones QGIS",
+        "Réserve Naturelle"
+      ],
+      "featured": true,
+      "order": 2,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-ctx-2",
+          "type": "context",
+          "title": "Présentation et contexte",
+          "enabled": true,
+          "content": "Travail collectif de Master 1 Urbanisme et Aménagement (Politiques d'aménagement urbain et littoral) consacré à l'ancrage territorial de la Réserve Naturelle Nationale de la Baie de Somme, à ses acteurs (SMBS-GLP, OFB, GEMEL, usagers) et à sa perception locale.",
+          "items": []
+        },
+        {
+          "id": "b-mth-2",
+          "type": "methodology",
+          "title": "Méthodologie & cartographie",
+          "enabled": true,
+          "content": "Délimitation du périmètre d'étude en lien avec le SCoT, calcul d'isochrones à 20, 30 et 40 minutes sous QGIS, recherche et chiffrage de données territoriales et benchmark de stratégies d'aménagement littoral.",
+          "items": []
+        },
+        {
+          "id": "b-ter-2",
+          "type": "territory",
+          "title": "Territoire d'étude",
+          "enabled": true,
+          "content": "Littoral picard autour de la Baie de Somme (Le Crotoy, Saint-Quentin-en-Tourmont, Cayeux-sur-Mer, Fort-Mahon-Plage, Rue) en interface avec le Parc naturel marin des Estuaires picards et de la mer d'Opale.",
+          "items": []
+        }
+      ],
+      "maps": [
+        {
+          "url": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
+          "caption": "Aire d'étude, périmètre du SCoT et isochrones (20, 30 et 40 min) — Baie de Somme (QGIS)"
+        }
+      ],
+      "photos": [],
+      "documents": [
+        {
+          "title": "DAT Final — Réserve Naturelle de la Baie de Somme (PDF, 160 pages)",
+          "url": "/static/uploads/portfolio_import/dat-baie-de-somme-final.pdf",
+          "file_type": "PDF",
+          "size_label": "160 pages"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    },
+    {
+      "id": "prj-isaias",
+      "slug": "ouragan-isaias-2020-etude-territoriale-geomatique",
+      "title": "Ouragan Isaias (2020) — Étude territoriale et géomatique",
+      "subtitle": "Trajectoire, dommages, vulnérabilités, prévention et apport des SIG",
+      "project_nature": "Dossier de recherche & géomatique",
+      "category": "Environnement",
+      "categories": [
+        "Environnement",
+        "Cartographie / SIG",
+        "Recherche scientifique",
+        "Projets universitaires"
+      ],
+      "period": "Dossier Master",
+      "territory": "Bassin Atlantique (Porto Rico, Hispaniola, côte Est américaine)",
+      "scale": "Régionale et littorale",
+      "cover_image": "/static/demo/cover-atlas-estuaire.png",
+      "summary": "Dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone Isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous QGIS.",
+      "keywords": [
+        "Ouragan Isaias",
+        "Risques littoraux",
+        "Submersion",
+        "QGIS",
+        "Prévention"
+      ],
+      "featured": true,
+      "order": 3,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-ctx-3",
+          "type": "context",
+          "title": "Présentation et contexte",
+          "enabled": true,
+          "content": "Dossier de recherche de niveau Master en urbanisme, aménagement du territoire, gestion des risques naturels et géomatique, fondé sur les données du National Hurricane Center (NHC) et la littérature scientifique.",
+          "items": []
+        },
+        {
+          "id": "b-prb-3",
+          "type": "problem",
+          "title": "Problématique",
+          "enabled": true,
+          "content": "Comment un cyclone classé au maximum en catégorie 1 a-t-il pu générer une combinaison étendue de submersions côtières, d'érosion dunaire, de crues et de pannes d'infrastructures ?",
+          "items": []
+        },
+        {
+          "id": "b-mth-3",
+          "type": "methodology",
+          "title": "Apport des SIG",
+          "enabled": true,
+          "content": "Croisement des trajectoires observées, des vulnérabilités bâties et des propositions méthodologiques de suivi cartographique sous QGIS.",
+          "items": []
+        }
+      ],
+      "maps": [],
+      "photos": [],
+      "documents": [
+        {
+          "title": "Ouragan Isaias (2020) — Étude territoriale et géomatique (PDF, 16 pages)",
+          "url": "/static/uploads/portfolio_import/etude-isaias-2020.pdf",
+          "file_type": "PDF",
+          "size_label": "16 pages"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    },
+    {
+      "id": "prj-bam",
+      "slug": "seisme-de-bam-2003-vulnerabilites-territoriales",
+      "title": "Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales",
+      "subtitle": "Destructions, vulnérabilités territoriales et risques infectieux après une catastrophe géophysique",
+      "project_nature": "Étude de cas & synthèse",
+      "category": "Recherche scientifique",
+      "categories": [
+        "Environnement",
+        "Recherche scientifique",
+        "Projets universitaires"
+      ],
+      "period": "Étude de cas (Iran, 2003)",
+      "territory": "Bam, province de Kerman (Iran)",
+      "scale": "Locale et régionale",
+      "cover_image": "/static/demo/cover-ilots-chaleur.png",
+      "summary": "Dossier d'étude de 14 pages analysant l'impact d'un séisme majeur sur les réseaux essentiels, l'habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme.",
+      "keywords": [
+        "Séisme de Bam",
+        "Risques naturels",
+        "Réseaux urbains",
+        "Vulnérabilité",
+        "Iran"
+      ],
+      "featured": false,
+      "order": 4,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-ctx-4",
+          "type": "context",
+          "title": "Présentation et contexte",
+          "enabled": true,
+          "content": "Étude de cas dédiée au séisme du 26 décembre 2003 à Bam (province de Kerman, Iran), replacée dans une approche comparative des catastrophes naturelles.",
+          "items": []
+        },
+        {
+          "id": "b-res-4",
+          "type": "results",
+          "title": "Enseignements territoriaux",
+          "enabled": true,
+          "content": "Mise en évidence de trois temporalités (immédiate, court terme, moyen/long terme) montrant le rôle déterminant des réseaux d'eau, d'assainissement, du logement précaire et des transformations urbaines post-catastrophe.",
+          "items": []
+        }
+      ],
+      "maps": [],
+      "photos": [],
+      "documents": [
+        {
+          "title": "Le séisme de Bam (2003) — Dossier d'étude (PDF, 14 pages)",
+          "url": "/static/uploads/portfolio_import/etude-bam-2003.pdf",
+          "file_type": "PDF",
+          "size_label": "14 pages"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    },
+    {
+      "id": "prj-med-comparatif",
+      "slug": "planification-maritime-comparee-espagne-italie-aquaculture",
+      "title": "Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce & France)",
+      "subtitle": "Notes de recherche : POEM espagnols, cadre multi-scalaire italien et intégration de l'aquaculture",
+      "project_nature": "Études comparatives européennes",
+      "category": "Aménagement littoral",
+      "categories": [
+        "Aménagement littoral",
+        "Urbanisme",
+        "Recherche scientifique",
+        "Projets universitaires"
+      ],
+      "period": "2025 – 2026",
+      "territory": "Méditerranée (Espagne, Italie, Grèce, France)",
+      "scale": "Nationale et façade méditerranéenne",
+      "cover_image": "/static/demo/cover-mobilite.png",
+      "summary": "Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l'arbitrage spatial des usages aquacoles.",
+      "keywords": [
+        "POEM Espagne",
+        "Italie",
+        "Aquaculture",
+        "Économie bleue",
+        "Directive 2014/89/UE"
+      ],
+      "featured": false,
+      "order": 5,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-ctx-5",
+          "type": "context",
+          "title": "Présentation et contexte",
+          "enabled": true,
+          "content": "Trois dossiers d'analyse rédigés en appui aux travaux sur la planification de l'espace maritime en Méditerranée : étude du cas espagnol (POEM), analyse du cadre italien multi-scalaire et comparaison des régimes aquacoles (Espagne, Grèce, France).",
+          "items": []
+        }
+      ],
+      "maps": [],
+      "photos": [],
+      "documents": [
+        {
+          "title": "Aquaculture — Cas comparatif (PDF généré)",
+          "url": "/static/uploads/portfolio_import/aquaculture-cas-comparatif.pdf",
+          "file_type": "PDF",
+          "size_label": "Note comparative"
+        },
+        {
+          "title": "Planification maritime — Espagne (PDF généré)",
+          "url": "/static/uploads/portfolio_import/planification-espagne.pdf",
+          "file_type": "PDF",
+          "size_label": "Note comparative"
+        },
+        {
+          "title": "Planification maritime — Italie (PDF généré)",
+          "url": "/static/uploads/portfolio_import/planification-italie.pdf",
+          "file_type": "PDF",
+          "size_label": "Note comparative"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    }
+  ],
+  "gis_maps": [
+    {
+      "id": "map-baie-somme-perimetre",
+      "title": "Aire d'étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme",
+      "description": "Carte produite dans le cadre du Diagnostic d'Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme, croisant l'aire d'étude communale, le périmètre du SCoT et les temps d'accès routiers.",
+      "map_kind": "static",
+      "format_label": "PNG HD",
+      "analysis_type": "Analyse spatiale",
+      "territory": "Baie de Somme & Côte Picarde",
+      "methodology": "Délimitation de périmètres SCoT et calcul d'isochrones routiers (20, 30, 40 min) sous QGIS.",
+      "data_sources": "Fond OpenStreetMap · Limites SCoT et aire d'étude DAT Baie de Somme",
+      "preview_image": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
+      "asset_url": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
+      "external_url": "",
+      "year": "2025–2026",
+      "order": 1,
+      "is_demo": false
+    },
+    {
+      "id": "map-ips-lycees",
+      "title": "Typologie des lycées publics — Indice de Position Sociale (IPS) et dispersion",
+      "description": "Carte bivariée en cercles proportionnels croisant l'IPS et l'écart-type des lycées publics (LEGT et LGT des LPO). Document de référence importé (réalisation : Joël Mariteau - SNES-FSU Bretagne).",
+      "map_kind": "static",
+      "format_label": "PNG HD",
+      "analysis_type": "Cartographie thématique",
+      "territory": "France métropolitaine et Corse",
+      "methodology": "Classification bivariée 3×3 (IPS × écart-type) et cercles proportionnels selon les effectifs.",
+      "data_sources": "Ministère de l'Éducation nationale (2021-2022) · Réalisation : Joël Mariteau - SNES-FSU Bretagne",
+      "preview_image": "/static/uploads/portfolio_import/carte-ips-et-v2.png",
+      "asset_url": "/static/uploads/portfolio_import/carte-ips-et-v2.png",
+      "external_url": "",
+      "year": "2022",
+      "order": 2,
+      "is_demo": false
+    },
+    {
+      "id": "map-submersion-interactive",
+      "title": "[Exemple] Démonstrateur WebSIG Leaflet — Vulnérabilité littorale",
+      "description": "Modèle de carte web interactive Leaflet (compatible export QGIS2Web) prêt à être remplacé par vos propres exports HTML depuis /admin.",
+      "map_kind": "interactive",
+      "format_label": "Leaflet / HTML",
+      "analysis_type": "Cartographie des risques",
+      "territory": "Démonstrateur littoral [Exemple]",
+      "methodology": "Affichage vectoriel interactif avec infobulles (modèle remplaçable).",
+      "data_sources": "OpenStreetMap / CARTO Dark · Données de démonstration",
+      "preview_image": "/static/demo/cover-littoral.png",
+      "asset_url": "/static/demo/carte-interactive-littoral.html",
+      "external_url": "",
+      "year": "Exemple",
+      "order": 3,
+      "is_demo": true
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub-memoire-m1",
+      "title": "Évaluation des enjeux environnementaux et gestion durable de l'espace maritime à travers les indicateurs spatiaux (France & Méditerranée)",
+      "nature": "Mémoire universitaire",
+      "author": "Alexandre Viella",
+      "year": "2026",
+      "research_domain": "Urbanisme, aménagement littoral & planification spatiale maritime",
+      "abstract": "Mémoire de Master 1 (69 pages) comparant les cadres réglementaires et les systèmes d'indicateurs spatiaux environnementaux en France et en Grèce (ULCO / Université de Thessalie).",
+      "keywords": [
+        "Planification maritime",
+        "Indicateurs spatiaux",
+        "France",
+        "Grèce",
+        "M1 Urbanisme"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/memoire-final-alexandre-viella.pdf",
+      "external_url": "",
+      "order": 1,
+      "is_demo": false
+    },
+    {
+      "id": "pub-dat-bds",
+      "title": "Diagnostic d'ancrage territorial de la Réserve Naturelle de la Baie de Somme",
+      "nature": "Étude territoriale",
+      "author": "Master 1 Urbanisme & Aménagement (ULCO) — dir. Mme Mao & M. Wattez",
+      "year": "2026",
+      "research_domain": "Aménagement littoral, biodiversité & gouvernance locale",
+      "abstract": "Diagnostic complet (160 pages) sur le périmètre, les usages (pêche, conchyliculture, chasse, tourisme), la perception locale et l'ancrage territorial de la RNBDS.",
+      "keywords": [
+        "Baie de Somme",
+        "Réserve Naturelle",
+        "DAT",
+        "Littoral",
+        "Gouvernance"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/dat-baie-de-somme-final.pdf",
+      "external_url": "",
+      "order": 2,
+      "is_demo": false
+    },
+    {
+      "id": "pub-isaias",
+      "title": "Ouragan Isaias (2020) — Étude territoriale et géomatique",
+      "nature": "Rapport d'étude",
+      "author": "Dossier de recherche Master (Alexandre Viella)",
+      "year": "2026",
+      "research_domain": "Gestion des risques naturels & géomatique",
+      "abstract": "Analyse de la trajectoire, des dommages multi-aléas (submersion, érosion, crues, réseaux), de la prévention et des apports méthodologiques des SIG sous QGIS (16 pages).",
+      "keywords": [
+        "Ouragan Isaias",
+        "Risques naturels",
+        "Géomatique",
+        "QGIS"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/etude-isaias-2020.pdf",
+      "external_url": "",
+      "order": 3,
+      "is_demo": false
+    },
+    {
+      "id": "pub-bam",
+      "title": "Le séisme de Bam (26 décembre 2003) et ses conséquences sanitaires",
+      "nature": "Étude territoriale",
+      "author": "Dossier d'étude (Alexandre Viella)",
+      "year": "2025",
+      "research_domain": "Risques géophysiques & vulnérabilités territoriales",
+      "abstract": "Synthèse documentaire de 14 pages sur l'impact du séisme de Bam sur les réseaux, le bâti, l'urbanisation post-catastrophe et les risques sanitaires associés.",
+      "keywords": [
+        "Bam 2003",
+        "Séisme",
+        "Vulnérabilité",
+        "Réseaux urbains"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/etude-bam-2003.pdf",
+      "external_url": "",
+      "order": 4,
+      "is_demo": false
+    },
+    {
+      "id": "pub-aquaculture",
+      "title": "L'aquaculture dans les systèmes de planification maritime en Méditerranée (Espagne, Grèce, France)",
+      "nature": "Note de synthèse",
+      "author": "Alexandre Viella",
+      "year": "2026",
+      "research_domain": "Économie bleue & planification spatiale maritime",
+      "abstract": "Comparaison de l'intégration spatiale et environnementale de l'aquaculture dans les plans maritimes nationaux suite à la Directive 2014/89/UE.",
+      "keywords": [
+        "Aquaculture",
+        "Méditerranée",
+        "Espagne",
+        "Grèce",
+        "France"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/aquaculture-cas-comparatif.pdf",
+      "external_url": "",
+      "order": 5,
+      "is_demo": false
+    },
+    {
+      "id": "pub-espagne",
+      "title": "La planification spatiale maritime en Espagne : POEM et approche écosystémique",
+      "nature": "Note de synthèse",
+      "author": "Alexandre Viella",
+      "year": "2026",
+      "research_domain": "Droit et planification maritime comparée",
+      "abstract": "Analyse du décret royal 363/2017, des Planes de Ordenación del Espacio Marítimo (POEM) et de l'articulation avec la directive-cadre stratégie pour le milieu marin.",
+      "keywords": [
+        "Espagne",
+        "POEM",
+        "Planification maritime",
+        "Indicateurs"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/planification-espagne.pdf",
+      "external_url": "",
+      "order": 6,
+      "is_demo": false
+    },
+    {
+      "id": "pub-italie",
+      "title": "La planification spatiale maritime en Italie : cadre multi-scalaire et limites opérationnelles",
+      "nature": "Note de synthèse",
+      "author": "Alexandre Viella",
+      "year": "2026",
+      "research_domain": "Droit et planification maritime comparée",
+      "abstract": "Étude du décret législatif n° 201/2016, de l'architecture multi-scalaire italienne et des enjeux d'adoption effective des plans maritimes.",
+      "keywords": [
+        "Italie",
+        "Planification maritime",
+        "Multi-scalaire",
+        "Directive 2014/89/UE"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/planification-italie.pdf",
+      "external_url": "",
+      "order": 7,
+      "is_demo": false
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid-demo-placeholder",
+      "title": "[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)",
+      "description": "Aucune vidéo n'était présente dans le dossier importé. Ajoutez vos propres liens YouTube ou Vimeo directement depuis /admin -> Audiovisuel (URL).",
+      "video_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "thumbnail_url": "/static/demo/cover-documentaire.png",
+      "date": "À personnaliser",
+      "category": "Présentations de projets",
+      "order": 1,
+      "is_demo": true
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-m1",
+      "kind": "Formation universitaire",
+      "title": "Master 1 : Urbanisme et aménagement – Politiques d'aménagement urbain et littoral",
+      "organization": "Université du Littoral Côte d'Opale (ULCO)",
+      "dates": "2025 — 2026",
+      "location": "Dunkerque, France",
+      "description": "Formation spécialisée en planification territoriale, aménagement littoral, politiques environnementales et analyse spatiale. Finaliste du Grand Hackathon Urbain à Dunkerque 2025.",
+      "missions": [
+        "Finaliste du Grand Hackathon Urbain à Dunkerque (2025)",
+        "Ateliers de diagnostic territorial (Baie de Somme) et recherche appliquée"
+      ],
+      "skills": [
+        "Urbanisme",
+        "Aménagement littoral",
+        "QGIS",
+        "Politiques publiques"
+      ],
+      "order": 1,
+      "is_demo": false
+    },
+    {
+      "id": "exp-stage-grece",
+      "kind": "Stage",
+      "title": "Stage de recherche — Planification spatiale maritime",
+      "organization": "Université de Thessalie",
+      "dates": "Mars 2026 — Juin 2026",
+      "location": "Volos, Grèce",
+      "description": "Stage académique consacré à l'analyse des indicateurs spatiaux appliqués à la planification maritime et au droit de l'urbanisme littoral.",
+      "missions": [
+        "Recherche sur les indicateurs spatiaux appliqués à la planification maritime",
+        "Production et analyse de cartographies thématiques",
+        "Analyse du droit de l'urbanisme / littoral et des réglementations environnementales"
+      ],
+      "skills": [
+        "Planification maritime",
+        "Indicateurs spatiaux",
+        "Cartographie thématique",
+        "Droit littoral"
+      ],
+      "order": 2,
+      "is_demo": false
+    },
+    {
+      "id": "exp-dat-bds",
+      "kind": "Projet de recherche",
+      "title": "Diagnostic territorial : Baie de Somme [cartographie, chiffrage]",
+      "organization": "Master 1 Urbanisme & Aménagement — ULCO",
+      "dates": "Octobre 2025 — Août 2026",
+      "location": "Baie de Somme, France",
+      "description": "Diagnostic d'Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme incluant analyse de données, benchmark et production cartographique.",
+      "missions": [
+        "Recherche et analyse de données territoriales",
+        "Benchmark de stratégies et études d'aménagement littoral",
+        "Conception de deux cartographies thématiques (dont aire d'étude, SCoT et isochrones)"
+      ],
+      "skills": [
+        "Diagnostic territorial",
+        "QGIS",
+        "Chiffrage",
+        "Aménagement littoral"
+      ],
+      "order": 3,
+      "is_demo": false
+    },
+    {
+      "id": "exp-saint-laurent",
+      "kind": "Projet de recherche",
+      "title": "Missions ponctuelles de recherche et rédaction",
+      "organization": "Travaux documentaires",
+      "dates": "Mars 2023 — 2026",
+      "location": "France",
+      "description": "Recherches documentaires et rédaction structurée sur des thématiques fluviales et territoriales.",
+      "missions": [
+        "Recherche et sélection de ressources documentaires sur le fleuve Saint-Laurent",
+        "Structuration et rédaction de travaux à partir de sources documentaires"
+      ],
+      "skills": [
+        "Recherche bibliographique",
+        "Analyse documentaire",
+        "Rédaction"
+      ],
+      "order": 4,
+      "is_demo": false
+    },
+    {
+      "id": "exp-licence",
+      "kind": "Formation universitaire",
+      "title": "Licence d'Histoire mention Art et Patrimoine [Mention Bien]",
+      "organization": "Université de Pau et des Pays de l'Adour",
+      "dates": "2022 — 2025",
+      "location": "Pau, France",
+      "description": "Formation universitaire développant la maîtrise de l'analyse documentaire, de la synthèse critique et de l'approche patrimoniale des territoires.",
+      "missions": [
+        "Compétences en analyse documentaire et synthèse critique",
+        "Participation au concours : Les Olympiades Nationales de Mathématiques"
+      ],
+      "skills": [
+        "Analyse documentaire",
+        "Synthèse critique",
+        "Patrimoine"
+      ],
+      "order": 5,
+      "is_demo": false
+    },
+    {
+      "id": "exp-lourdes",
+      "kind": "Expérience professionnelle",
+      "title": "Accueil Notre-Dame Lourdes — CDD",
+      "organization": "Accueil Notre-Dame Lourdes",
+      "dates": "Juin–Sept. 2024 & Juin–Sept. 2026",
+      "location": "Lourdes, France",
+      "description": "Missions saisonnières en équipe dans le secteur de l'accueil et de l'accompagnement.",
+      "missions": [
+        "Entretien des locaux dans le respect des normes d'hygiène et de sécurité",
+        "Travail en équipe et respect des consignes",
+        "Préparation et animation d'évènements pour les malades"
+      ],
+      "skills": [
+        "Travail en équipe",
+        "Organisation",
+        "Animation"
+      ],
+      "order": 6,
+      "is_demo": false
+    }
+  ]
+}

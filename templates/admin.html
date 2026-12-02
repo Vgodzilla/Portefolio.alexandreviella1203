@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <link rel="stylesheet" href="/static/css/design-system.css" />
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+  <header class="admin-topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <strong style="font-size:16px;">Studio CMS · Portfolio</strong>
+      <span id="saveStatus" class="toast-status">Données synchronisées</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <a href="/" target="_blank" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11px;">Voir le site</a>
+      <button type="button" id="buildStaticBtn" class="btn-pill btn-pill-blue" style="padding:8px 14px;font-size:11px;">Exporter GitHub Pages</button>
+      <a href="/api/admin/export" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11px;">Exporter JSON</a>
+      <label class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11px;cursor:pointer;">
+        Importer JSON
+        <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+      </label>
+      <button type="button" id="resetDemoBtn" class="btn-mini danger">Réinitialiser démo</button>
+      <button type="button" id="saveAllBtn" class="btn-pill btn-pill-primary" style="padding:9px 18px;font-size:11.5px;">Enregistrer</button>
+      <button type="button" id="logoutBtn" class="btn-mini">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <nav class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-tab="profile">Profil & Chiffres</button>
+      <button type="button" class="admin-tab" data-tab="projects">Projets</button>
+      <button type="button" class="admin-tab" data-tab="maps">Cartographie & SIG</button>
+      <button type="button" class="admin-tab" data-tab="publications">Recherche & PDF</button>
+      <button type="button" class="admin-tab" data-tab="videos">Audiovisuel (URL)</button>
+      <button type="button" class="admin-tab" data-tab="skills">Compétences</button>
+      <button type="button" class="admin-tab" data-tab="experiences">Parcours</button>
+      <button type="button" class="admin-tab" data-tab="messages">Messages reçus</button>
+    </nav>
+
+    <div id="tab-profile" class="admin-panel active"></div>
+    <div id="tab-projects" class="admin-panel"></div>
+    <div id="tab-maps" class="admin-panel"></div>
+    <div id="tab-publications" class="admin-panel"></div>
+    <div id="tab-videos" class="admin-panel"></div>
+    <div id="tab-skills" class="admin-panel"></div>
+    <div id="tab-experiences" class="admin-panel"></div>
+    <div id="tab-messages" class="admin-panel"></div>
+  </main>
+
+  <input type="file" id="globalFileUploader" style="display:none;" />
+  <script src="/static/js/admin.js" defer></script>
+</body>
+</html>

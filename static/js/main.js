@@ -1,0 +1,371 @@
+/* Interactions publiques : navigation, scrollspy, filtres, carrousel, modales (carte/PDF/vidéo/photo), formulaire contact */
+
+document.addEventListener("DOMContentLoaded", () => {
+  initMobileDrawer();
+  initScrollSpy();
+  initScrollReveal();
+  initShowcaseCarousel();
+  initProjectFilters();
+  initMapFilters();
+  initPublicationFilters();
+  initExperienceFilters();
+  initInteractiveSkills();
+  initUniversalModal();
+  initContactForm();
+});
+
+function initMobileDrawer() {
+  const btn = document.getElementById("mobileMenuBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  if (!btn || !drawer) return;
+
+  btn.addEventListener("click", () => {
+    const isOpen = drawer.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      drawer.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll("#sidebarNav .nav-link[data-section]"));
+  if (!navLinks.length) return;
+
+  const sections = navLinks
+    .map((lnk) => document.getElementById(lnk.dataset.section))
+    .filter(Boolean);
+
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((l) => l.classList.toggle("active", l.dataset.section === id));
+        }
+      });
+    },
+    { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+function initScrollReveal() {
+  const blocks = document.querySelectorAll(".reveal-ready");
+  if (!blocks.length) return;
+  if (!("IntersectionObserver" in window)) {
+    blocks.forEach((b) => b.classList.add("revealed"));
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06 }
+  );
+  blocks.forEach((b) => obs.observe(b));
+}
+
+function initShowcaseCarousel() {
+  const slides = Array.from(document.querySelectorAll(".showcase-slide"));
+  const dots = Array.from(document.querySelectorAll("[data-slide-dot]"));
+  const prevBtn = document.getElementById("showcasePrev");
+  const nextBtn = document.getElementById("showcaseNext");
+  if (slides.length <= 1) return;
+
+  let current = 0;
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    dots.forEach((d, i) => d.classList.toggle("active", i === current));
+  }
+
+  prevBtn?.addEventListener("click", () => showSlide(current - 1));
+  nextBtn?.addEventListener("click", () => showSlide(current + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => showSlide(Number(dot.dataset.slideDot)));
+  });
+}
+
+function initProjectFilters() {
+  const searchInput = document.getElementById("projectSearchInput");
+  const filterBtns = Array.from(document.querySelectorAll("[data-project-filter]"));
+  const cards = Array.from(document.querySelectorAll(".project-card"));
+  const emptyState = document.getElementById("projectsEmptyState");
+  if (!cards.length) return;
+
+  let activeCategory = "all";
+
+  function applyFilters() {
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cats = (card.dataset.categories || "").split("|");
+      const haystack = card.dataset.search || "";
+      const matchCat = activeCategory === "all" || cats.includes(activeCategory);
+      const matchSearch = !query || haystack.includes(query);
+      const show = matchCat && matchSearch;
+      card.style.display = show ? "" : "none";
+      if (show) visibleCount += 1;
+    });
+
+    if (emptyState) {
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.projectFilter || "all";
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener("input", applyFilters);
+}
+
+function initMapFilters() {
+  const btns = Array.from(document.querySelectorAll("[data-map-filter]"));
+  const cards = Array.from(document.querySelectorAll(".map-card"));
+  if (!btns.length || !cards.length) return;
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.mapFilter || "all";
+      btns.forEach((b) => b.classList.toggle("active", b === btn));
+      cards.forEach((c) => {
+        const kind = c.dataset.mapKind;
+        const analysis = c.dataset.analysisType;
+        const match = val === "all" || val === kind || val === analysis;
+        c.style.display = match ? "" : "none";
+      });
+    });
+  });
+}
+
+function initPublicationFilters() {
+  const btns = Array.from(document.querySelectorAll("[data-pub-filter]"));
+  const cards = Array.from(document.querySelectorAll(".pub-card"));
+  if (!btns.length || !cards.length) return;
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nature = btn.dataset.pubFilter || "all";
+      btns.forEach((b) => b.classList.toggle("active", b === btn));
+      cards.forEach((c) => {
+        const show = nature === "all" || c.dataset.pubNature === nature;
+        c.style.display = show ? "" : "none";
+      });
+    });
+  });
+}
+
+function initExperienceFilters() {
+  const btns = Array.from(document.querySelectorAll("[data-exp-filter]"));
+  const cards = Array.from(document.querySelectorAll(".timeline-card"));
+  if (!btns.length || !cards.length) return;
+
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.expFilter || "all";
+      btns.forEach((b) => b.classList.toggle("active", b === btn));
+      cards.forEach((c) => {
+        const show = kind === "all" || c.dataset.expKind === kind;
+        c.style.display = show ? "" : "none";
+      });
+    });
+  });
+}
+
+function initInteractiveSkills() {
+  document.querySelectorAll("[data-skill-category]").forEach((catCard) => {
+    const pills = Array.from(catCard.querySelectorAll(".skill-pill"));
+    const output = catCard.querySelector("[data-skill-output]");
+    if (!pills.length || !output) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        output.textContent = pill.dataset.skillDesc || pill.textContent;
+      });
+    });
+  });
+}
+
+function initUniversalModal() {
+  const modal = document.getElementById("mediaModal");
+  const titleEl = document.getElementById("mediaModalTitle");
+  const badgeEl = document.getElementById("mediaModalBadge");
+  const bodyEl = document.getElementById("mediaModalBody");
+  const extEl = document.getElementById("mediaModalExternal");
+  const closeBtn = document.getElementById("mediaModalClose");
+  if (!modal || !bodyEl) return;
+
+  function closeModal() {
+    modal.classList.remove("open");
+    bodyEl.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  function openModal({ type, title, badge, src, external }) {
+    titleEl.textContent = title || "Aperçu";
+    badgeEl.textContent = badge || "MÉDIA";
+
+    if (external) {
+      extEl.href = external;
+      extEl.style.display = "inline-flex";
+    } else if (src) {
+      extEl.href = src;
+      extEl.style.display = "inline-flex";
+    } else {
+      extEl.style.display = "none";
+    }
+
+    bodyEl.innerHTML = "";
+    if (!src) {
+      const msg = document.createElement("div");
+      msg.className = "video-error-box";
+      msg.textContent = "Ressource indisponible ou URL manquante.";
+      bodyEl.appendChild(msg);
+    } else if (type === "image") {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = title || "Visuel";
+      img.className = "modal-image-full";
+      bodyEl.appendChild(img);
+    } else if (type === "pdf") {
+      const iframe = document.createElement("iframe");
+      iframe.src = src;
+      iframe.title = title || "Document PDF";
+      iframe.className = "modal-iframe";
+      bodyEl.appendChild(iframe);
+
+      const hint = document.createElement("div");
+      hint.style.cssText = "font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center;";
+      hint.innerHTML = `<span>Si votre navigateur bloque l'aperçu PDF intégré, utilisez le bouton « Ouvrir l'onglet » ci-dessus.</span>`;
+      bodyEl.appendChild(hint);
+    } else if (type === "video") {
+      const wrap = document.createElement("div");
+      wrap.className = "modal-video-wrap";
+      const iframe = document.createElement("iframe");
+      iframe.src = src;
+      iframe.title = title || "Lecteur vidéo";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      wrap.appendChild(iframe);
+      bodyEl.appendChild(wrap);
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = src;
+      iframe.title = title || "Carte interactive";
+      iframe.className = "modal-iframe";
+      bodyEl.appendChild(iframe);
+    }
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  document.addEventListener("click", (evt) => {
+    const trigger = evt.target.closest("[data-modal-type]");
+    if (!trigger) return;
+    evt.preventDefault();
+    openModal({
+      type: trigger.dataset.modalType,
+      title: trigger.dataset.modalTitle,
+      badge: trigger.dataset.modalBadge,
+      src: trigger.dataset.modalSrc,
+      external: trigger.dataset.modalExternal,
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (evt) => {
+    if (evt.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (evt) => {
+    if (evt.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+}
+
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+  const feedback = document.getElementById("contactFeedback");
+  const submitBtn = document.getElementById("contactSubmitBtn");
+  if (!form || !feedback) return;
+
+  form.addEventListener("submit", async (evt) => {
+    evt.preventDefault();
+    feedback.className = "form-feedback";
+    feedback.textContent = "";
+
+    const payload = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      organization: form.organization.value.trim(),
+      subject: form.subject.value.trim(),
+      message: form.message.value.trim(),
+    };
+
+    if (payload.name.length < 2 || !payload.email.includes("@") || payload.subject.length < 2 || payload.message.length < 10) {
+      feedback.className = "form-feedback err";
+      feedback.textContent = "Merci de renseigner votre nom, un e-mail valide, un objet et un message d'au moins 10 caractères.";
+      return;
+    }
+
+    if (document.body.dataset.staticMode === "true") {
+      const targetEmail = document.body.dataset.contactEmail || "alexandreviella0@gmail.com";
+      const bodyLines = [
+        `Nom : ${payload.name}`,
+        payload.organization ? `Structure : ${payload.organization}` : "",
+        `Email : ${payload.email}`,
+        "",
+        payload.message,
+      ].filter(Boolean).join("\n");
+      const mailto = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(bodyLines)}`;
+      feedback.className = "form-feedback ok";
+      feedback.textContent = `Ouverture de votre messagerie vers ${targetEmail}...`;
+      window.location.href = mailto;
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Envoi en cours...";
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.detail || "Erreur lors de l'envoi.");
+      }
+      feedback.className = "form-feedback ok";
+      feedback.textContent = data.message || "Message envoyé avec succès.";
+      form.reset();
+    } catch (err) {
+      feedback.className = "form-feedback err";
+      feedback.textContent = err.message || "Impossible d'enregistrer votre message.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Envoyer le message";
+    }
+  });
+}

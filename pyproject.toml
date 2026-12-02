@@ -1,0 +1,30 @@
+[project]
+name = "portfolio-urbanisme"
+version = "0.1.0"
+description = "Portfolio personnel interactif en urbanisme, aménagement, SIG et recherche avec Studio CMS intégré"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "fpdf2>=2.9.0",
+    "jinja2>=3.1.6",
+    "pillow>=13.0.0",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[project.scripts]
+portfolio-urbanisme = "portfolio_urbanisme:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
