@@ -5,7 +5,7 @@
     "expertise": "Master 2 Urbanisme & Aménagement — Dynamiques territoriales, littoral & SIG",
     "location": "Dunkerque / Littoral Côte d'Opale · France",
     "avatar_url": "/static/uploads/portfolio_import/portrait-alexandre-viella.png",
-    "hero_image_url": "/static/uploads/portfolio_import/portrait-alexandre-viella.png",
+    "hero_image_url": "/static/uploads/portfolio_import/hero-presentation.jpg",
     "hero_intro": "Étudiant en Master Aménagement et Urbanisme (Université du Littoral Côte d'Opale), spécialisé dans les dynamiques territoriales, l'aménagement littoral et les politiques environnementales. Je m'intéresse aux transformations des territoires, aux enjeux de transition écologique et aux outils de représentation et d'analyse spatiale.",
     "about_headline": "Articuler diagnostic territorial, planification maritime et analyse spatiale sous SIG pour éclairer les transitions des espaces littoraux et urbains.",
     "about_body": "Issu d'une Licence d'Histoire mention Art et Patrimoine (Université de Pau, Mention Bien) et actuellement en Master 1 Urbanisme et Aménagement à l'ULCO (Dunkerque), j'ai complété mon parcours par un stage de recherche à l'Université de Thessalie (Volos, Grèce) sur les indicateurs spatiaux de planification maritime.",
@@ -18,7 +18,7 @@
     "socials": [
       {
         "label": "LinkedIn — Alexandre Viella",
-        "url": "www.linkedin.com/in/alexandre-viella-214930209",
+        "url": "https://www.linkedin.com/in/alexandre-viella-214930209",
         "icon": "linkedin"
       },
       {
@@ -401,7 +401,7 @@
       "period": "Octobre 2025 – Août 2026",
       "territory": "Réserve Naturelle de la Baie de Somme & Côte Picarde",
       "scale": "Intercommunale, SCoT et isochrones 20–40 min",
-      "cover_image": "/static/uploads/itineraire-lumineux-autour-de-la-baie-de-somme-03b35206.png",
+      "cover_image": "/static/uploads/portfolio_import/cover-baie-de-somme.jpg",
       "summary": "Diagnostic d'Ancrage Territorial (160 pages) mené en Master 1 sous la direction de Mme Mao et M. Wattez, couplé à l'analyse cartographique sous QGIS de l'aire d'étude, du SCoT et des isochrones d'accessibilité.",
       "keywords": [],
       "featured": true,
@@ -468,7 +468,7 @@
       "period": "8 - 27 octobre 2026",
       "territory": "Bassin Atlantique (Porto Rico, Hispaniola, côte Est américaine)",
       "scale": "Régionale et littorale",
-      "cover_image": "/static/uploads/t-shirt-text-removal-edit-2-b19daa9c.png",
+      "cover_image": "/static/uploads/portfolio_import/cover-isaias.jpg",
       "summary": "Dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone Isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous QGIS.",
       "keywords": [],
       "featured": true,
@@ -529,7 +529,7 @@
       "period": "Étude de cas (Iran, 2003)",
       "territory": "Bam, province de Kerman (Iran)",
       "scale": "Locale et régionale",
-      "cover_image": "/static/uploads/t-shirt-text-removal-edit-3-164892fd.png",
+      "cover_image": "/static/uploads/portfolio_import/cover-bam.jpg",
       "summary": "Dossier d'étude de 14 pages analysant l'impact d'un séisme majeur sur les réseaux essentiels, l'habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme.",
       "keywords": [],
       "featured": false,
@@ -583,7 +583,7 @@
       "period": "2025 – 2026",
       "territory": "Méditerranée (Espagne, Italie, Grèce, France)",
       "scale": "Nationale et façade méditerranéenne",
-      "cover_image": "/static/uploads/28814086-6677-415d-881d-0563adb4de92-266df65c.png",
+      "cover_image": "/static/uploads/portfolio_import/cover-mediterranee.jpg",
       "summary": "Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l'arbitrage spatial des usages aquacoles fait et non publié dans mon projet de mémoire final",
       "keywords": [],
       "featured": false,
@@ -619,6 +619,136 @@
           "url": "/static/uploads/portfolio_import/planification-italie.pdf",
           "file_type": "PDF",
           "size_label": "Note comparative"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    },
+    {
+      "id": "prj-saint-laurent-quebec",
+      "slug": "fleuve-saint-laurent-exploitation-forestiere-ecosystemes-quebec",
+      "title": "Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)",
+      "subtitle": "Trois volets d'analyse : forêt laurentienne (XIXe s.), exportations vers la France (XXe s.) et Bas-Saint-Laurent",
+      "project_nature": "Dossier de recherche documentaire & environnementale",
+      "category": "Environnement",
+      "categories": [
+        "Environnement",
+        "Recherche scientifique",
+        "Urbanisme",
+        "Projets universitaires"
+      ],
+      "period": "2023 – 2026 (Missions de recherche Saint-Laurent)",
+      "territory": "Vallée du fleuve Saint-Laurent & Québec (Bas-Saint-Laurent, Côte-Nord, Saguenay–Lac-Saint-Jean, Abitibi)",
+      "scale": "Bassin laurentien, régional et transatlantique",
+      "cover_image": "/static/uploads/portfolio_import/cover-saint-laurent.jpg",
+      "summary": "Synthèse réunissant trois travaux consacrés aux transformations des écosystèmes forestiers du bassin du Saint-Laurent au Québec : commerce impérial britannique du XIXe siècle, demande française de reconstruction au XXe siècle et mutations hydrologiques et industrielles du Bas-Saint-Laurent.",
+      "keywords": [
+        "Fleuve Saint-Laurent",
+        "Québec",
+        "Bas-Saint-Laurent",
+        "Forêt boréale",
+        "Histoire environnementale",
+        "Gestion durable"
+      ],
+      "featured": true,
+      "order": 6,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-sl-ctx",
+          "type": "context",
+          "title": "Présentation générale et contexte",
+          "enabled": true,
+          "content": "Ce dossier réunit trois recherches complémentaires menées autour du bassin du fleuve Saint-Laurent et des forêts québécoises. Du XIXe siècle à la période contemporaine, le corridor fluvio-estuarien du Saint-Laurent et ses affluents (Rimouski, Matane, Saint-Maurice, Gatineau) ont structuré l'exploitation, le flottage puis l'acheminement portuaire (Québec, Trois-Rivières) du bois vers l'Europe.",
+          "items": []
+        },
+        {
+          "id": "b-sl-prb",
+          "type": "problem",
+          "title": "Problématique transversale",
+          "enabled": true,
+          "content": "Comment les pressions économiques internationales — d'abord britanniques après 1763 et le blocus continental de 1806, puis françaises lors des reconstructions de 1918 et 1945 — ont-elles remodelé durablement la composition forestière, la dynamique hydrique et les équilibres socio-écologiques du Québec laurentien ?",
+          "items": []
+        },
+        {
+          "id": "b-sl-volet1",
+          "type": "custom",
+          "title": "Volet 1 — La Forêt Laurentienne (XIXe siècle & « hectares fantômes »)",
+          "enabled": true,
+          "content": "Après la conquête britannique de 1763 et le blocus napoléonien de 1806, les exportations de bois équarri passent de 30 000 tonnes en 1802 à plus de 300 000 tonnes en 1812, atteignant plus de 54 millions de m³ exportés vers l'Europe entre 1793 et 1900. La notion d'« hectares fantômes » éclaire l'ampleur réelle de la déforestation (près de 700 000 ha de pinède et jusqu'à 30 % de pertes non comptabilisées), provoquant le recul du pin blanc, l'érosion des sols nus et la baisse des populations de caribous forestiers.",
+          "items": [
+            "Boom portuaire à Québec et Trois-Rivières porté par les tarifs préférentiels britanniques.",
+            "Contrecoup temporaire lors de la crise économique de 1873 puis reprise des années 1880.",
+            "Importance actuelle de la forêt boréale laurentienne comme puits de carbone face au climat."
+          ]
+        },
+        {
+          "id": "b-sl-volet2",
+          "type": "custom",
+          "title": "Volet 2 — L'empreinte française sur la forêt boréale québécoise (XXe siècle)",
+          "enabled": true,
+          "content": "Pour combler son déficit en bois d'œuvre et en bois maritime (coques et quais en mélèze laricin) après les deux guerres mondiales, la France importe massivement du bois québécois (jusqu'à 1,2 million de m³ en 1952 depuis l'Abitibi-Témiscamingue, la Côte-Nord et le Saguenay–Lac-Saint-Jean). Entre 1930 et 1970, les coupes à blanc fragmentent près de 60 % des forêts anciennes en Côte-Nord et réduisent de plus de 40 % l'habitat du caribou forestier.",
+          "items": [
+            "Crise forestière des années 1980 : -30 % de bois d'œuvre, +120 scieries fermées, 15 % de chômage en Abitibi.",
+            "Tournant vers la transformation locale (pâte et papier) et pollutions fluviales (Saint-Maurice, années 1990).",
+            "Réformes dès 1984 (quotas, reboisement de 300 M d'arbres) puis Loi sur l'aménagement durable du territoire forestier (2013)."
+          ]
+        },
+        {
+          "id": "b-sl-volet3",
+          "type": "custom",
+          "title": "Volet 3 — La surexploitation forestière au Bas-Saint-Laurent",
+          "enabled": true,
+          "content": "Avant l'ère commerciale, la forêt du Bas-Saint-Laurent (épinette blanche, sapin baumier, cèdre blanc) régulait l'hydrologie des rivières Rimouski et Matane. Dès les années 1820, le flottage du bois et les moulins à scie alimentent Québec (1,2 M de tonnes de bois équarri dès 1832). L'épuisement rapide des pins blancs (alertes dès 1875), l'arrivée des scieries à vapeur et du chemin de fer Intercolonial (1885) accélèrent la bascule vers des forêts secondaires dominées par l'érable et le peuplier.",
+          "items": [
+            "Modification des régimes hydriques locaux et assèchement relatif des sols sous peuplements feuillus.",
+            "Déplacement des coupes en amont (rivières Gatineau, La Lièvre) et concurrence nord-américaine.",
+            "Passage progressif de l'exploitation brute vers la gestion scientifique et les aires protégées."
+          ]
+        },
+        {
+          "id": "b-sl-ter",
+          "type": "territory",
+          "title": "Territoire d'étude & méthodologie documentaire",
+          "enabled": true,
+          "content": "Corpus historique, économique et écologique croisant l'échelle du bassin hydrographique Grands Lacs / Saint-Laurent avec les sous-ensembles régionaux du Québec (Bas-Saint-Laurent, Côte-Nord, Saguenay–Lac-Saint-Jean, Abitibi-Témiscamingue, Outaouais).",
+          "items": []
+        },
+        {
+          "id": "b-sl-res",
+          "type": "results",
+          "title": "Synthèse et enseignements pour l'aménagement durable",
+          "enabled": true,
+          "content": "Ces trois études démontrent qu'une ressource renouvelable exploitée sans régulation à long terme subit des recompositions écologiques parfois irréversibles. Elles rappellent la nécessité d'articuler filières économiques, préservation des continuités forestières, qualité hydrique des bassins versants et adaptation au changement climatique.",
+          "items": []
+        }
+      ],
+      "maps": [],
+      "photos": [
+        {
+          "url": "/static/uploads/portfolio_import/cover-saint-laurent.jpg",
+          "caption": "Bassin hydrographique des Grands Lacs et du fleuve Saint-Laurent (territoire d'étude)"
+        }
+      ],
+      "documents": [
+        {
+          "title": "1. La Forêt Laurentienne : une richesse naturelle fragilisée (4 pages, PDF)",
+          "url": "/static/uploads/portfolio_import/foret-laurentienne-exploitation.pdf",
+          "file_type": "PDF",
+          "size_label": "4 pages"
+        },
+        {
+          "title": "2. L'empreinte française sur la forêt boréale québécoise (3 pages, PDF)",
+          "url": "/static/uploads/portfolio_import/empreinte-francaise-foret-quebecoise.pdf",
+          "file_type": "PDF",
+          "size_label": "3 pages"
+        },
+        {
+          "title": "3. La surexploitation forestière au Bas-Saint-Laurent (8 pages, PDF)",
+          "url": "/static/uploads/portfolio_import/surexploitation-forestiere-bas-saint-laurent.pdf",
+          "file_type": "PDF",
+          "size_label": "8 pages"
         }
       ],
       "external_links": [],
@@ -814,6 +944,63 @@
       "pdf_url": "/static/uploads/portfolio_import/planification-italie.pdf",
       "external_url": "",
       "order": 7,
+      "is_demo": false
+    },
+    {
+      "id": "pub-sl-laurentienne",
+      "title": "La Forêt Laurentienne : une richesse naturelle fragilisée par l'exploitation",
+      "nature": "Étude territoriale",
+      "author": "Alexandre Viella",
+      "year": "2025",
+      "research_domain": "Histoire environnementale & territoires (Québec / Saint-Laurent)",
+      "abstract": "Étude de l'exploitation forestière du XIXe siècle dans la vallée du Saint-Laurent et de son empreinte écologique.",
+      "keywords": [
+        "Saint-Laurent",
+        "Québec",
+        "Forêt laurentienne",
+        "Environnement"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/foret-laurentienne-exploitation.pdf",
+      "external_url": "",
+      "order": 8,
+      "is_demo": false
+    },
+    {
+      "id": "pub-sl-empreinte",
+      "title": "L'empreinte française sur la forêt boréale québécoise : un legs entre prospérité et dévastation",
+      "nature": "Étude territoriale",
+      "author": "Alexandre Viella",
+      "year": "2025",
+      "research_domain": "Ressources forestières, économie & environnement (Québec)",
+      "abstract": "Analyse des exportations de bois québécois vers la France au XXe siècle et de la transition vers la gestion durable.",
+      "keywords": [
+        "Québec",
+        "France",
+        "Forêt boréale",
+        "Gestion durable"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/empreinte-francaise-foret-quebecoise.pdf",
+      "external_url": "",
+      "order": 9,
+      "is_demo": false
+    },
+    {
+      "id": "pub-sl-bas-saint-laurent",
+      "title": "La surexploitation forestière au Bas-Saint-Laurent : un écosystème fragilisé",
+      "nature": "Étude territoriale",
+      "author": "Alexandre Viella",
+      "year": "2025",
+      "research_domain": "Dynamiques territoriales & milieux forestiers (Bas-Saint-Laurent)",
+      "abstract": "Dossier de 8 pages sur le flottage du bois, les mutations industrielles et l'équilibre écologique au Bas-Saint-Laurent.",
+      "keywords": [
+        "Bas-Saint-Laurent",
+        "Saint-Laurent",
+        "Québec",
+        "Écosystèmes"
+      ],
+      "pdf_url": "/static/uploads/portfolio_import/surexploitation-forestiere-bas-saint-laurent.pdf",
+      "external_url": "",
+      "order": 10,
       "is_demo": false
     }
   ],
