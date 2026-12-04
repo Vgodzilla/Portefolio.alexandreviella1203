@@ -2,7 +2,7 @@
   "profile": {
     "full_name": "Alexandre Viella",
     "title": "Urbanisme · Aménagement urbain et littoral · Cartographie & Recherche",
-    "expertise": "Master 1 Urbanisme & Aménagement — Dynamiques territoriales, littoral & SIG",
+    "expertise": "Master 2 Urbanisme & Aménagement — Dynamiques territoriales, littoral & SIG",
     "location": "Dunkerque / Littoral Côte d'Opale · France",
     "avatar_url": "/static/uploads/portfolio_import/portrait-alexandre-viella.png",
     "hero_image_url": "/static/uploads/portfolio_import/portrait-alexandre-viella.png",
@@ -18,12 +18,12 @@
     "socials": [
       {
         "label": "LinkedIn — Alexandre Viella",
-        "url": "https://www.linkedin.com",
+        "url": "www.linkedin.com/in/alexandre-viella-214930209",
         "icon": "linkedin"
       },
       {
         "label": "Site Google",
-        "url": "https://sites.google.com/view/alexandreviella",
+        "url": "https://sites.google.com/view/alexandreviella/accueil",
         "icon": "globe"
       },
       {
@@ -36,23 +36,16 @@
   "key_figures": [
     {
       "id": "kf-projets",
-      "value": "05",
+      "value": "8",
       "label": "Projets & études",
-      "detail": "Mémoire M1, DAT Baie de Somme et études de cas",
+      "detail": "Mémoire , DAT, étude de risque et études de cas",
       "is_demo": false
     },
     {
       "id": "kf-cartes",
-      "value": "02+",
+      "value": "10+",
       "label": "Cartes importées",
       "detail": "Isochrones Baie de Somme & carte bivariée IPS",
-      "is_demo": false
-    },
-    {
-      "id": "kf-recherche",
-      "value": "07",
-      "label": "Travaux & notes PDF",
-      "detail": "Mémoire, DAT, études risques & notes comparatives",
       "is_demo": false
     },
     {
@@ -314,15 +307,13 @@
     "Cartographie / SIG",
     "Environnement",
     "Recherche scientifique",
-    "Audiovisuel",
-    "Projets universitaires",
-    "Projets professionnels"
+    "Audiovisuel"
   ],
   "projects": [
     {
       "id": "prj-memoire-psm",
       "slug": "indicateurs-spatiaux-planification-maritime-france-grece",
-      "title": "Évaluation des enjeux environnementaux et planification spatiale maritime (France & Grèce)",
+      "title": "Évaluation des enjeux de planification spatiale maritime (France & Grèce)",
       "subtitle": "Mémoire de Master 1 : les indicateurs spatiaux dans les plans maritimes en France et en Méditerranée",
       "project_nature": "Mémoire universitaire (M1)",
       "category": "Aménagement littoral",
@@ -335,15 +326,9 @@
       "period": "2025 – 2026 (Stage Volos, Grèce)",
       "territory": "France & Grèce (façades maritimes méditerranéennes)",
       "scale": "Nationale et bassins maritimes",
-      "cover_image": "/static/demo/cover-littoral.png",
+      "cover_image": "/static/uploads/t-shirt-text-removal-edit-2dc66c0d.png",
       "summary": "Mémoire de Master 1 (69 pages) réalisé dans le cadre du stage de recherche à l'Université de Thessalie (Volos, Grèce), comparant les dispositifs de gestion maritime et les indicateurs environnementaux entre la France et la Grèce.",
-      "keywords": [
-        "Planification maritime",
-        "Indicateurs spatiaux",
-        "Directive 2014/89/UE",
-        "France",
-        "Grèce"
-      ],
+      "keywords": [],
       "featured": true,
       "order": 1,
       "is_demo": false,
@@ -416,15 +401,9 @@
       "period": "Octobre 2025 – Août 2026",
       "territory": "Réserve Naturelle de la Baie de Somme & Côte Picarde",
       "scale": "Intercommunale, SCoT et isochrones 20–40 min",
-      "cover_image": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
+      "cover_image": "/static/uploads/itineraire-lumineux-autour-de-la-baie-de-somme-03b35206.png",
       "summary": "Diagnostic d'Ancrage Territorial (160 pages) mené en Master 1 sous la direction de Mme Mao et M. Wattez, couplé à l'analyse cartographique sous QGIS de l'aire d'étude, du SCoT et des isochrones d'accessibilité.",
-      "keywords": [
-        "Baie de Somme",
-        "DAT",
-        "SCoT",
-        "Isochrones QGIS",
-        "Réserve Naturelle"
-      ],
+      "keywords": [],
       "featured": true,
       "order": 2,
       "is_demo": false,
@@ -486,18 +465,12 @@
         "Recherche scientifique",
         "Projets universitaires"
       ],
-      "period": "Dossier Master",
+      "period": "8 - 27 octobre 2026",
       "territory": "Bassin Atlantique (Porto Rico, Hispaniola, côte Est américaine)",
       "scale": "Régionale et littorale",
-      "cover_image": "/static/demo/cover-atlas-estuaire.png",
+      "cover_image": "/static/uploads/t-shirt-text-removal-edit-2-b19daa9c.png",
       "summary": "Dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone Isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous QGIS.",
-      "keywords": [
-        "Ouragan Isaias",
-        "Risques littoraux",
-        "Submersion",
-        "QGIS",
-        "Prévention"
-      ],
+      "keywords": [],
       "featured": true,
       "order": 3,
       "is_demo": false,
@@ -556,15 +529,9 @@
       "period": "Étude de cas (Iran, 2003)",
       "territory": "Bam, province de Kerman (Iran)",
       "scale": "Locale et régionale",
-      "cover_image": "/static/demo/cover-ilots-chaleur.png",
+      "cover_image": "/static/uploads/t-shirt-text-removal-edit-3-164892fd.png",
       "summary": "Dossier d'étude de 14 pages analysant l'impact d'un séisme majeur sur les réseaux essentiels, l'habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme.",
-      "keywords": [
-        "Séisme de Bam",
-        "Risques naturels",
-        "Réseaux urbains",
-        "Vulnérabilité",
-        "Iran"
-      ],
+      "keywords": [],
       "featured": false,
       "order": 4,
       "is_demo": false,
@@ -616,15 +583,9 @@
       "period": "2025 – 2026",
       "territory": "Méditerranée (Espagne, Italie, Grèce, France)",
       "scale": "Nationale et façade méditerranéenne",
-      "cover_image": "/static/demo/cover-mobilite.png",
-      "summary": "Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l'arbitrage spatial des usages aquacoles.",
-      "keywords": [
-        "POEM Espagne",
-        "Italie",
-        "Aquaculture",
-        "Économie bleue",
-        "Directive 2014/89/UE"
-      ],
+      "cover_image": "/static/uploads/28814086-6677-415d-881d-0563adb4de92-266df65c.png",
+      "summary": "Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l'arbitrage spatial des usages aquacoles fait et non publié dans mon projet de mémoire final",
+      "keywords": [],
       "featured": false,
       "order": 5,
       "is_demo": false,

@@ -630,6 +630,77 @@ select {
   flex-wrap: wrap;
 }
 
+.hero-card--main {
+  padding: 26px 28px;
+  grid-template-columns: minmax(320px, 41%) 1fr auto;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero-visual--landscape {
+  display: flex;
+  align-items: center;
+}
+
+.hero-portrait-frame--landscape {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+}
+
+.hero-main-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.hero-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-center-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+
+.hero-center-block .hero-expertise {
+  font-size: 15.5px;
+  line-height: 1.45;
+  max-width: 520px;
+}
+
+.hero-center-block .hero-actions {
+  margin-top: 10px;
+}
+
+.hero-socials-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.hero-socials-col .circle-icon-btn {
+  width: 40px;
+  height: 40px;
+}
+
 /* ---------------- ABOUT & KEY FIGURES ---------------- */
 .about-editorial {
   background: var(--bg-surface);
@@ -1422,6 +1493,7 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero-card,
+  .hero-card--main,
   .about-editorial,
   .showcase-slide.active,
   .contact-grid {
@@ -1429,6 +1501,18 @@ select {
   }
   .hero-visual {
     max-width: 260px;
+  }
+  .hero-visual--landscape {
+    max-width: 540px;
+    width: 100%;
+  }
+  .hero-top-meta {
+    justify-content: flex-start;
+  }
+  .hero-socials-col {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 }
 

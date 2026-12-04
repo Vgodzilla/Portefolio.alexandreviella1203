@@ -14,22 +14,15 @@
 
 <!-- ==================== 1. ACCUEIL / HERO ==================== -->
 <section id="accueil" class="section-block">
-  <div class="hero-card">
-    <div class="hero-visual">
-      <div class="hero-portrait-frame">
-        <img src="{{ portfolio.profile.hero_image_url or portfolio.profile.avatar_url or '/static/demo/portrait-demo.png' }}" alt="Portrait {{ portfolio.profile.full_name }}" />
-        <div class="hero-coord-tag">
-          <span>SIG · URBANISME</span>
-          <span>ATLAS PORTFOLIO</span>
-        </div>
+  <div class="hero-card hero-card--main">
+    <div class="hero-visual hero-visual--landscape">
+      <div class="hero-portrait-frame hero-portrait-frame--landscape">
+        <img src="{{ portfolio.profile.hero_image_url or portfolio.profile.avatar_url or '/static/demo/portrait-demo.png' }}" alt="Présentation {{ portfolio.profile.full_name }}" />
       </div>
     </div>
 
-    <div class="hero-content">
-      <div class="hero-meta-row">
-        {% if portfolio.profile.availability_badge %}
-        <span class="status-badge"><span class="status-dot"></span> {{ portfolio.profile.availability_badge }}</span>
-        {% endif %}
+    <div class="hero-main-col">
+      <div class="hero-top-meta">
         {% if portfolio.profile.location %}
         <span class="location-chip">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -38,30 +31,34 @@
         {% endif %}
       </div>
 
-      <h1 class="hero-name">{{ portfolio.profile.full_name }}</h1>
-      <p class="hero-expertise">{{ portfolio.profile.expertise }}</p>
-      <p class="hero-intro">{{ portfolio.profile.hero_intro }}</p>
+      <div class="hero-center-block">
+        <h1 class="hero-name">{{ portfolio.profile.full_name }}</h1>
+        <p class="hero-expertise">{{ portfolio.profile.expertise }}</p>
 
-      <div class="hero-actions">
-        <a href="#projets" class="btn-pill btn-pill-primary">Découvrir mes projets</a>
-        {% if portfolio.profile.cv_url %}
-        <a href="{{ portfolio.profile.cv_url }}" download class="btn-pill btn-pill-dark">{{ portfolio.profile.cv_label or "Télécharger mon CV" }}</a>
-        {% endif %}
-        <div class="social-row">
-          {% for social in portfolio.profile.socials %}
-          <a href="{{ social.url }}" target="_blank" rel="noopener" class="circle-icon-btn" title="{{ social.label }}" aria-label="{{ social.label }}">
-            {% if social.icon == 'linkedin' %}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            {% elif social.icon == 'mail' %}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            {% else %}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            {% endif %}
-          </a>
-          {% endfor %}
+        <div class="hero-actions">
+          <a href="#projets" class="btn-pill btn-pill-primary">Découvrir mes projets</a>
+          {% if portfolio.profile.cv_url %}
+          <a href="{{ portfolio.profile.cv_url }}" download class="btn-pill btn-pill-dark">{{ portfolio.profile.cv_label or "Télécharger mon CV" }}</a>
+          {% endif %}
         </div>
       </div>
     </div>
+
+    {% if portfolio.profile.socials %}
+    <div class="hero-socials-col" aria-label="Réseaux professionnels">
+      {% for social in portfolio.profile.socials %}
+      <a href="{{ social.url }}" target="_blank" rel="noopener" class="circle-icon-btn" title="{{ social.label }}" aria-label="{{ social.label }}">
+        {% if social.icon == 'linkedin' %}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        {% elif social.icon == 'mail' %}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        {% else %}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -76,7 +73,12 @@
 
   <div class="about-editorial">
     <h3 class="about-headline">{{ portfolio.profile.about_headline }}</h3>
-    <p class="about-body">{{ portfolio.profile.about_body }}</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {% if portfolio.profile.hero_intro %}
+      <p class="about-body" style="color:var(--text-muted);">{{ portfolio.profile.hero_intro }}</p>
+      {% endif %}
+      <p class="about-body">{{ portfolio.profile.about_body }}</p>
+    </div>
   </div>
 
   <div class="stats-grid">
