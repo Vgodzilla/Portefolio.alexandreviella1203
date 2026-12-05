@@ -62,22 +62,12 @@
   </div>
 </section>
 
-<!-- ==================== 2. À PROPOS & CHIFFRES CLÉS ==================== -->
+<!-- ==================== 2. CHIFFRES CLÉS ==================== -->
 <section id="apropos" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">02 · À PROPOS & REPÈRES</p>
-      <h2 class="section-title">Démarche & repères</h2>
-    </div>
-  </div>
-
-  <div class="about-editorial">
-    <h3 class="about-headline">{{ portfolio.profile.about_headline }}</h3>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      {% if portfolio.profile.hero_intro %}
-      <p class="about-body" style="color:var(--text-muted);">{{ portfolio.profile.hero_intro }}</p>
-      {% endif %}
-      <p class="about-body">{{ portfolio.profile.about_body }}</p>
+      <p class="eyebrow">02 / REPÈRES</p>
+      <h2 class="section-title">Chiffres clés</h2>
     </div>
   </div>
 
@@ -163,7 +153,7 @@
     </div>
   </div>
 
-  <!-- Grille de projets -->
+  <!-- Grille de projets (miniatures épurées : description complète affichée au clic) -->
   <div class="cards-grid-3" id="projectsGrid">
     {% for proj in projects %}
     {% set cats_joined = (proj.categories or [proj.category]) | join('|') %}
@@ -173,40 +163,18 @@
       data-categories="{{ cats_joined }}"
       data-search="{{ (proj.title ~ ' ' ~ proj.subtitle ~ ' ' ~ proj.summary ~ ' ' ~ proj.territory ~ ' ' ~ proj.category ~ ' ' ~ kw_joined) | lower }}"
     >
-      <div class="card-cover">
-        <img src="{{ proj.cover_image or '/static/demo/cover-littoral.png' }}" alt="{{ proj.title }}" loading="lazy" />
-        <span class="card-cover-badge">{{ proj.category }}</span>
-        <a href="/projets/{{ proj.slug }}" class="btn-circle-action card-cover-action" aria-label="Ouvrir {{ proj.title }}" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>{{ proj.period or proj.project_nature }}</span>
-          {% if proj.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
+      <a href="/projets/{{ proj.slug }}" class="project-card-link" aria-label="Découvrir {{ proj.title }}">
+        <div class="card-cover">
+          <img src="{{ proj.cover_image or '/static/demo/cover-littoral.png' }}" alt="{{ proj.title }}" loading="lazy" />
+          <span class="card-cover-badge">{{ proj.category }}</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">{{ proj.title }}</h3>
-        <p class="card-desc">{{ proj.summary }}</p>
-        <div class="tag-row">
-          {% for kw in proj.keywords[:4] %}
-          <span class="tag-chip">{{ kw }}</span>
-          {% endfor %}
+        <div class="card-body">
+          <h3 class="card-title">{{ proj.title }}</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="/projets/{{ proj.slug }}" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          {% if proj.interactive_map_url %}
-          <button
-            type="button"
-            class="tag-chip cyan"
-            style="border:none;cursor:pointer;"
-            data-modal-type="iframe"
-            data-modal-title="{{ proj.title }}"
-            data-modal-badge="CARTE INTERACTIVE"
-            data-modal-src="{{ proj.interactive_map_url }}"
-          >Carte interactive</button>
-          {% endif %}
-        </div>
-      </div>
+      </a>
     </article>
     {% endfor %}
   </div>
@@ -285,79 +253,11 @@
   </div>
 </section>
 
-<!-- ==================== 5. RECHERCHE ET PUBLICATIONS ==================== -->
-<section id="recherche" class="section-block reveal-ready">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">05 · TRAVAUX ACADÉMIQUES & ÉTUDES</p>
-      <h2 class="section-title">Recherche et publications</h2>
-      <p class="section-subtitle">Mémoires, rapports d'études, articles scientifiques et notes de synthèse consultables directement via la visionneuse PDF intégrée.</p>
-    </div>
-  </div>
-
-  <div class="filter-pills" id="pubFilters">
-    <button type="button" class="filter-pill active" data-pub-filter="all">Toutes les natures</button>
-    <button type="button" class="filter-pill" data-pub-filter="Mémoire universitaire">Mémoires</button>
-    <button type="button" class="filter-pill" data-pub-filter="Thèse de doctorat">Thèses</button>
-    <button type="button" class="filter-pill" data-pub-filter="Rapport d'étude">Rapports d'étude</button>
-    <button type="button" class="filter-pill" data-pub-filter="Article scientifique">Articles scientifiques</button>
-    <button type="button" class="filter-pill" data-pub-filter="Note de synthèse">Notes de synthèse</button>
-    <button type="button" class="filter-pill" data-pub-filter="Étude territoriale">Études territoriales</button>
-    <button type="button" class="filter-pill" data-pub-filter="Communication / Présentation">Communications</button>
-  </div>
-
-  <div class="pub-list" id="publicationsGrid">
-    {% for pub in publications %}
-    <article class="pub-card" data-pub-nature="{{ pub.nature }}">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">{{ pub.nature }}</span>
-          {% if pub.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
-        </div>
-        <span class="pub-year">{{ pub.year }}</span>
-      </div>
-
-      <h3 class="card-title">{{ pub.title }}</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> {{ pub.author }}
-        {% if pub.research_domain %} · <strong>Domaine :</strong> {{ pub.research_domain }}{% endif %}
-      </div>
-      <p class="card-desc">{{ pub.abstract }}</p>
-
-      <div class="tag-row">
-        {% for kw in pub.keywords %}
-        <span class="tag-chip">{{ kw }}</span>
-        {% endfor %}
-      </div>
-
-      <div class="card-footer-actions">
-        {% if pub.pdf_url %}
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="{{ pub.title }}"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="{{ pub.pdf_url }}"
-          data-modal-external="{{ pub.pdf_url }}"
-        >Lire le PDF</button>
-        <a href="{{ pub.pdf_url }}" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        {% endif %}
-        {% if pub.external_url %}
-        <a href="{{ pub.external_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-outline" style="padding:8px 14px;font-size:11.5px;">Publication externe</a>
-        {% endif %}
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- ==================== 6. AUDIOVISUEL ET VIDÉOS ==================== -->
+<!-- ==================== 5. AUDIOVISUEL ET VIDÉOS ==================== -->
 <section id="audiovisuel" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">06 · AUDIOVISUEL & TERRAIN</p>
+      <p class="eyebrow">05 · AUDIOVISUEL & TERRAIN</p>
       <h2 class="section-title">Productions vidéo & reportages</h2>
       <p class="section-subtitle">Intégration directe par URL (YouTube, Vimeo ou lecteur externe) sans hébergement vidéo lourd.</p>
     </div>
@@ -417,11 +317,11 @@
   </div>
 </section>
 
-<!-- ==================== 7. COMPÉTENCES ==================== -->
+<!-- ==================== 6. COMPÉTENCES ==================== -->
 <section id="competences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">07 · COMPÉTENCES & MÉTHODOLOGIE</p>
+      <p class="eyebrow">06 · COMPÉTENCES & MÉTHODOLOGIE</p>
       <h2 class="section-title">Savoir-faire territoriaux, SIG & création</h2>
       <p class="section-subtitle">Cliquez sur une compétence pour afficher sa mise en application ; l'ensemble des catégories reste modifiable depuis /admin.</p>
     </div>
@@ -492,11 +392,11 @@
   {% endif %}
 </section>
 
-<!-- ==================== 8. EXPÉRIENCES ET FORMATION ==================== -->
+<!-- ==================== 7. EXPÉRIENCES ET FORMATION ==================== -->
 <section id="experiences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">08 · PARCOURS CHRONOLOGIQUE</p>
+      <p class="eyebrow">07 · PARCOURS CHRONOLOGIQUE</p>
       <h2 class="section-title">Expériences et formation</h2>
       <p class="section-subtitle">Parcours de démonstration structuré par type d'expérience, remplaçable intégralement depuis l'administration.</p>
     </div>
@@ -546,11 +446,11 @@
   </div>
 </section>
 
-<!-- ==================== 9. CONTACT ==================== -->
+<!-- ==================== 8. CONTACT ==================== -->
 <section id="contact" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">09 · PRISE DE CONTACT</p>
+      <p class="eyebrow">08 · PRISE DE CONTACT</p>
       <h2 class="section-title">Échanger autour d'un projet ou d'une étude</h2>
     </div>
   </div>
@@ -624,7 +524,7 @@
       <a href="#accueil">Accueil</a>
       <a href="#projets">Projets</a>
       <a href="#cartographie">Cartes</a>
-      <a href="#recherche">Recherche</a>
+      <a href="#contact">Contact</a>
       <a href="/admin" style="color:var(--accent-cyan);font-weight:600;">Administration CMS</a>
     </div>
   </footer>

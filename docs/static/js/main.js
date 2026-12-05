@@ -1,6 +1,7 @@
 /* Interactions publiques : navigation, scrollspy, filtres, carrousel, modales (carte/PDF/vidéo/photo), formulaire contact */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initSidebarCollapse();
   initMobileDrawer();
   initScrollSpy();
   initScrollReveal();
@@ -13,6 +14,32 @@ document.addEventListener("DOMContentLoaded", () => {
   initUniversalModal();
   initContactForm();
 });
+
+function initSidebarCollapse() {
+  const btn = document.getElementById("sidebarCollapseBtn");
+  if (!btn) return;
+
+  const storageKey = "portfolio_sidebar_collapsed";
+  const applyState = (collapsed) => {
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    btn.title = collapsed ? "Agrandir la barre latérale" : "Réduire la barre latérale";
+  };
+
+  try {
+    if (localStorage.getItem(storageKey) === "true") {
+      applyState(true);
+    }
+  } catch (_) {}
+
+  btn.addEventListener("click", () => {
+    const next = !document.body.classList.contains("sidebar-collapsed");
+    applyState(next);
+    try {
+      localStorage.setItem(storageKey, String(next));
+    } catch (_) {}
+  });
+}
 
 function initMobileDrawer() {
   const btn = document.getElementById("mobileMenuBtn");

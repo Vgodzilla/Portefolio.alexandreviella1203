@@ -52,19 +52,21 @@ def test_public_pages_and_demo_assets():
     res_home = client.get("/")
     assert res_home.status_code == 200
     html = res_home.text
-    # Vérifie les 9 rubriques principales
+    # Vérifie les sections principales actives et la suppression de Recherche & publications
     for section_id in (
         'id="accueil"',
         'id="apropos"',
         'id="projets"',
         'id="cartographie"',
-        'id="recherche"',
         'id="audiovisuel"',
         'id="competences"',
         'id="experiences"',
         'id="contact"',
+        'id="sidebarCollapseBtn"',
     ):
         assert section_id in html
+    assert 'id="recherche"' not in html
+    assert 'class="about-editorial"' not in html
 
     # Vérifie une page projet individuelle et les assets générés
     data = load_portfolio()

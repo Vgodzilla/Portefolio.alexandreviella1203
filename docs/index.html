@@ -34,14 +34,13 @@
     <!-- TIROIR NAVIGATION MOBILE -->
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Navigation mobile">
       <a class="nav-link" href="#accueil">1. Accueil</a>
-      <a class="nav-link" href="#apropos">2. À propos</a>
+      <a class="nav-link" href="#apropos">2. Repères</a>
       <a class="nav-link" href="#projets">3. Projets</a>
       <a class="nav-link" href="#cartographie">4. Cartographie et SIG</a>
-      <a class="nav-link" href="#recherche">5. Recherche et publications</a>
-      <a class="nav-link" href="#audiovisuel">6. Audiovisuel</a>
-      <a class="nav-link" href="#competences">7. Compétences</a>
-      <a class="nav-link" href="#experiences">8. Expériences et formation</a>
-      <a class="nav-link" href="#contact">9. Contact</a>
+      <a class="nav-link" href="#audiovisuel">5. Audiovisuel</a>
+      <a class="nav-link" href="#competences">6. Compétences</a>
+      <a class="nav-link" href="#experiences">7. Expériences et formation</a>
+      <a class="nav-link" href="#contact">8. Contact</a>
       <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
         
         <a href="static/uploads/cv-alexandre-viella-6e71cb5d.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-primary">Télécharger CV</a>
@@ -52,10 +51,17 @@
 
     <!-- NAVIGATION LATÉRALE DESKTOP -->
     <aside class="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-top-controls">
+        <span class="sidebar-top-label eyebrow" style="margin:0;">PORTFOLIO</span>
+        <button type="button" id="sidebarCollapseBtn" class="sidebar-collapse-btn" title="Réduire / Agrandir la barre latérale" aria-label="Réduire ou agrandir la barre latérale" aria-expanded="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="5" x2="4" y2="19"/><line x1="9" y1="5" x2="9" y2="19"/><polygon points="14 5 20 7 20 19 14 17 14 5"/></svg>
+        </button>
+      </div>
+
       <div class="sidebar-profile">
-        <div class="avatar-ring">
+        <a href="#accueil" class="avatar-ring" title="Alexandre Viella">
           <img src="static/uploads/portfolio_import/portrait-alexandre-viella.png" alt="Portrait Alexandre Viella" />
-        </div>
+        </a>
         <h2 class="sidebar-name">Alexandre Viella</h2>
         <p class="sidebar-role">Urbanisme · Aménagement urbain et littoral · Cartographie &amp; Recherche</p>
         <div class="social-row">
@@ -88,46 +94,42 @@
       </div>
 
       <nav class="sidebar-nav" id="sidebarNav">
-        <a class="nav-link active" data-section="accueil" href="#accueil">
+        <a class="nav-link active" data-section="accueil" href="#accueil" title="Accueil">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           <span>Accueil</span>
         </a>
-        <a class="nav-link" data-section="apropos" href="#apropos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-          <span>À propos</span>
+        <a class="nav-link" data-section="apropos" href="#apropos" title="Chiffres clés">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Chiffres clés</span>
         </a>
-        <a class="nav-link" data-section="projets" href="#projets">
+        <a class="nav-link" data-section="projets" href="#projets" title="Projets">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span>Projets</span>
         </a>
-        <a class="nav-link" data-section="cartographie" href="#cartographie">
+        <a class="nav-link" data-section="cartographie" href="#cartographie" title="Cartographie et SIG">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
           <span>Cartographie et SIG</span>
         </a>
-        <a class="nav-link" data-section="recherche" href="#recherche">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          <span>Recherche & publications</span>
-        </a>
-        <a class="nav-link" data-section="audiovisuel" href="#audiovisuel">
+        <a class="nav-link" data-section="audiovisuel" href="#audiovisuel" title="Audiovisuel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
           <span>Audiovisuel</span>
         </a>
-        <a class="nav-link" data-section="competences" href="#competences">
+        <a class="nav-link" data-section="competences" href="#competences" title="Compétences">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span>Compétences</span>
         </a>
-        <a class="nav-link" data-section="experiences" href="#experiences">
+        <a class="nav-link" data-section="experiences" href="#experiences" title="Expériences & formation">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           <span>Expériences & formation</span>
         </a>
-        <a class="nav-link" data-section="contact" href="#contact">
+        <a class="nav-link" data-section="contact" href="#contact" title="Contact">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <span>Contact</span>
         </a>
       </nav>
 
       <div class="sidebar-footer">
-        <a href="#contact" class="admin-entry-link">
+        <a href="#contact" class="admin-entry-link" title="Édition via version locale">
           <span>Édition via version locale</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </a>
@@ -199,22 +201,12 @@
   </div>
 </section>
 
-<!-- ==================== 2. À PROPOS & CHIFFRES CLÉS ==================== -->
+<!-- ==================== 2. CHIFFRES CLÉS ==================== -->
 <section id="apropos" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">02 · À PROPOS & REPÈRES</p>
-      <h2 class="section-title">Démarche & repères</h2>
-    </div>
-  </div>
-
-  <div class="about-editorial">
-    <h3 class="about-headline">Articuler diagnostic territorial, planification maritime et analyse spatiale sous SIG pour éclairer les transitions des espaces littoraux et urbains.</h3>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      
-      <p class="about-body" style="color:var(--text-muted);">Étudiant en Master Aménagement et Urbanisme (Université du Littoral Côte d&#39;Opale), spécialisé dans les dynamiques territoriales, l&#39;aménagement littoral et les politiques environnementales. Je m&#39;intéresse aux transformations des territoires, aux enjeux de transition écologique et aux outils de représentation et d&#39;analyse spatiale.</p>
-      
-      <p class="about-body">Issu d&#39;une Licence d&#39;Histoire mention Art et Patrimoine (Université de Pau, Mention Bien) et actuellement en Master 1 Urbanisme et Aménagement à l&#39;ULCO (Dunkerque), j&#39;ai complété mon parcours par un stage de recherche à l&#39;Université de Thessalie (Volos, Grèce) sur les indicateurs spatiaux de planification maritime.</p>
+      <p class="eyebrow">02 / REPÈRES</p>
+      <h2 class="section-title">Chiffres clés</h2>
     </div>
   </div>
 
@@ -400,7 +392,7 @@
     </div>
   </div>
 
-  <!-- Grille de projets -->
+  <!-- Grille de projets (miniatures épurées : description complète affichée au clic) -->
   <div class="cards-grid-3" id="projectsGrid">
     
     
@@ -410,28 +402,18 @@
       data-categories="Aménagement littoral|Recherche scientifique|Environnement|Projets universitaires"
       data-search="évaluation des enjeux de planification spatiale maritime (france &amp; grèce) mémoire de master 1 : les indicateurs spatiaux dans les plans maritimes en france et en méditerranée mémoire de master 1 (69 pages) réalisé dans le cadre du stage de recherche à l&#39;université de thessalie (volos, grèce), comparant les dispositifs de gestion maritime et les indicateurs environnementaux entre la france et la grèce. france &amp; grèce (façades maritimes méditerranéennes) aménagement littoral "
     >
-      <div class="card-cover">
-        <img src="static/uploads/t-shirt-text-removal-edit-2dc66c0d.png" alt="Évaluation des enjeux de planification spatiale maritime (France &amp; Grèce)" loading="lazy" />
-        <span class="card-cover-badge">Aménagement littoral</span>
-        <a href="projets/indicateurs-spatiaux-planification-maritime-france-grece/index.html" class="btn-circle-action card-cover-action" aria-label="Ouvrir Évaluation des enjeux de planification spatiale maritime (France &amp; Grèce)" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>2025 – 2026 (Stage Volos, Grèce)</span>
-          
+      <a href="projets/indicateurs-spatiaux-planification-maritime-france-grece/index.html" class="project-card-link" aria-label="Découvrir Évaluation des enjeux de planification spatiale maritime (France &amp; Grèce)">
+        <div class="card-cover">
+          <img src="static/uploads/t-shirt-text-removal-edit-2dc66c0d.png" alt="Évaluation des enjeux de planification spatiale maritime (France &amp; Grèce)" loading="lazy" />
+          <span class="card-cover-badge">Aménagement littoral</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">Évaluation des enjeux de planification spatiale maritime (France &amp; Grèce)</h3>
-        <p class="card-desc">Mémoire de Master 1 (69 pages) réalisé dans le cadre du stage de recherche à l&#39;Université de Thessalie (Volos, Grèce), comparant les dispositifs de gestion maritime et les indicateurs environnementaux entre la France et la Grèce.</p>
-        <div class="tag-row">
-          
+        <div class="card-body">
+          <h3 class="card-title">Évaluation des enjeux de planification spatiale maritime (France &amp; Grèce)</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="projets/indicateurs-spatiaux-planification-maritime-france-grece/index.html" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          
-        </div>
-      </div>
+      </a>
     </article>
     
     
@@ -441,28 +423,18 @@
       data-categories="Urbanisme|Aménagement littoral|Cartographie / SIG|Environnement|Projets universitaires"
       data-search="diagnostic d&#39;ancrage territorial de la réserve naturelle de la baie de somme atelier master 1 urbanisme &amp; aménagement : périmètre d&#39;étude, isochrones et enjeux littoraux diagnostic d&#39;ancrage territorial (160 pages) mené en master 1 sous la direction de mme mao et m. wattez, couplé à l&#39;analyse cartographique sous qgis de l&#39;aire d&#39;étude, du scot et des isochrones d&#39;accessibilité. réserve naturelle de la baie de somme &amp; côte picarde urbanisme "
     >
-      <div class="card-cover">
-        <img src="static/uploads/portfolio_import/cover-baie-de-somme.jpg" alt="Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme" loading="lazy" />
-        <span class="card-cover-badge">Urbanisme</span>
-        <a href="projets/diagnostic-ancrage-territorial-baie-de-somme/index.html" class="btn-circle-action card-cover-action" aria-label="Ouvrir Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Octobre 2025 – Août 2026</span>
-          
+      <a href="projets/diagnostic-ancrage-territorial-baie-de-somme/index.html" class="project-card-link" aria-label="Découvrir Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme">
+        <div class="card-cover">
+          <img src="static/uploads/portfolio_import/cover-baie-de-somme.jpg" alt="Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme" loading="lazy" />
+          <span class="card-cover-badge">Urbanisme</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme</h3>
-        <p class="card-desc">Diagnostic d&#39;Ancrage Territorial (160 pages) mené en Master 1 sous la direction de Mme Mao et M. Wattez, couplé à l&#39;analyse cartographique sous QGIS de l&#39;aire d&#39;étude, du SCoT et des isochrones d&#39;accessibilité.</p>
-        <div class="tag-row">
-          
+        <div class="card-body">
+          <h3 class="card-title">Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="projets/diagnostic-ancrage-territorial-baie-de-somme/index.html" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          
-        </div>
-      </div>
+      </a>
     </article>
     
     
@@ -472,28 +444,18 @@
       data-categories="Environnement|Cartographie / SIG|Recherche scientifique|Projets universitaires"
       data-search="ouragan isaias (2020) — étude territoriale et géomatique trajectoire, dommages, vulnérabilités, prévention et apport des sig dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous qgis. bassin atlantique (porto rico, hispaniola, côte est américaine) environnement "
     >
-      <div class="card-cover">
-        <img src="static/uploads/portfolio_import/cover-isaias.jpg" alt="Ouragan Isaias (2020) — Étude territoriale et géomatique" loading="lazy" />
-        <span class="card-cover-badge">Environnement</span>
-        <a href="projets/ouragan-isaias-2020-etude-territoriale-geomatique/index.html" class="btn-circle-action card-cover-action" aria-label="Ouvrir Ouragan Isaias (2020) — Étude territoriale et géomatique" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>8 - 27 octobre 2026</span>
-          
+      <a href="projets/ouragan-isaias-2020-etude-territoriale-geomatique/index.html" class="project-card-link" aria-label="Découvrir Ouragan Isaias (2020) — Étude territoriale et géomatique">
+        <div class="card-cover">
+          <img src="static/uploads/portfolio_import/cover-isaias.jpg" alt="Ouragan Isaias (2020) — Étude territoriale et géomatique" loading="lazy" />
+          <span class="card-cover-badge">Environnement</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">Ouragan Isaias (2020) — Étude territoriale et géomatique</h3>
-        <p class="card-desc">Dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone Isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous QGIS.</p>
-        <div class="tag-row">
-          
+        <div class="card-body">
+          <h3 class="card-title">Ouragan Isaias (2020) — Étude territoriale et géomatique</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="projets/ouragan-isaias-2020-etude-territoriale-geomatique/index.html" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          
-        </div>
-      </div>
+      </a>
     </article>
     
     
@@ -503,28 +465,18 @@
       data-categories="Environnement|Recherche scientifique|Projets universitaires"
       data-search="le séisme de bam (2003) et ses conséquences sanitaires et territoriales destructions, vulnérabilités territoriales et risques infectieux après une catastrophe géophysique dossier d&#39;étude de 14 pages analysant l&#39;impact d&#39;un séisme majeur sur les réseaux essentiels, l&#39;habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme. bam, province de kerman (iran) recherche scientifique "
     >
-      <div class="card-cover">
-        <img src="static/uploads/portfolio_import/cover-bam.jpg" alt="Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales" loading="lazy" />
-        <span class="card-cover-badge">Recherche scientifique</span>
-        <a href="projets/seisme-de-bam-2003-vulnerabilites-territoriales/index.html" class="btn-circle-action card-cover-action" aria-label="Ouvrir Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Étude de cas (Iran, 2003)</span>
-          
+      <a href="projets/seisme-de-bam-2003-vulnerabilites-territoriales/index.html" class="project-card-link" aria-label="Découvrir Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales">
+        <div class="card-cover">
+          <img src="static/uploads/portfolio_import/cover-bam.jpg" alt="Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales" loading="lazy" />
+          <span class="card-cover-badge">Recherche scientifique</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales</h3>
-        <p class="card-desc">Dossier d&#39;étude de 14 pages analysant l&#39;impact d&#39;un séisme majeur sur les réseaux essentiels, l&#39;habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme.</p>
-        <div class="tag-row">
-          
+        <div class="card-body">
+          <h3 class="card-title">Le séisme de Bam (2003) et ses conséquences sanitaires et territoriales</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="projets/seisme-de-bam-2003-vulnerabilites-territoriales/index.html" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          
-        </div>
-      </div>
+      </a>
     </article>
     
     
@@ -534,28 +486,18 @@
       data-categories="Aménagement littoral|Urbanisme|Recherche scientifique|Projets universitaires"
       data-search="planification spatiale maritime comparée en méditerranée (espagne, italie, grèce &amp; france) notes de recherche : poem espagnols, cadre multi-scalaire italien et intégration de l&#39;aquaculture ensemble de trois études comparatives analysant la transposition de la directive 2014/89/ue (poem espagnols, décret italien 201/2016) et l&#39;arbitrage spatial des usages aquacoles fait et non publié dans mon projet de mémoire final méditerranée (espagne, italie, grèce, france) aménagement littoral "
     >
-      <div class="card-cover">
-        <img src="static/uploads/portfolio_import/cover-mediterranee.jpg" alt="Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce &amp; France)" loading="lazy" />
-        <span class="card-cover-badge">Aménagement littoral</span>
-        <a href="projets/planification-maritime-comparee-espagne-italie-aquaculture/index.html" class="btn-circle-action card-cover-action" aria-label="Ouvrir Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce &amp; France)" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>2025 – 2026</span>
-          
+      <a href="projets/planification-maritime-comparee-espagne-italie-aquaculture/index.html" class="project-card-link" aria-label="Découvrir Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce &amp; France)">
+        <div class="card-cover">
+          <img src="static/uploads/portfolio_import/cover-mediterranee.jpg" alt="Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce &amp; France)" loading="lazy" />
+          <span class="card-cover-badge">Aménagement littoral</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce &amp; France)</h3>
-        <p class="card-desc">Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l&#39;arbitrage spatial des usages aquacoles fait et non publié dans mon projet de mémoire final</p>
-        <div class="tag-row">
-          
+        <div class="card-body">
+          <h3 class="card-title">Planification spatiale maritime comparée en Méditerranée (Espagne, Italie, Grèce &amp; France)</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="projets/planification-maritime-comparee-espagne-italie-aquaculture/index.html" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          
-        </div>
-      </div>
+      </a>
     </article>
     
     
@@ -565,36 +507,18 @@
       data-categories="Environnement|Recherche scientifique|Urbanisme|Projets universitaires"
       data-search="dynamiques forestières et empreinte territoriale le long du fleuve saint-laurent (québec) trois volets d&#39;analyse : forêt laurentienne (xixe s.), exportations vers la france (xxe s.) et bas-saint-laurent synthèse réunissant trois travaux consacrés aux transformations des écosystèmes forestiers du bassin du saint-laurent au québec : commerce impérial britannique du xixe siècle, demande française de reconstruction au xxe siècle et mutations hydrologiques et industrielles du bas-saint-laurent. vallée du fleuve saint-laurent &amp; québec (bas-saint-laurent, côte-nord, saguenay–lac-saint-jean, abitibi) environnement fleuve saint-laurent québec bas-saint-laurent forêt boréale histoire environnementale gestion durable"
     >
-      <div class="card-cover">
-        <img src="static/uploads/portfolio_import/cover-saint-laurent.jpg" alt="Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)" loading="lazy" />
-        <span class="card-cover-badge">Environnement</span>
-        <a href="projets/fleuve-saint-laurent-exploitation-forestiere-ecosystemes-quebec/index.html" class="btn-circle-action card-cover-action" aria-label="Ouvrir Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)" title="Découvrir le projet">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>2023 – 2026 (Missions de recherche Saint-Laurent)</span>
-          
+      <a href="projets/fleuve-saint-laurent-exploitation-forestiere-ecosystemes-quebec/index.html" class="project-card-link" aria-label="Découvrir Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)">
+        <div class="card-cover">
+          <img src="static/uploads/portfolio_import/cover-saint-laurent.jpg" alt="Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)" loading="lazy" />
+          <span class="card-cover-badge">Environnement</span>
+          <span class="btn-circle-action card-cover-action" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
-        <h3 class="card-title">Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)</h3>
-        <p class="card-desc">Synthèse réunissant trois travaux consacrés aux transformations des écosystèmes forestiers du bassin du Saint-Laurent au Québec : commerce impérial britannique du XIXe siècle, demande française de reconstruction au XXe siècle et mutations hydrologiques et industrielles du Bas-Saint-Laurent.</p>
-        <div class="tag-row">
-          
-          <span class="tag-chip">Fleuve Saint-Laurent</span>
-          
-          <span class="tag-chip">Québec</span>
-          
-          <span class="tag-chip">Bas-Saint-Laurent</span>
-          
-          <span class="tag-chip">Forêt boréale</span>
-          
+        <div class="card-body">
+          <h3 class="card-title">Dynamiques forestières et empreinte territoriale le long du fleuve Saint-Laurent (Québec)</h3>
         </div>
-        <div class="card-footer-actions">
-          <a href="projets/fleuve-saint-laurent-exploitation-forestiere-ecosystemes-quebec/index.html" class="btn-pill btn-pill-dark" style="padding:8px 16px;font-size:11.5px;">Découvrir le projet</a>
-          
-        </div>
-      </div>
+      </a>
     </article>
     
   </div>
@@ -757,503 +681,11 @@
   </div>
 </section>
 
-<!-- ==================== 5. RECHERCHE ET PUBLICATIONS ==================== -->
-<section id="recherche" class="section-block reveal-ready">
-  <div class="section-header">
-    <div>
-      <p class="eyebrow">05 · TRAVAUX ACADÉMIQUES & ÉTUDES</p>
-      <h2 class="section-title">Recherche et publications</h2>
-      <p class="section-subtitle">Mémoires, rapports d'études, articles scientifiques et notes de synthèse consultables directement via la visionneuse PDF intégrée.</p>
-    </div>
-  </div>
-
-  <div class="filter-pills" id="pubFilters">
-    <button type="button" class="filter-pill active" data-pub-filter="all">Toutes les natures</button>
-    <button type="button" class="filter-pill" data-pub-filter="Mémoire universitaire">Mémoires</button>
-    <button type="button" class="filter-pill" data-pub-filter="Thèse de doctorat">Thèses</button>
-    <button type="button" class="filter-pill" data-pub-filter="Rapport d'étude">Rapports d'étude</button>
-    <button type="button" class="filter-pill" data-pub-filter="Article scientifique">Articles scientifiques</button>
-    <button type="button" class="filter-pill" data-pub-filter="Note de synthèse">Notes de synthèse</button>
-    <button type="button" class="filter-pill" data-pub-filter="Étude territoriale">Études territoriales</button>
-    <button type="button" class="filter-pill" data-pub-filter="Communication / Présentation">Communications</button>
-  </div>
-
-  <div class="pub-list" id="publicationsGrid">
-    
-    <article class="pub-card" data-pub-nature="Mémoire universitaire">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Mémoire universitaire</span>
-          
-        </div>
-        <span class="pub-year">2026</span>
-      </div>
-
-      <h3 class="card-title">Évaluation des enjeux environnementaux et gestion durable de l&#39;espace maritime à travers les indicateurs spatiaux (France &amp; Méditerranée)</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Urbanisme, aménagement littoral &amp; planification spatiale maritime
-      </div>
-      <p class="card-desc">Mémoire de Master 1 (69 pages) comparant les cadres réglementaires et les systèmes d&#39;indicateurs spatiaux environnementaux en France et en Grèce (ULCO / Université de Thessalie).</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Planification maritime</span>
-        
-        <span class="tag-chip">Indicateurs spatiaux</span>
-        
-        <span class="tag-chip">France</span>
-        
-        <span class="tag-chip">Grèce</span>
-        
-        <span class="tag-chip">M1 Urbanisme</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="Évaluation des enjeux environnementaux et gestion durable de l&#39;espace maritime à travers les indicateurs spatiaux (France &amp; Méditerranée)"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/memoire-final-alexandre-viella.pdf"
-          data-modal-external="static/uploads/portfolio_import/memoire-final-alexandre-viella.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/memoire-final-alexandre-viella.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Étude territoriale">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Étude territoriale</span>
-          
-        </div>
-        <span class="pub-year">2026</span>
-      </div>
-
-      <h3 class="card-title">Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Master 1 Urbanisme &amp; Aménagement (ULCO) — dir. Mme Mao &amp; M. Wattez
-         · <strong>Domaine :</strong> Aménagement littoral, biodiversité &amp; gouvernance locale
-      </div>
-      <p class="card-desc">Diagnostic complet (160 pages) sur le périmètre, les usages (pêche, conchyliculture, chasse, tourisme), la perception locale et l&#39;ancrage territorial de la RNBDS.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Baie de Somme</span>
-        
-        <span class="tag-chip">Réserve Naturelle</span>
-        
-        <span class="tag-chip">DAT</span>
-        
-        <span class="tag-chip">Littoral</span>
-        
-        <span class="tag-chip">Gouvernance</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="Diagnostic d&#39;ancrage territorial de la Réserve Naturelle de la Baie de Somme"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/dat-baie-de-somme-final.pdf"
-          data-modal-external="static/uploads/portfolio_import/dat-baie-de-somme-final.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/dat-baie-de-somme-final.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Rapport d&#39;étude">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Rapport d&#39;étude</span>
-          
-        </div>
-        <span class="pub-year">2026</span>
-      </div>
-
-      <h3 class="card-title">Ouragan Isaias (2020) — Étude territoriale et géomatique</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Dossier de recherche Master (Alexandre Viella)
-         · <strong>Domaine :</strong> Gestion des risques naturels &amp; géomatique
-      </div>
-      <p class="card-desc">Analyse de la trajectoire, des dommages multi-aléas (submersion, érosion, crues, réseaux), de la prévention et des apports méthodologiques des SIG sous QGIS (16 pages).</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Ouragan Isaias</span>
-        
-        <span class="tag-chip">Risques naturels</span>
-        
-        <span class="tag-chip">Géomatique</span>
-        
-        <span class="tag-chip">QGIS</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="Ouragan Isaias (2020) — Étude territoriale et géomatique"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/etude-isaias-2020.pdf"
-          data-modal-external="static/uploads/portfolio_import/etude-isaias-2020.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/etude-isaias-2020.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Étude territoriale">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Étude territoriale</span>
-          
-        </div>
-        <span class="pub-year">2025</span>
-      </div>
-
-      <h3 class="card-title">Le séisme de Bam (26 décembre 2003) et ses conséquences sanitaires</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Dossier d&#39;étude (Alexandre Viella)
-         · <strong>Domaine :</strong> Risques géophysiques &amp; vulnérabilités territoriales
-      </div>
-      <p class="card-desc">Synthèse documentaire de 14 pages sur l&#39;impact du séisme de Bam sur les réseaux, le bâti, l&#39;urbanisation post-catastrophe et les risques sanitaires associés.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Bam 2003</span>
-        
-        <span class="tag-chip">Séisme</span>
-        
-        <span class="tag-chip">Vulnérabilité</span>
-        
-        <span class="tag-chip">Réseaux urbains</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="Le séisme de Bam (26 décembre 2003) et ses conséquences sanitaires"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/etude-bam-2003.pdf"
-          data-modal-external="static/uploads/portfolio_import/etude-bam-2003.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/etude-bam-2003.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Note de synthèse">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Note de synthèse</span>
-          
-        </div>
-        <span class="pub-year">2026</span>
-      </div>
-
-      <h3 class="card-title">L&#39;aquaculture dans les systèmes de planification maritime en Méditerranée (Espagne, Grèce, France)</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Économie bleue &amp; planification spatiale maritime
-      </div>
-      <p class="card-desc">Comparaison de l&#39;intégration spatiale et environnementale de l&#39;aquaculture dans les plans maritimes nationaux suite à la Directive 2014/89/UE.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Aquaculture</span>
-        
-        <span class="tag-chip">Méditerranée</span>
-        
-        <span class="tag-chip">Espagne</span>
-        
-        <span class="tag-chip">Grèce</span>
-        
-        <span class="tag-chip">France</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="L&#39;aquaculture dans les systèmes de planification maritime en Méditerranée (Espagne, Grèce, France)"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/aquaculture-cas-comparatif.pdf"
-          data-modal-external="static/uploads/portfolio_import/aquaculture-cas-comparatif.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/aquaculture-cas-comparatif.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Note de synthèse">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Note de synthèse</span>
-          
-        </div>
-        <span class="pub-year">2026</span>
-      </div>
-
-      <h3 class="card-title">La planification spatiale maritime en Espagne : POEM et approche écosystémique</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Droit et planification maritime comparée
-      </div>
-      <p class="card-desc">Analyse du décret royal 363/2017, des Planes de Ordenación del Espacio Marítimo (POEM) et de l&#39;articulation avec la directive-cadre stratégie pour le milieu marin.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Espagne</span>
-        
-        <span class="tag-chip">POEM</span>
-        
-        <span class="tag-chip">Planification maritime</span>
-        
-        <span class="tag-chip">Indicateurs</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="La planification spatiale maritime en Espagne : POEM et approche écosystémique"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/planification-espagne.pdf"
-          data-modal-external="static/uploads/portfolio_import/planification-espagne.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/planification-espagne.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Note de synthèse">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Note de synthèse</span>
-          
-        </div>
-        <span class="pub-year">2026</span>
-      </div>
-
-      <h3 class="card-title">La planification spatiale maritime en Italie : cadre multi-scalaire et limites opérationnelles</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Droit et planification maritime comparée
-      </div>
-      <p class="card-desc">Étude du décret législatif n° 201/2016, de l&#39;architecture multi-scalaire italienne et des enjeux d&#39;adoption effective des plans maritimes.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Italie</span>
-        
-        <span class="tag-chip">Planification maritime</span>
-        
-        <span class="tag-chip">Multi-scalaire</span>
-        
-        <span class="tag-chip">Directive 2014/89/UE</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="La planification spatiale maritime en Italie : cadre multi-scalaire et limites opérationnelles"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/planification-italie.pdf"
-          data-modal-external="static/uploads/portfolio_import/planification-italie.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/planification-italie.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Étude territoriale">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Étude territoriale</span>
-          
-        </div>
-        <span class="pub-year">2025</span>
-      </div>
-
-      <h3 class="card-title">La Forêt Laurentienne : une richesse naturelle fragilisée par l&#39;exploitation</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Histoire environnementale &amp; territoires (Québec / Saint-Laurent)
-      </div>
-      <p class="card-desc">Étude de l&#39;exploitation forestière du XIXe siècle dans la vallée du Saint-Laurent et de son empreinte écologique.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Saint-Laurent</span>
-        
-        <span class="tag-chip">Québec</span>
-        
-        <span class="tag-chip">Forêt laurentienne</span>
-        
-        <span class="tag-chip">Environnement</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="La Forêt Laurentienne : une richesse naturelle fragilisée par l&#39;exploitation"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/foret-laurentienne-exploitation.pdf"
-          data-modal-external="static/uploads/portfolio_import/foret-laurentienne-exploitation.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/foret-laurentienne-exploitation.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Étude territoriale">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Étude territoriale</span>
-          
-        </div>
-        <span class="pub-year">2025</span>
-      </div>
-
-      <h3 class="card-title">L&#39;empreinte française sur la forêt boréale québécoise : un legs entre prospérité et dévastation</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Ressources forestières, économie &amp; environnement (Québec)
-      </div>
-      <p class="card-desc">Analyse des exportations de bois québécois vers la France au XXe siècle et de la transition vers la gestion durable.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Québec</span>
-        
-        <span class="tag-chip">France</span>
-        
-        <span class="tag-chip">Forêt boréale</span>
-        
-        <span class="tag-chip">Gestion durable</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="L&#39;empreinte française sur la forêt boréale québécoise : un legs entre prospérité et dévastation"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/empreinte-francaise-foret-quebecoise.pdf"
-          data-modal-external="static/uploads/portfolio_import/empreinte-francaise-foret-quebecoise.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/empreinte-francaise-foret-quebecoise.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-    <article class="pub-card" data-pub-nature="Étude territoriale">
-      <div class="pub-header">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="tag-chip blue">Étude territoriale</span>
-          
-        </div>
-        <span class="pub-year">2025</span>
-      </div>
-
-      <h3 class="card-title">La surexploitation forestière au Bas-Saint-Laurent : un écosystème fragilisé</h3>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        <strong>Auteur :</strong> Alexandre Viella
-         · <strong>Domaine :</strong> Dynamiques territoriales &amp; milieux forestiers (Bas-Saint-Laurent)
-      </div>
-      <p class="card-desc">Dossier de 8 pages sur le flottage du bois, les mutations industrielles et l&#39;équilibre écologique au Bas-Saint-Laurent.</p>
-
-      <div class="tag-row">
-        
-        <span class="tag-chip">Bas-Saint-Laurent</span>
-        
-        <span class="tag-chip">Saint-Laurent</span>
-        
-        <span class="tag-chip">Québec</span>
-        
-        <span class="tag-chip">Écosystèmes</span>
-        
-      </div>
-
-      <div class="card-footer-actions">
-        
-        <button
-          type="button"
-          class="btn-pill btn-pill-primary"
-          style="padding:8px 16px;font-size:11.5px;"
-          data-modal-type="pdf"
-          data-modal-title="La surexploitation forestière au Bas-Saint-Laurent : un écosystème fragilisé"
-          data-modal-badge="LECTEUR PDF"
-          data-modal-src="static/uploads/portfolio_import/surexploitation-forestiere-bas-saint-laurent.pdf"
-          data-modal-external="static/uploads/portfolio_import/surexploitation-forestiere-bas-saint-laurent.pdf"
-        >Lire le PDF</button>
-        <a href="static/uploads/portfolio_import/surexploitation-forestiere-bas-saint-laurent.pdf" download class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Télécharger</a>
-        
-        
-      </div>
-    </article>
-    
-  </div>
-</section>
-
-<!-- ==================== 6. AUDIOVISUEL ET VIDÉOS ==================== -->
+<!-- ==================== 5. AUDIOVISUEL ET VIDÉOS ==================== -->
 <section id="audiovisuel" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">06 · AUDIOVISUEL & TERRAIN</p>
+      <p class="eyebrow">05 · AUDIOVISUEL & TERRAIN</p>
       <h2 class="section-title">Productions vidéo & reportages</h2>
       <p class="section-subtitle">Intégration directe par URL (YouTube, Vimeo ou lecteur externe) sans hébergement vidéo lourd.</p>
     </div>
@@ -1309,11 +741,11 @@
   </div>
 </section>
 
-<!-- ==================== 7. COMPÉTENCES ==================== -->
+<!-- ==================== 6. COMPÉTENCES ==================== -->
 <section id="competences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">07 · COMPÉTENCES & MÉTHODOLOGIE</p>
+      <p class="eyebrow">06 · COMPÉTENCES & MÉTHODOLOGIE</p>
       <h2 class="section-title">Savoir-faire territoriaux, SIG & création</h2>
       <p class="section-subtitle">Cliquez sur une compétence pour afficher sa mise en application ; l'ensemble des catégories reste modifiable depuis /admin.</p>
     </div>
@@ -1658,11 +1090,11 @@
   
 </section>
 
-<!-- ==================== 8. EXPÉRIENCES ET FORMATION ==================== -->
+<!-- ==================== 7. EXPÉRIENCES ET FORMATION ==================== -->
 <section id="experiences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">08 · PARCOURS CHRONOLOGIQUE</p>
+      <p class="eyebrow">07 · PARCOURS CHRONOLOGIQUE</p>
       <h2 class="section-title">Expériences et formation</h2>
       <p class="section-subtitle">Parcours de démonstration structuré par type d'expérience, remplaçable intégralement depuis l'administration.</p>
     </div>
@@ -1910,11 +1342,11 @@
   </div>
 </section>
 
-<!-- ==================== 9. CONTACT ==================== -->
+<!-- ==================== 8. CONTACT ==================== -->
 <section id="contact" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">09 · PRISE DE CONTACT</p>
+      <p class="eyebrow">08 · PRISE DE CONTACT</p>
       <h2 class="section-title">Échanger autour d'un projet ou d'une étude</h2>
     </div>
   </div>
@@ -1992,7 +1424,7 @@
       <a href="#accueil">Accueil</a>
       <a href="#projets">Projets</a>
       <a href="#cartographie">Cartes</a>
-      <a href="#recherche">Recherche</a>
+      <a href="#contact">Contact</a>
       <a href="#contact" style="color:var(--accent-cyan);font-weight:600;">Version statique GitHub Pages</a>
     </div>
   </footer>
