@@ -8,8 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initShowcaseCarousel();
   initProjectFilters();
   initMapFilters();
-  initPublicationFilters();
   initExperienceFilters();
+  initShelfControls();
   initInteractiveSkills();
   initUniversalModal();
   initContactForm();
@@ -166,54 +166,43 @@ function initProjectFilters() {
 }
 
 function initMapFilters() {
-  const btns = Array.from(document.querySelectorAll("[data-map-filter]"));
+  const select = document.getElementById("mapFilterSelect");
   const cards = Array.from(document.querySelectorAll(".map-card"));
-  if (!btns.length || !cards.length) return;
+  if (!select || !cards.length) return;
 
-  btns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const val = btn.dataset.mapFilter || "all";
-      btns.forEach((b) => b.classList.toggle("active", b === btn));
-      cards.forEach((c) => {
-        const kind = c.dataset.mapKind;
-        const analysis = c.dataset.analysisType;
-        const match = val === "all" || val === kind || val === analysis;
-        c.style.display = match ? "" : "none";
-      });
-    });
-  });
-}
-
-function initPublicationFilters() {
-  const btns = Array.from(document.querySelectorAll("[data-pub-filter]"));
-  const cards = Array.from(document.querySelectorAll(".pub-card"));
-  if (!btns.length || !cards.length) return;
-
-  btns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const nature = btn.dataset.pubFilter || "all";
-      btns.forEach((b) => b.classList.toggle("active", b === btn));
-      cards.forEach((c) => {
-        const show = nature === "all" || c.dataset.pubNature === nature;
-        c.style.display = show ? "" : "none";
-      });
+  select.addEventListener("change", () => {
+    const val = select.value || "all";
+    cards.forEach((c) => {
+      const kind = c.dataset.mapKind;
+      const analysis = c.dataset.analysisType;
+      const match = val === "all" || val === kind || val === analysis;
+      c.style.display = match ? "" : "none";
     });
   });
 }
 
 function initExperienceFilters() {
-  const btns = Array.from(document.querySelectorAll("[data-exp-filter]"));
-  const cards = Array.from(document.querySelectorAll(".timeline-card"));
-  if (!btns.length || !cards.length) return;
+  const select = document.getElementById("expFilterSelect");
+  const cards = Array.from(document.querySelectorAll(".exp-shelf-card"));
+  if (!select || !cards.length) return;
 
-  btns.forEach((btn) => {
+  select.addEventListener("change", () => {
+    const kind = select.value || "all";
+    cards.forEach((c) => {
+      const show = kind === "all" || c.dataset.expKind === kind;
+      c.style.display = show ? "" : "none";
+    });
+  });
+}
+
+function initShelfControls() {
+  document.querySelectorAll("[data-shelf-prev], [data-shelf-next]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const kind = btn.dataset.expFilter || "all";
-      btns.forEach((b) => b.classList.toggle("active", b === btn));
-      cards.forEach((c) => {
-        const show = kind === "all" || c.dataset.expKind === kind;
-        c.style.display = show ? "" : "none";
-      });
+      const targetId = btn.dataset.shelfPrev || btn.dataset.shelfNext;
+      const shelf = document.getElementById(targetId);
+      if (!shelf) return;
+      const delta = btn.dataset.shelfPrev ? -360 : 360;
+      shelf.scrollBy({ left: delta, behavior: "smooth" });
     });
   });
 }
@@ -249,22 +238,99 @@ function initUniversalModal() {
     document.body.style.overflow = "";
   }
 
-  function openModal({ type, title, badge, src, external }) {
+  function appendMetaPanel(lines) {
+    const validLines = lines.filter(([, v]) => Boolean(v));
+    if (!validLines.length) return;
+    const panel = document.createElement("div");
+    panel.className = "modal-meta-panel";
+    validLines.forEach(([label, val]) => {
+      const row = document.createElement("div");
+      if (label) {
+        const b = document.createElement("strong");
+        b.textContent = `${label} : `;
+        row.appendChild(b);
+      }
+      row.appendChild(document.createTextNode(val));
+      panel.appendChild(row);
+    });
+    bodyEl.appendChild(panel);
+  }
+
+  function openModal(trigger) {
+    const {
+      modalType: type,
+      modalTitle: title,
+      modalBadge: badge,
+      modalSrc: src,
+      modalExternal: external,
+      modalDesc: desc,
+      modalTerritory: territory,
+      modalMethod: method,
+      modalSources: sources,
+    } = trigger.dataset;
+
     titleEl.textContent = title || "Aperçu";
     badgeEl.textContent = badge || "MÉDIA";
 
-    if (external) {
-      extEl.href = external;
-      extEl.style.display = "inline-flex";
-    } else if (src) {
-      extEl.href = src;
+    if (type !== "experience" && (external || src)) {
+      extEl.href = external || src;
       extEl.style.display = "inline-flex";
     } else {
       extEl.style.display = "none";
     }
 
     bodyEl.innerHTML = "";
-    if (!src) {
+    if (type === "experience") {
+      const org = trigger.dataset.expOrg || "";
+      const dates = trigger.dataset.expDates || "";
+      const loc = trigger.dataset.expLocation || "";
+      const expDesc = trigger.dataset.expDesc || "";
+      let missions = [];
+      let skills = [];
+      try { missions = JSON.parse(trigger.dataset.expMissions || "[]"); } catch (_) {}
+      try { skills = JSON.parse(trigger.dataset.expSkills || "[]"); } catch (_) {}
+
+      appendMetaPanel([
+        ["Structure / Établissement", org],
+        ["Période", dates],
+        ["Localisation", loc],
+      ]);
+
+      if (expDesc) {
+        const p = document.createElement("p");
+        p.style.cssText = "margin:4px 0;font-size:14.5px;color:var(--text-muted);line-height:1.65;";
+        p.textContent = expDesc;
+        bodyEl.appendChild(p);
+      }
+
+      if (missions.length) {
+        const h4 = document.createElement("strong");
+        h4.style.cssText = "font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--accent-cyan);margin-top:6px;";
+        h4.textContent = "Missions & réalisations";
+        bodyEl.appendChild(h4);
+
+        const ul = document.createElement("ul");
+        ul.className = "timeline-missions";
+        missions.forEach((m) => {
+          const li = document.createElement("li");
+          li.textContent = m;
+          ul.appendChild(li);
+        });
+        bodyEl.appendChild(ul);
+      }
+
+      if (skills.length) {
+        const tagRow = document.createElement("div");
+        tagRow.className = "tag-row";
+        skills.forEach((s) => {
+          const chip = document.createElement("span");
+          chip.className = "tag-chip cyan";
+          chip.textContent = s;
+          tagRow.appendChild(chip);
+        });
+        bodyEl.appendChild(tagRow);
+      }
+    } else if (!src) {
       const msg = document.createElement("div");
       msg.className = "video-error-box";
       msg.textContent = "Ressource indisponible ou URL manquante.";
@@ -275,6 +341,12 @@ function initUniversalModal() {
       img.alt = title || "Visuel";
       img.className = "modal-image-full";
       bodyEl.appendChild(img);
+      appendMetaPanel([
+        ["", desc],
+        ["Territoire", territory],
+        ["Méthodologie", method],
+        ["Sources", sources],
+      ]);
     } else if (type === "pdf") {
       const iframe = document.createElement("iframe");
       iframe.src = src;
@@ -283,8 +355,8 @@ function initUniversalModal() {
       bodyEl.appendChild(iframe);
 
       const hint = document.createElement("div");
-      hint.style.cssText = "font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center;";
-      hint.innerHTML = `<span>Si votre navigateur bloque l'aperçu PDF intégré, utilisez le bouton « Ouvrir l'onglet » ci-dessus.</span>`;
+      hint.style.cssText = "font-size:12px;color:var(--text-secondary);";
+      hint.textContent = "Si votre navigateur bloque l'aperçu PDF intégré, utilisez le bouton « Ouvrir l'onglet » ci-dessus.";
       bodyEl.appendChild(hint);
     } else if (type === "video") {
       const wrap = document.createElement("div");
@@ -296,12 +368,19 @@ function initUniversalModal() {
       iframe.allowFullscreen = true;
       wrap.appendChild(iframe);
       bodyEl.appendChild(wrap);
+      appendMetaPanel([["Description", desc]]);
     } else {
       const iframe = document.createElement("iframe");
       iframe.src = src;
       iframe.title = title || "Carte interactive";
       iframe.className = "modal-iframe";
       bodyEl.appendChild(iframe);
+      appendMetaPanel([
+        ["", desc],
+        ["Territoire", territory],
+        ["Méthodologie", method],
+        ["Sources", sources],
+      ]);
     }
 
     modal.classList.add("open");
@@ -312,21 +391,23 @@ function initUniversalModal() {
     const trigger = evt.target.closest("[data-modal-type]");
     if (!trigger) return;
     evt.preventDefault();
-    openModal({
-      type: trigger.dataset.modalType,
-      title: trigger.dataset.modalTitle,
-      badge: trigger.dataset.modalBadge,
-      src: trigger.dataset.modalSrc,
-      external: trigger.dataset.modalExternal,
-    });
+    openModal(trigger);
+  });
+
+  document.addEventListener("keydown", (evt) => {
+    if (evt.key === "Enter" || evt.key === " ") {
+      const trigger = evt.target.closest("[data-modal-type][role='button']");
+      if (trigger) {
+        evt.preventDefault();
+        openModal(trigger);
+      }
+    }
+    if (evt.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 
   closeBtn?.addEventListener("click", closeModal);
   modal.addEventListener("click", (evt) => {
     if (evt.target === modal) closeModal();
-  });
-  document.addEventListener("keydown", (evt) => {
-    if (evt.key === "Escape" && modal.classList.contains("open")) closeModal();
   });
 }
 

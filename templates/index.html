@@ -189,126 +189,98 @@
     <div>
       <p class="eyebrow">04 · ATLAS CARTOGRAPHIQUE & SIG</p>
       <h2 class="section-title">Cartographie et SIG</h2>
-      <p class="section-subtitle">Cartes statiques haute lisibilité (PNG, JPG, PDF) et cartes web interactives (QGIS2Web, HTML, Leaflet, Mapbox).</p>
+    </div>
+    <div class="shelf-controls-row">
+      <select id="mapFilterSelect" class="pill-select" aria-label="Filtrer les cartes SIG">
+        <option value="all">Toutes les cartes</option>
+        <option value="interactive">Cartes interactives</option>
+        <option value="static">Cartes statiques</option>
+        <option value="Cartographie des risques">Risques</option>
+        <option value="Analyse spatiale">Analyse spatiale</option>
+        <option value="Cartographie thématique">Thématique</option>
+      </select>
+      <button type="button" class="btn-circle-dark" data-shelf-prev="mapsShelf" aria-label="Cartes précédentes">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="mapsShelf" aria-label="Cartes suivantes">→</button>
     </div>
   </div>
 
-  <div class="filter-pills" id="mapFilters">
-    <button type="button" class="filter-pill active" data-map-filter="all">Toutes les cartes</button>
-    <button type="button" class="filter-pill" data-map-filter="interactive">Cartes interactives</button>
-    <button type="button" class="filter-pill" data-map-filter="static">Cartes statiques</button>
-    <button type="button" class="filter-pill" data-map-filter="Cartographie des risques">Risques</button>
-    <button type="button" class="filter-pill" data-map-filter="Analyse spatiale">Analyse spatiale</button>
-    <button type="button" class="filter-pill" data-map-filter="Cartographie thématique">Thématique</button>
-  </div>
-
-  <div class="cards-grid-2" id="mapsGrid">
+  <div class="spotify-shelf" id="mapsShelf">
     {% for mp in gis_maps %}
+    {% set target_src = mp.asset_url or mp.external_url or mp.preview_image %}
+    {% set modal_kind = "iframe" if mp.map_kind == "interactive" else ("pdf" if target_src.lower().endswith(".pdf") else "image") %}
     <article
-      class="portfolio-card map-card"
+      class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="{{ mp.map_kind }}"
       data-analysis-type="{{ mp.analysis_type }}"
+      data-modal-type="{{ modal_kind }}"
+      data-modal-title="{{ mp.title }}"
+      data-modal-badge="{{ mp.format_label }}"
+      data-modal-src="{{ target_src }}"
+      data-modal-external="{{ mp.external_url or mp.asset_url }}"
+      data-modal-desc="{{ mp.description }}"
+      data-modal-territory="{{ mp.territory }}"
+      data-modal-method="{{ mp.methodology }}"
+      data-modal-sources="{{ mp.data_sources }}"
+      tabindex="0"
+      role="button"
     >
-      <div class="card-cover" style="aspect-ratio:16/9;">
+      <div class="spotify-media-thumb">
         <img src="{{ mp.preview_image or '/static/demo/carte-submersion-hd.png' }}" alt="{{ mp.title }}" loading="lazy" />
-        <span class="card-cover-badge">{{ mp.format_label }} · {{ "Interactive" if mp.map_kind == "interactive" else "Statique" }}</span>
+        <span class="card-cover-badge">{{ mp.format_label }}</span>
+        <span class="spotify-play-fab" aria-hidden="true">⤢</span>
       </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>{{ mp.analysis_type }}{% if mp.year %} · {{ mp.year }}{% endif %}</span>
-          {% if mp.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
-        </div>
-        <h3 class="card-title">{{ mp.title }}</h3>
-        <p class="card-desc">{{ mp.description }}</p>
-
-        <div class="map-spec-list">
-          {% if mp.territory %}<div><strong>Territoire :</strong> {{ mp.territory }}</div>{% endif %}
-          {% if mp.methodology %}<div><strong>Méthodologie :</strong> {{ mp.methodology }}</div>{% endif %}
-          {% if mp.data_sources %}<div><strong>Sources :</strong> {{ mp.data_sources }}</div>{% endif %}
-        </div>
-
-        <div class="card-footer-actions">
-          {% set target_src = mp.asset_url or mp.external_url or mp.preview_image %}
-          {% set modal_kind = "iframe" if mp.map_kind == "interactive" else ("pdf" if target_src.lower().endswith(".pdf") else "image") %}
-          <button
-            type="button"
-            class="btn-pill btn-pill-primary"
-            style="padding:8px 16px;font-size:11.5px;"
-            data-modal-type="{{ modal_kind }}"
-            data-modal-title="{{ mp.title }}"
-            data-modal-badge="{{ mp.format_label }}"
-            data-modal-src="{{ target_src }}"
-            data-modal-external="{{ mp.external_url or mp.asset_url }}"
-          >Afficher en grand</button>
-
-          {% if mp.external_url %}
-          <a href="{{ mp.external_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-outline" style="padding:8px 14px;font-size:11.5px;">Lien externe</a>
-          {% elif mp.asset_url and mp.map_kind == 'static' %}
-          <a href="{{ mp.asset_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Ouvrir le fichier</a>
-          {% endif %}
-        </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h3 class="card-title" style="font-size:15.5px;">{{ mp.title }}</h3>
+        <span style="font-size:12px;color:var(--text-secondary);">{{ mp.territory or mp.analysis_type }}{% if mp.year %} · {{ mp.year }}{% endif %}</span>
       </div>
     </article>
     {% endfor %}
   </div>
 </section>
 
-<!-- ==================== 5. AUDIOVISUEL ET VIDÉOS ==================== -->
-<section id="audiovisuel" class="section-block reveal-ready">
+<!-- ==================== 5. MULTIMÉDIA ==================== -->
+<section id="multimedia" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">05 · AUDIOVISUEL & TERRAIN</p>
-      <h2 class="section-title">Productions vidéo & reportages</h2>
-      <p class="section-subtitle">Intégration directe par URL (YouTube, Vimeo ou lecteur externe) sans hébergement vidéo lourd.</p>
+      <p class="eyebrow">05 · MULTIMÉDIA</p>
+      <h2 class="section-title">Multimédia</h2>
+    </div>
+    <div class="shelf-controls-row">
+      <button type="button" class="btn-circle-dark" data-shelf-prev="videosShelf" aria-label="Contenus précédents">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="videosShelf" aria-label="Contenus suivants">→</button>
     </div>
   </div>
 
-  <div class="cards-grid-2" id="videosGrid">
+  <div class="spotify-shelf" id="videosShelf">
     {% for vid in videos %}
-    <article class="portfolio-card">
-      <div class="card-cover" style="aspect-ratio:16/9;">
+    <article
+      class="spotify-media-card shelf-card"
+      {% if vid.parsed.valid %}
+      data-modal-type="video"
+      data-modal-title="{{ vid.title }}"
+      data-modal-badge="{{ vid.parsed.provider }}"
+      data-modal-src="{{ vid.parsed.embed_url }}"
+      data-modal-external="{{ vid.video_url }}"
+      data-modal-desc="{{ vid.description }}"
+      tabindex="0"
+      role="button"
+      {% endif %}
+    >
+      <div class="spotify-media-thumb">
         <img src="{{ vid.resolved_thumbnail }}" alt="{{ vid.title }}" loading="lazy" />
-        <span class="card-cover-badge">{{ vid.category }} · {{ vid.parsed.provider if vid.parsed.valid else "Lien à vérifier" }}</span>
+        <span class="card-cover-badge">{{ vid.parsed.provider if vid.parsed.valid else "Lien à vérifier" }}</span>
         {% if vid.parsed.valid %}
-        <button
-          type="button"
-          class="btn-circle-action card-cover-action"
-          aria-label="Lire la vidéo {{ vid.title }}"
-          data-modal-type="video"
-          data-modal-title="{{ vid.title }}"
-          data-modal-badge="{{ vid.parsed.provider }}"
-          data-modal-src="{{ vid.parsed.embed_url }}"
-          data-modal-external="{{ vid.video_url }}"
-        >
+        <span class="spotify-play-fab" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        </button>
+        </span>
         {% endif %}
       </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>{{ vid.date }}</span>
-          {% if vid.is_demo %}<span class="demo-pill">Exemple</span>{% endif %}
-        </div>
-        <h3 class="card-title">{{ vid.title }}</h3>
-        <p class="card-desc">{{ vid.description }}</p>
-
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h3 class="card-title" style="font-size:15.5px;">{{ vid.title }}</h3>
+        <span style="font-size:12px;color:var(--text-secondary);">{{ vid.category }}{% if vid.date %} · {{ vid.date }}{% endif %}</span>
         {% if not vid.parsed.valid %}
-        <div class="video-error-box">
+        <div class="video-error-box" style="margin-top:6px;">
           <strong>Intégration impossible :</strong> {{ vid.parsed.error_message }}
-        </div>
-        {% else %}
-        <div class="card-footer-actions">
-          <button
-            type="button"
-            class="btn-pill btn-pill-primary"
-            style="padding:8px 16px;font-size:11.5px;"
-            data-modal-type="video"
-            data-modal-title="{{ vid.title }}"
-            data-modal-badge="{{ vid.parsed.provider }}"
-            data-modal-src="{{ vid.parsed.embed_url }}"
-            data-modal-external="{{ vid.video_url }}"
-          >Regarder la vidéo</button>
-          <a href="{{ vid.video_url }}" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Source ({{ vid.parsed.provider }})</a>
         </div>
         {% endif %}
       </div>
@@ -321,9 +293,8 @@
 <section id="competences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">06 · COMPÉTENCES & MÉTHODOLOGIE</p>
-      <h2 class="section-title">Savoir-faire territoriaux, SIG & création</h2>
-      <p class="section-subtitle">Cliquez sur une compétence pour afficher sa mise en application ; l'ensemble des catégories reste modifiable depuis /admin.</p>
+      <p class="eyebrow">06 · COMPÉTENCES</p>
+      <h2 class="section-title">Compétences</h2>
     </div>
   </div>
 
@@ -374,74 +345,55 @@
     </div>
   </div>
   {% endif %}
-
-  <!-- Démarche en 4 temps -->
-  {% if portfolio.methodology_steps %}
-  <div>
-    <p class="eyebrow" style="margin-bottom:12px;">MÉTHODOLOGIE DE TRAVAIL</p>
-    <div class="method-grid">
-      {% for st in portfolio.methodology_steps %}
-      <div class="method-card">
-        <span class="method-num">ÉTAPE {{ st.step_number }}</span>
-        <h4 style="margin:6px 0 8px;font-size:16px;">{{ st.title }}</h4>
-        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.55;">{{ st.description }}</p>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
 </section>
 
 <!-- ==================== 7. EXPÉRIENCES ET FORMATION ==================== -->
 <section id="experiences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">07 · PARCOURS CHRONOLOGIQUE</p>
+      <p class="eyebrow">07 · PARCOURS</p>
       <h2 class="section-title">Expériences et formation</h2>
-      <p class="section-subtitle">Parcours de démonstration structuré par type d'expérience, remplaçable intégralement depuis l'administration.</p>
+    </div>
+    <div class="shelf-controls-row">
+      <select id="expFilterSelect" class="pill-select" aria-label="Filtrer les expériences">
+        <option value="all">Tout le parcours</option>
+        <option value="Formation universitaire">Formation universitaire</option>
+        <option value="Expérience professionnelle">Expériences pro</option>
+        <option value="Stage">Stages</option>
+        <option value="Mobilité internationale">Mobilité internationale</option>
+        <option value="Projet de recherche">Projets de recherche</option>
+      </select>
+      <button type="button" class="btn-circle-dark" data-shelf-prev="experiencesShelf" aria-label="Expériences précédentes">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="experiencesShelf" aria-label="Expériences suivantes">→</button>
     </div>
   </div>
 
-  <div class="filter-pills" id="expFilters">
-    <button type="button" class="filter-pill active" data-exp-filter="all">Tout le parcours</button>
-    <button type="button" class="filter-pill" data-exp-filter="Formation universitaire">Formation universitaire</button>
-    <button type="button" class="filter-pill" data-exp-filter="Expérience professionnelle">Expériences pro</button>
-    <button type="button" class="filter-pill" data-exp-filter="Stage">Stages</button>
-    <button type="button" class="filter-pill" data-exp-filter="Mobilité internationale">Mobilité internationale</button>
-    <button type="button" class="filter-pill" data-exp-filter="Projet de recherche">Projets de recherche</button>
-  </div>
-
-  <div class="timeline-list" id="experiencesList">
+  <div class="spotify-shelf" id="experiencesShelf">
     {% for exp in experiences %}
-    <article class="timeline-card" data-exp-kind="{{ exp.kind }}">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">{{ exp.kind }}</span>
-        <span class="timeline-dates">{{ exp.dates }}</span>
-        {% if exp.location %}<span style="font-size:12px;color:var(--text-secondary);">{{ exp.location }}</span>{% endif %}
-        {% if exp.is_demo %}<span class="demo-pill" style="width:fit-content;">Exemple</span>{% endif %}
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">{{ exp.title }}</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">{{ exp.organization }}</div>
-        {% if exp.description %}
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">{{ exp.description }}</p>
-        {% endif %}
-        {% if exp.missions %}
-        <ul class="timeline-missions">
-          {% for m in exp.missions %}
-          <li>{{ m }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        {% if exp.skills %}
-        <div class="tag-row" style="margin-top:10px;">
-          {% for s in exp.skills %}
-          <span class="tag-chip">{{ s }}</span>
-          {% endfor %}
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="{{ exp.kind }}"
+      data-modal-type="experience"
+      data-modal-title="{{ exp.title }}"
+      data-modal-badge="{{ exp.kind }}"
+      data-exp-org="{{ exp.organization }}"
+      data-exp-dates="{{ exp.dates }}"
+      data-exp-location="{{ exp.location }}"
+      data-exp-desc="{{ exp.description }}"
+      data-exp-missions='{{ exp.missions | tojson }}'
+      data-exp-skills='{{ exp.skills | tojson }}'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">{{ exp.kind }}</span>
+          <span class="timeline-dates">{{ exp.dates }}</span>
         </div>
-        {% endif %}
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">{{ exp.title }}</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">{{ exp.organization }}</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     {% endfor %}
   </div>
 </section>

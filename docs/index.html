@@ -37,7 +37,7 @@
       <a class="nav-link" href="#apropos">2. Repères</a>
       <a class="nav-link" href="#projets">3. Projets</a>
       <a class="nav-link" href="#cartographie">4. Cartographie et SIG</a>
-      <a class="nav-link" href="#audiovisuel">5. Audiovisuel</a>
+      <a class="nav-link" href="#multimedia">5. Multimédia</a>
       <a class="nav-link" href="#competences">6. Compétences</a>
       <a class="nav-link" href="#experiences">7. Expériences et formation</a>
       <a class="nav-link" href="#contact">8. Contact</a>
@@ -110,9 +110,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
           <span>Cartographie et SIG</span>
         </a>
-        <a class="nav-link" data-section="audiovisuel" href="#audiovisuel" title="Audiovisuel">
+        <a class="nav-link" data-section="multimedia" href="#multimedia" title="Multimédia">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          <span>Audiovisuel</span>
+          <span>Multimédia</span>
         </a>
         <a class="nav-link" data-section="competences" href="#competences" title="Compétences">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -533,207 +533,147 @@
     <div>
       <p class="eyebrow">04 · ATLAS CARTOGRAPHIQUE & SIG</p>
       <h2 class="section-title">Cartographie et SIG</h2>
-      <p class="section-subtitle">Cartes statiques haute lisibilité (PNG, JPG, PDF) et cartes web interactives (QGIS2Web, HTML, Leaflet, Mapbox).</p>
+    </div>
+    <div class="shelf-controls-row">
+      <select id="mapFilterSelect" class="pill-select" aria-label="Filtrer les cartes SIG">
+        <option value="all">Toutes les cartes</option>
+        <option value="interactive">Cartes interactives</option>
+        <option value="static">Cartes statiques</option>
+        <option value="Cartographie des risques">Risques</option>
+        <option value="Analyse spatiale">Analyse spatiale</option>
+        <option value="Cartographie thématique">Thématique</option>
+      </select>
+      <button type="button" class="btn-circle-dark" data-shelf-prev="mapsShelf" aria-label="Cartes précédentes">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="mapsShelf" aria-label="Cartes suivantes">→</button>
     </div>
   </div>
 
-  <div class="filter-pills" id="mapFilters">
-    <button type="button" class="filter-pill active" data-map-filter="all">Toutes les cartes</button>
-    <button type="button" class="filter-pill" data-map-filter="interactive">Cartes interactives</button>
-    <button type="button" class="filter-pill" data-map-filter="static">Cartes statiques</button>
-    <button type="button" class="filter-pill" data-map-filter="Cartographie des risques">Risques</button>
-    <button type="button" class="filter-pill" data-map-filter="Analyse spatiale">Analyse spatiale</button>
-    <button type="button" class="filter-pill" data-map-filter="Cartographie thématique">Thématique</button>
-  </div>
+  <div class="spotify-shelf" id="mapsShelf">
 
-  <div class="cards-grid-2" id="mapsGrid">
-    
     <article
-      class="portfolio-card map-card"
+      class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="static"
       data-analysis-type="Analyse spatiale"
+      data-modal-type="image"
+      data-modal-title="Aire d&#39;étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme"
+      data-modal-badge="PNG HD"
+      data-modal-src="static/uploads/portfolio_import/carte-perimetre-v1.png"
+      data-modal-external="static/uploads/portfolio_import/carte-perimetre-v1.png"
+      data-modal-desc="Carte produite dans le cadre du Diagnostic d&#39;Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme, croisant l&#39;aire d&#39;étude communale, le périmètre du SCoT et les temps d&#39;accès routiers."
+      data-modal-territory="Baie de Somme &amp; Côte Picarde"
+      data-modal-method="Délimitation de périmètres SCoT et calcul d&#39;isochrones routiers (20, 30, 40 min) sous QGIS."
+      data-modal-sources="Fond OpenStreetMap · Limites SCoT et aire d&#39;étude DAT Baie de Somme"
+      tabindex="0"
+      role="button"
     >
-      <div class="card-cover" style="aspect-ratio:16/9;">
+      <div class="spotify-media-thumb">
         <img src="static/uploads/portfolio_import/carte-perimetre-v1.png" alt="Aire d&#39;étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme" loading="lazy" />
-        <span class="card-cover-badge">PNG HD · Statique</span>
+        <span class="card-cover-badge">PNG HD</span>
+        <span class="spotify-play-fab" aria-hidden="true">⤢</span>
       </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Analyse spatiale · 2025–2026</span>
-          
-        </div>
-        <h3 class="card-title">Aire d&#39;étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme</h3>
-        <p class="card-desc">Carte produite dans le cadre du Diagnostic d&#39;Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme, croisant l&#39;aire d&#39;étude communale, le périmètre du SCoT et les temps d&#39;accès routiers.</p>
-
-        <div class="map-spec-list">
-          <div><strong>Territoire :</strong> Baie de Somme &amp; Côte Picarde</div>
-          <div><strong>Méthodologie :</strong> Délimitation de périmètres SCoT et calcul d&#39;isochrones routiers (20, 30, 40 min) sous QGIS.</div>
-          <div><strong>Sources :</strong> Fond OpenStreetMap · Limites SCoT et aire d&#39;étude DAT Baie de Somme</div>
-        </div>
-
-        <div class="card-footer-actions">
-          
-          
-          <button
-            type="button"
-            class="btn-pill btn-pill-primary"
-            style="padding:8px 16px;font-size:11.5px;"
-            data-modal-type="image"
-            data-modal-title="Aire d&#39;étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme"
-            data-modal-badge="PNG HD"
-            data-modal-src="static/uploads/portfolio_import/carte-perimetre-v1.png"
-            data-modal-external="static/uploads/portfolio_import/carte-perimetre-v1.png"
-          >Afficher en grand</button>
-
-          
-          <a href="static/uploads/portfolio_import/carte-perimetre-v1.png" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Ouvrir le fichier</a>
-          
-        </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h3 class="card-title" style="font-size:15.5px;">Aire d&#39;étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme</h3>
+        <span style="font-size:12px;color:var(--text-secondary);">Baie de Somme &amp; Côte Picarde · 2025–2026</span>
       </div>
     </article>
-    
+
     <article
-      class="portfolio-card map-card"
+      class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="static"
       data-analysis-type="Cartographie thématique"
+      data-modal-type="image"
+      data-modal-title="Typologie des lycées publics — Indice de Position Sociale (IPS) et dispersion"
+      data-modal-badge="PNG HD"
+      data-modal-src="static/uploads/portfolio_import/carte-ips-et-v2.png"
+      data-modal-external="static/uploads/portfolio_import/carte-ips-et-v2.png"
+      data-modal-desc="Carte bivariée en cercles proportionnels croisant l&#39;IPS et l&#39;écart-type des lycées publics (LEGT et LGT des LPO). Document de référence importé (réalisation : Joël Mariteau - SNES-FSU Bretagne)."
+      data-modal-territory="France métropolitaine et Corse"
+      data-modal-method="Classification bivariée 3×3 (IPS × écart-type) et cercles proportionnels selon les effectifs."
+      data-modal-sources="Ministère de l&#39;Éducation nationale (2021-2022) · Réalisation : Joël Mariteau - SNES-FSU Bretagne"
+      tabindex="0"
+      role="button"
     >
-      <div class="card-cover" style="aspect-ratio:16/9;">
+      <div class="spotify-media-thumb">
         <img src="static/uploads/portfolio_import/carte-ips-et-v2.png" alt="Typologie des lycées publics — Indice de Position Sociale (IPS) et dispersion" loading="lazy" />
-        <span class="card-cover-badge">PNG HD · Statique</span>
+        <span class="card-cover-badge">PNG HD</span>
+        <span class="spotify-play-fab" aria-hidden="true">⤢</span>
       </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Cartographie thématique · 2022</span>
-          
-        </div>
-        <h3 class="card-title">Typologie des lycées publics — Indice de Position Sociale (IPS) et dispersion</h3>
-        <p class="card-desc">Carte bivariée en cercles proportionnels croisant l&#39;IPS et l&#39;écart-type des lycées publics (LEGT et LGT des LPO). Document de référence importé (réalisation : Joël Mariteau - SNES-FSU Bretagne).</p>
-
-        <div class="map-spec-list">
-          <div><strong>Territoire :</strong> France métropolitaine et Corse</div>
-          <div><strong>Méthodologie :</strong> Classification bivariée 3×3 (IPS × écart-type) et cercles proportionnels selon les effectifs.</div>
-          <div><strong>Sources :</strong> Ministère de l&#39;Éducation nationale (2021-2022) · Réalisation : Joël Mariteau - SNES-FSU Bretagne</div>
-        </div>
-
-        <div class="card-footer-actions">
-          
-          
-          <button
-            type="button"
-            class="btn-pill btn-pill-primary"
-            style="padding:8px 16px;font-size:11.5px;"
-            data-modal-type="image"
-            data-modal-title="Typologie des lycées publics — Indice de Position Sociale (IPS) et dispersion"
-            data-modal-badge="PNG HD"
-            data-modal-src="static/uploads/portfolio_import/carte-ips-et-v2.png"
-            data-modal-external="static/uploads/portfolio_import/carte-ips-et-v2.png"
-          >Afficher en grand</button>
-
-          
-          <a href="static/uploads/portfolio_import/carte-ips-et-v2.png" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Ouvrir le fichier</a>
-          
-        </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h3 class="card-title" style="font-size:15.5px;">Typologie des lycées publics — Indice de Position Sociale (IPS) et dispersion</h3>
+        <span style="font-size:12px;color:var(--text-secondary);">France métropolitaine et Corse · 2022</span>
       </div>
     </article>
-    
+
     <article
-      class="portfolio-card map-card"
+      class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="interactive"
       data-analysis-type="Cartographie des risques"
+      data-modal-type="iframe"
+      data-modal-title="[Exemple] Démonstrateur WebSIG Leaflet — Vulnérabilité littorale"
+      data-modal-badge="Leaflet / HTML"
+      data-modal-src="static/demo/carte-interactive-littoral.html"
+      data-modal-external="static/demo/carte-interactive-littoral.html"
+      data-modal-desc="Modèle de carte web interactive Leaflet (compatible export QGIS2Web) prêt à être remplacé par vos propres exports HTML depuis /admin."
+      data-modal-territory="Démonstrateur littoral [Exemple]"
+      data-modal-method="Affichage vectoriel interactif avec infobulles (modèle remplaçable)."
+      data-modal-sources="OpenStreetMap / CARTO Dark · Données de démonstration"
+      tabindex="0"
+      role="button"
     >
-      <div class="card-cover" style="aspect-ratio:16/9;">
+      <div class="spotify-media-thumb">
         <img src="static/demo/cover-littoral.png" alt="[Exemple] Démonstrateur WebSIG Leaflet — Vulnérabilité littorale" loading="lazy" />
-        <span class="card-cover-badge">Leaflet / HTML · Interactive</span>
+        <span class="card-cover-badge">Leaflet / HTML</span>
+        <span class="spotify-play-fab" aria-hidden="true">⤢</span>
       </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>Cartographie des risques · Exemple</span>
-          <span class="demo-pill">Exemple</span>
-        </div>
-        <h3 class="card-title">[Exemple] Démonstrateur WebSIG Leaflet — Vulnérabilité littorale</h3>
-        <p class="card-desc">Modèle de carte web interactive Leaflet (compatible export QGIS2Web) prêt à être remplacé par vos propres exports HTML depuis /admin.</p>
-
-        <div class="map-spec-list">
-          <div><strong>Territoire :</strong> Démonstrateur littoral [Exemple]</div>
-          <div><strong>Méthodologie :</strong> Affichage vectoriel interactif avec infobulles (modèle remplaçable).</div>
-          <div><strong>Sources :</strong> OpenStreetMap / CARTO Dark · Données de démonstration</div>
-        </div>
-
-        <div class="card-footer-actions">
-          
-          
-          <button
-            type="button"
-            class="btn-pill btn-pill-primary"
-            style="padding:8px 16px;font-size:11.5px;"
-            data-modal-type="iframe"
-            data-modal-title="[Exemple] Démonstrateur WebSIG Leaflet — Vulnérabilité littorale"
-            data-modal-badge="Leaflet / HTML"
-            data-modal-src="static/demo/carte-interactive-littoral.html"
-            data-modal-external="static/demo/carte-interactive-littoral.html"
-          >Afficher en grand</button>
-
-          
-        </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h3 class="card-title" style="font-size:15.5px;">[Exemple] Démonstrateur WebSIG Leaflet — Vulnérabilité littorale</h3>
+        <span style="font-size:12px;color:var(--text-secondary);">Démonstrateur littoral [Exemple] · Exemple</span>
       </div>
     </article>
     
   </div>
 </section>
 
-<!-- ==================== 5. AUDIOVISUEL ET VIDÉOS ==================== -->
-<section id="audiovisuel" class="section-block reveal-ready">
+<!-- ==================== 5. MULTIMÉDIA ==================== -->
+<section id="multimedia" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">05 · AUDIOVISUEL & TERRAIN</p>
-      <h2 class="section-title">Productions vidéo & reportages</h2>
-      <p class="section-subtitle">Intégration directe par URL (YouTube, Vimeo ou lecteur externe) sans hébergement vidéo lourd.</p>
+      <p class="eyebrow">05 · MULTIMÉDIA</p>
+      <h2 class="section-title">Multimédia</h2>
+    </div>
+    <div class="shelf-controls-row">
+      <button type="button" class="btn-circle-dark" data-shelf-prev="videosShelf" aria-label="Contenus précédents">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="videosShelf" aria-label="Contenus suivants">→</button>
     </div>
   </div>
 
-  <div class="cards-grid-2" id="videosGrid">
+  <div class="spotify-shelf" id="videosShelf">
     
-    <article class="portfolio-card">
-      <div class="card-cover" style="aspect-ratio:16/9;">
+    <article
+      class="spotify-media-card shelf-card"
+
+      data-modal-type="video"
+      data-modal-title="[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)"
+      data-modal-badge="YouTube"
+      data-modal-src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0"
+      data-modal-external="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      data-modal-desc="Aucune vidéo n&#39;était présente dans le dossier importé. Ajoutez vos propres liens YouTube ou Vimeo directement depuis /admin -&gt; Audiovisuel (URL)."
+      tabindex="0"
+      role="button"
+
+    >
+      <div class="spotify-media-thumb">
         <img src="static/demo/cover-documentaire.png" alt="[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)" loading="lazy" />
-        <span class="card-cover-badge">Présentations de projets · YouTube</span>
+        <span class="card-cover-badge">YouTube</span>
         
-        <button
-          type="button"
-          class="btn-circle-action card-cover-action"
-          aria-label="Lire la vidéo [Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)"
-          data-modal-type="video"
-          data-modal-title="[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)"
-          data-modal-badge="YouTube"
-          data-modal-src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0"
-          data-modal-external="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-        >
+        <span class="spotify-play-fab" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        </button>
+        </span>
         
       </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>À personnaliser</span>
-          <span class="demo-pill">Exemple</span>
-        </div>
-        <h3 class="card-title">[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)</h3>
-        <p class="card-desc">Aucune vidéo n&#39;était présente dans le dossier importé. Ajoutez vos propres liens YouTube ou Vimeo directement depuis /admin -&gt; Audiovisuel (URL).</p>
-
-        
-        <div class="card-footer-actions">
-          <button
-            type="button"
-            class="btn-pill btn-pill-primary"
-            style="padding:8px 16px;font-size:11.5px;"
-            data-modal-type="video"
-            data-modal-title="[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)"
-            data-modal-badge="YouTube"
-            data-modal-src="https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0"
-            data-modal-external="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-          >Regarder la vidéo</button>
-          <a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener" class="btn-pill btn-pill-dark" style="padding:8px 14px;font-size:11.5px;">Source (YouTube)</a>
-        </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <h3 class="card-title" style="font-size:15.5px;">[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)</h3>
+        <span style="font-size:12px;color:var(--text-secondary);">Présentations de projets · À personnaliser</span>
         
       </div>
     </article>
@@ -745,9 +685,8 @@
 <section id="competences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">06 · COMPÉTENCES & MÉTHODOLOGIE</p>
-      <h2 class="section-title">Savoir-faire territoriaux, SIG & création</h2>
-      <p class="section-subtitle">Cliquez sur une compétence pour afficher sa mise en application ; l'ensemble des catégories reste modifiable depuis /admin.</p>
+      <p class="eyebrow">06 · COMPÉTENCES</p>
+      <h2 class="section-title">Compétences</h2>
     </div>
   </div>
 
@@ -1054,290 +993,180 @@
     </div>
   </div>
   
-
-  <!-- Démarche en 4 temps -->
-  
-  <div>
-    <p class="eyebrow" style="margin-bottom:12px;">MÉTHODOLOGIE DE TRAVAIL</p>
-    <div class="method-grid">
-      
-      <div class="method-card">
-        <span class="method-num">ÉTAPE 01</span>
-        <h4 style="margin:6px 0 8px;font-size:16px;">Cadrage &amp; sources</h4>
-        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.55;">Collecte documentaire, analyse des cadres réglementaires européens/nationaux et état de l&#39;art.</p>
-      </div>
-      
-      <div class="method-card">
-        <span class="method-num">ÉTAPE 02</span>
-        <h4 style="margin:6px 0 8px;font-size:16px;">Analyse spatiale &amp; SIG</h4>
-        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.55;">Traitement des périmètres d&#39;étude, isochrones d&#39;accessibilité et indicateurs spatiaux sous QGIS.</p>
-      </div>
-      
-      <div class="method-card">
-        <span class="method-num">ÉTAPE 03</span>
-        <h4 style="margin:6px 0 8px;font-size:16px;">Benchmark comparatif</h4>
-        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.55;">Mise en regard de cas d&#39;études (France, Grèce, Espagne, Italie) et chiffrage territorial.</p>
-      </div>
-      
-      <div class="method-card">
-        <span class="method-num">ÉTAPE 04</span>
-        <h4 style="margin:6px 0 8px;font-size:16px;">Restitution éditoriale</h4>
-        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.55;">Production de mémoires illustrés, diagnostics territoriaux et planches cartographiques lisibles.</p>
-      </div>
-      
-    </div>
-  </div>
-  
 </section>
 
 <!-- ==================== 7. EXPÉRIENCES ET FORMATION ==================== -->
 <section id="experiences" class="section-block reveal-ready">
   <div class="section-header">
     <div>
-      <p class="eyebrow">07 · PARCOURS CHRONOLOGIQUE</p>
+      <p class="eyebrow">07 · PARCOURS</p>
       <h2 class="section-title">Expériences et formation</h2>
-      <p class="section-subtitle">Parcours de démonstration structuré par type d'expérience, remplaçable intégralement depuis l'administration.</p>
+    </div>
+    <div class="shelf-controls-row">
+      <select id="expFilterSelect" class="pill-select" aria-label="Filtrer les expériences">
+        <option value="all">Tout le parcours</option>
+        <option value="Formation universitaire">Formation universitaire</option>
+        <option value="Expérience professionnelle">Expériences pro</option>
+        <option value="Stage">Stages</option>
+        <option value="Mobilité internationale">Mobilité internationale</option>
+        <option value="Projet de recherche">Projets de recherche</option>
+      </select>
+      <button type="button" class="btn-circle-dark" data-shelf-prev="experiencesShelf" aria-label="Expériences précédentes">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="experiencesShelf" aria-label="Expériences suivantes">→</button>
     </div>
   </div>
 
-  <div class="filter-pills" id="expFilters">
-    <button type="button" class="filter-pill active" data-exp-filter="all">Tout le parcours</button>
-    <button type="button" class="filter-pill" data-exp-filter="Formation universitaire">Formation universitaire</button>
-    <button type="button" class="filter-pill" data-exp-filter="Expérience professionnelle">Expériences pro</button>
-    <button type="button" class="filter-pill" data-exp-filter="Stage">Stages</button>
-    <button type="button" class="filter-pill" data-exp-filter="Mobilité internationale">Mobilité internationale</button>
-    <button type="button" class="filter-pill" data-exp-filter="Projet de recherche">Projets de recherche</button>
-  </div>
-
-  <div class="timeline-list" id="experiencesList">
+  <div class="spotify-shelf" id="experiencesShelf">
     
-    <article class="timeline-card" data-exp-kind="Formation universitaire">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">Formation universitaire</span>
-        <span class="timeline-dates">2025 — 2026</span>
-        <span style="font-size:12px;color:var(--text-secondary);">Dunkerque, France</span>
-        
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">Master 1 : Urbanisme et aménagement – Politiques d&#39;aménagement urbain et littoral</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Université du Littoral Côte d&#39;Opale (ULCO)</div>
-        
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Formation spécialisée en planification territoriale, aménagement littoral, politiques environnementales et analyse spatiale. Finaliste du Grand Hackathon Urbain à Dunkerque 2025.</p>
-        
-        
-        <ul class="timeline-missions">
-          
-          <li>Finaliste du Grand Hackathon Urbain à Dunkerque (2025)</li>
-          
-          <li>Ateliers de diagnostic territorial (Baie de Somme) et recherche appliquée</li>
-          
-        </ul>
-        
-        
-        <div class="tag-row" style="margin-top:10px;">
-          
-          <span class="tag-chip">Urbanisme</span>
-          
-          <span class="tag-chip">Aménagement littoral</span>
-          
-          <span class="tag-chip">QGIS</span>
-          
-          <span class="tag-chip">Politiques publiques</span>
-          
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="Formation universitaire"
+      data-modal-type="experience"
+      data-modal-title="Master 1 : Urbanisme et aménagement – Politiques d&#39;aménagement urbain et littoral"
+      data-modal-badge="Formation universitaire"
+      data-exp-org="Université du Littoral Côte d&#39;Opale (ULCO)"
+      data-exp-dates="2025 — 2026"
+      data-exp-location="Dunkerque, France"
+      data-exp-desc="Formation spécialisée en planification territoriale, aménagement littoral, politiques environnementales et analyse spatiale. Finaliste du Grand Hackathon Urbain à Dunkerque 2025."
+      data-exp-missions='["Finaliste du Grand Hackathon Urbain \u00e0 Dunkerque (2025)", "Ateliers de diagnostic territorial (Baie de Somme) et recherche appliqu\u00e9e"]'
+      data-exp-skills='["Urbanisme", "Am\u00e9nagement littoral", "QGIS", "Politiques publiques"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">Formation universitaire</span>
+          <span class="timeline-dates">2025 — 2026</span>
         </div>
-        
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">Master 1 : Urbanisme et aménagement – Politiques d&#39;aménagement urbain et littoral</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">Université du Littoral Côte d&#39;Opale (ULCO)</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     
-    <article class="timeline-card" data-exp-kind="Stage">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">Stage</span>
-        <span class="timeline-dates">Mars 2026 — Juin 2026</span>
-        <span style="font-size:12px;color:var(--text-secondary);">Volos, Grèce</span>
-        
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">Stage de recherche — Planification spatiale maritime</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Université de Thessalie</div>
-        
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Stage académique consacré à l&#39;analyse des indicateurs spatiaux appliqués à la planification maritime et au droit de l&#39;urbanisme littoral.</p>
-        
-        
-        <ul class="timeline-missions">
-          
-          <li>Recherche sur les indicateurs spatiaux appliqués à la planification maritime</li>
-          
-          <li>Production et analyse de cartographies thématiques</li>
-          
-          <li>Analyse du droit de l&#39;urbanisme / littoral et des réglementations environnementales</li>
-          
-        </ul>
-        
-        
-        <div class="tag-row" style="margin-top:10px;">
-          
-          <span class="tag-chip">Planification maritime</span>
-          
-          <span class="tag-chip">Indicateurs spatiaux</span>
-          
-          <span class="tag-chip">Cartographie thématique</span>
-          
-          <span class="tag-chip">Droit littoral</span>
-          
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="Stage"
+      data-modal-type="experience"
+      data-modal-title="Stage de recherche — Planification spatiale maritime"
+      data-modal-badge="Stage"
+      data-exp-org="Université de Thessalie"
+      data-exp-dates="Mars 2026 — Juin 2026"
+      data-exp-location="Volos, Grèce"
+      data-exp-desc="Stage académique consacré à l&#39;analyse des indicateurs spatiaux appliqués à la planification maritime et au droit de l&#39;urbanisme littoral."
+      data-exp-missions='["Recherche sur les indicateurs spatiaux appliqu\u00e9s \u00e0 la planification maritime", "Production et analyse de cartographies th\u00e9matiques", "Analyse du droit de l\u0027urbanisme / littoral et des r\u00e9glementations environnementales"]'
+      data-exp-skills='["Planification maritime", "Indicateurs spatiaux", "Cartographie th\u00e9matique", "Droit littoral"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">Stage</span>
+          <span class="timeline-dates">Mars 2026 — Juin 2026</span>
         </div>
-        
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">Stage de recherche — Planification spatiale maritime</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">Université de Thessalie</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     
-    <article class="timeline-card" data-exp-kind="Projet de recherche">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">Projet de recherche</span>
-        <span class="timeline-dates">Octobre 2025 — Août 2026</span>
-        <span style="font-size:12px;color:var(--text-secondary);">Baie de Somme, France</span>
-        
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">Diagnostic territorial : Baie de Somme [cartographie, chiffrage]</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Master 1 Urbanisme &amp; Aménagement — ULCO</div>
-        
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Diagnostic d&#39;Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme incluant analyse de données, benchmark et production cartographique.</p>
-        
-        
-        <ul class="timeline-missions">
-          
-          <li>Recherche et analyse de données territoriales</li>
-          
-          <li>Benchmark de stratégies et études d&#39;aménagement littoral</li>
-          
-          <li>Conception de deux cartographies thématiques (dont aire d&#39;étude, SCoT et isochrones)</li>
-          
-        </ul>
-        
-        
-        <div class="tag-row" style="margin-top:10px;">
-          
-          <span class="tag-chip">Diagnostic territorial</span>
-          
-          <span class="tag-chip">QGIS</span>
-          
-          <span class="tag-chip">Chiffrage</span>
-          
-          <span class="tag-chip">Aménagement littoral</span>
-          
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="Projet de recherche"
+      data-modal-type="experience"
+      data-modal-title="Diagnostic territorial : Baie de Somme [cartographie, chiffrage]"
+      data-modal-badge="Projet de recherche"
+      data-exp-org="Master 1 Urbanisme &amp; Aménagement — ULCO"
+      data-exp-dates="Octobre 2025 — Août 2026"
+      data-exp-location="Baie de Somme, France"
+      data-exp-desc="Diagnostic d&#39;Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme incluant analyse de données, benchmark et production cartographique."
+      data-exp-missions='["Recherche et analyse de donn\u00e9es territoriales", "Benchmark de strat\u00e9gies et \u00e9tudes d\u0027am\u00e9nagement littoral", "Conception de deux cartographies th\u00e9matiques (dont aire d\u0027\u00e9tude, SCoT et isochrones)"]'
+      data-exp-skills='["Diagnostic territorial", "QGIS", "Chiffrage", "Am\u00e9nagement littoral"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">Projet de recherche</span>
+          <span class="timeline-dates">Octobre 2025 — Août 2026</span>
         </div>
-        
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">Diagnostic territorial : Baie de Somme [cartographie, chiffrage]</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">Master 1 Urbanisme &amp; Aménagement — ULCO</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     
-    <article class="timeline-card" data-exp-kind="Projet de recherche">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">Projet de recherche</span>
-        <span class="timeline-dates">Mars 2023 — 2026</span>
-        <span style="font-size:12px;color:var(--text-secondary);">France</span>
-        
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">Missions ponctuelles de recherche et rédaction</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Travaux documentaires</div>
-        
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Recherches documentaires et rédaction structurée sur des thématiques fluviales et territoriales.</p>
-        
-        
-        <ul class="timeline-missions">
-          
-          <li>Recherche et sélection de ressources documentaires sur le fleuve Saint-Laurent</li>
-          
-          <li>Structuration et rédaction de travaux à partir de sources documentaires</li>
-          
-        </ul>
-        
-        
-        <div class="tag-row" style="margin-top:10px;">
-          
-          <span class="tag-chip">Recherche bibliographique</span>
-          
-          <span class="tag-chip">Analyse documentaire</span>
-          
-          <span class="tag-chip">Rédaction</span>
-          
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="Projet de recherche"
+      data-modal-type="experience"
+      data-modal-title="Missions ponctuelles de recherche et rédaction"
+      data-modal-badge="Projet de recherche"
+      data-exp-org="Travaux documentaires"
+      data-exp-dates="Mars 2023 — 2026"
+      data-exp-location="France"
+      data-exp-desc="Recherches documentaires et rédaction structurée sur des thématiques fluviales et territoriales."
+      data-exp-missions='["Recherche et s\u00e9lection de ressources documentaires sur le fleuve Saint-Laurent", "Structuration et r\u00e9daction de travaux \u00e0 partir de sources documentaires"]'
+      data-exp-skills='["Recherche bibliographique", "Analyse documentaire", "R\u00e9daction"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">Projet de recherche</span>
+          <span class="timeline-dates">Mars 2023 — 2026</span>
         </div>
-        
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">Missions ponctuelles de recherche et rédaction</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">Travaux documentaires</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     
-    <article class="timeline-card" data-exp-kind="Formation universitaire">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">Formation universitaire</span>
-        <span class="timeline-dates">2022 — 2025</span>
-        <span style="font-size:12px;color:var(--text-secondary);">Pau, France</span>
-        
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">Licence d&#39;Histoire mention Art et Patrimoine [Mention Bien]</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Université de Pau et des Pays de l&#39;Adour</div>
-        
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Formation universitaire développant la maîtrise de l&#39;analyse documentaire, de la synthèse critique et de l&#39;approche patrimoniale des territoires.</p>
-        
-        
-        <ul class="timeline-missions">
-          
-          <li>Compétences en analyse documentaire et synthèse critique</li>
-          
-          <li>Participation au concours : Les Olympiades Nationales de Mathématiques</li>
-          
-        </ul>
-        
-        
-        <div class="tag-row" style="margin-top:10px;">
-          
-          <span class="tag-chip">Analyse documentaire</span>
-          
-          <span class="tag-chip">Synthèse critique</span>
-          
-          <span class="tag-chip">Patrimoine</span>
-          
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="Formation universitaire"
+      data-modal-type="experience"
+      data-modal-title="Licence d&#39;Histoire mention Art et Patrimoine [Mention Bien]"
+      data-modal-badge="Formation universitaire"
+      data-exp-org="Université de Pau et des Pays de l&#39;Adour"
+      data-exp-dates="2022 — 2025"
+      data-exp-location="Pau, France"
+      data-exp-desc="Formation universitaire développant la maîtrise de l&#39;analyse documentaire, de la synthèse critique et de l&#39;approche patrimoniale des territoires."
+      data-exp-missions='["Comp\u00e9tences en analyse documentaire et synth\u00e8se critique", "Participation au concours : Les Olympiades Nationales de Math\u00e9matiques"]'
+      data-exp-skills='["Analyse documentaire", "Synth\u00e8se critique", "Patrimoine"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">Formation universitaire</span>
+          <span class="timeline-dates">2022 — 2025</span>
         </div>
-        
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">Licence d&#39;Histoire mention Art et Patrimoine [Mention Bien]</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">Université de Pau et des Pays de l&#39;Adour</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     
-    <article class="timeline-card" data-exp-kind="Expérience professionnelle">
-      <div class="timeline-aside">
-        <span class="tag-chip blue" style="width:fit-content;">Expérience professionnelle</span>
-        <span class="timeline-dates">Juin–Sept. 2024 &amp; Juin–Sept. 2026</span>
-        <span style="font-size:12px;color:var(--text-secondary);">Lourdes, France</span>
-        
-      </div>
-      <div>
-        <h3 style="margin:0 0 4px;font-size:17.5px;">Accueil Notre-Dame Lourdes — CDD</h3>
-        <div style="font-size:13.5px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Accueil Notre-Dame Lourdes</div>
-        
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Missions saisonnières en équipe dans le secteur de l&#39;accueil et de l&#39;accompagnement.</p>
-        
-        
-        <ul class="timeline-missions">
-          
-          <li>Entretien des locaux dans le respect des normes d&#39;hygiène et de sécurité</li>
-          
-          <li>Travail en équipe et respect des consignes</li>
-          
-          <li>Préparation et animation d&#39;évènements pour les malades</li>
-          
-        </ul>
-        
-        
-        <div class="tag-row" style="margin-top:10px;">
-          
-          <span class="tag-chip">Travail en équipe</span>
-          
-          <span class="tag-chip">Organisation</span>
-          
-          <span class="tag-chip">Animation</span>
-          
+    <button
+      type="button"
+      class="exp-shelf-card"
+      data-exp-kind="Expérience professionnelle"
+      data-modal-type="experience"
+      data-modal-title="Accueil Notre-Dame Lourdes — CDD"
+      data-modal-badge="Expérience professionnelle"
+      data-exp-org="Accueil Notre-Dame Lourdes"
+      data-exp-dates="Juin–Sept. 2024 &amp; Juin–Sept. 2026"
+      data-exp-location="Lourdes, France"
+      data-exp-desc="Missions saisonnières en équipe dans le secteur de l&#39;accueil et de l&#39;accompagnement."
+      data-exp-missions='["Entretien des locaux dans le respect des normes d\u0027hygi\u00e8ne et de s\u00e9curit\u00e9", "Travail en \u00e9quipe et respect des consignes", "Pr\u00e9paration et animation d\u0027\u00e9v\u00e8nements pour les malades"]'
+      data-exp-skills='["Travail en \u00e9quipe", "Organisation", "Animation"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <span class="tag-chip blue">Expérience professionnelle</span>
+          <span class="timeline-dates">Juin–Sept. 2024 &amp; Juin–Sept. 2026</span>
         </div>
-        
+        <h3 style="margin:0;font-size:16px;line-height:1.35;color:var(--text-base);">Accueil Notre-Dame Lourdes — CDD</h3>
+        <div style="font-size:13px;color:var(--text-secondary);font-weight:600;">Accueil Notre-Dame Lourdes</div>
       </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les détails →</span>
+    </button>
     
   </div>
 </section>

@@ -58,7 +58,7 @@ def test_public_pages_and_demo_assets():
         'id="apropos"',
         'id="projets"',
         'id="cartographie"',
-        'id="audiovisuel"',
+        'id="multimedia"',
         'id="competences"',
         'id="experiences"',
         'id="contact"',
@@ -67,6 +67,8 @@ def test_public_pages_and_demo_assets():
         assert section_id in html
     assert 'id="recherche"' not in html
     assert 'class="about-editorial"' not in html
+    assert "MÉTHODOLOGIE DE TRAVAIL" not in html
+    assert "Savoir-faire territoriaux" not in html
 
     # Vérifie une page projet individuelle et les assets générés
     data = load_portfolio()
