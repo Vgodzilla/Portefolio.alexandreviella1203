@@ -296,45 +296,58 @@
       <p class="eyebrow">06 · COMPÉTENCES</p>
       <h2 class="section-title">Compétences</h2>
     </div>
+    <div class="shelf-controls-row">
+      <select id="skillFilterSelect" class="pill-select" aria-label="Filtrer les compétences">
+        <option value="all">Toutes les catégories</option>
+        {% for cat in portfolio.skill_categories %}
+        <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+        {% if portfolio.toolkit %}
+        <option value="toolkit">Boîte à outils technique</option>
+        {% endif %}
+      </select>
+      <button type="button" class="btn-circle-dark" data-shelf-prev="skillsShelf" aria-label="Catégories précédentes">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="skillsShelf" aria-label="Catégories suivantes">→</button>
+    </div>
   </div>
 
-  <div class="skills-grid">
+  <div class="spotify-shelf" id="skillsShelf">
     {% for cat in portfolio.skill_categories %}
-    <article class="skill-cat-card" data-skill-category>
-      <div class="skill-cat-head">
-        <div class="skill-cat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <button
+      type="button"
+      class="exp-shelf-card skill-shelf-card"
+      data-skill-cat-id="{{ cat.id }}"
+      data-modal-type="skills"
+      data-modal-title="{{ cat.name }}"
+      data-modal-badge="COMPÉTENCES"
+      data-skill-desc="{{ cat.description }}"
+      data-skill-items='{{ cat.skills | map(attribute="name") | list | tojson }}'
+      data-skill-details='{{ cat.skills | map(attribute="description") | list | tojson }}'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <div class="skill-cat-icon" style="width:36px;height:36px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="tag-chip cyan">{{ cat.skills|length }} compétences</span>
         </div>
-        <div>
-          <h3 style="margin:0;font-size:16.5px;">{{ cat.name }}</h3>
-          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">{{ cat.description }}</p>
-        </div>
+        <h3 style="margin:0;font-size:16.5px;line-height:1.35;color:var(--text-base);">{{ cat.name }}</h3>
+        {% if cat.description %}
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">{{ cat.description }}</p>
+        {% endif %}
       </div>
-
-      <div class="skill-items-wrap">
-        {% for sk in cat.skills %}
-        <button
-          type="button"
-          class="skill-pill {% if loop.first %}active{% endif %}"
-          data-skill-desc="{{ sk.description or sk.name }}"
-        >{{ sk.name }}</button>
-        {% endfor %}
-      </div>
-
-      <div class="skill-detail-box" data-skill-output>
-        {% if cat.skills %}{{ cat.skills[0].description or cat.skills[0].name }}{% endif %}
-      </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les compétences →</span>
+    </button>
     {% endfor %}
   </div>
 
-  <!-- Boîte à outils -->
+  <!-- Boîte à outils (compacte sur une ligne défilante) -->
   {% if portfolio.toolkit %}
-  <div>
-    <p class="eyebrow" style="margin-bottom:12px;">BOÎTE À OUTILS TECHNIQUE</p>
-    <div class="toolkit-grid">
+  <div id="toolkitRow">
+    <p class="eyebrow" style="margin-bottom:10px;">BOÎTE À OUTILS TECHNIQUE</p>
+    <div class="spotify-shelf" id="toolkitShelf">
       {% for tk in portfolio.toolkit %}
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">{{ tk.short_code }}</div>
         <div>
           <div style="font-size:14px;font-weight:700;">{{ tk.name }}</div>

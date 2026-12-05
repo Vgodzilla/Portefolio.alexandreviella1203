@@ -549,7 +549,9 @@
   </div>
 
   <div class="spotify-shelf" id="mapsShelf">
-
+    
+    
+    
     <article
       class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="static"
@@ -576,7 +578,9 @@
         <span style="font-size:12px;color:var(--text-secondary);">Baie de Somme &amp; Côte Picarde · 2025–2026</span>
       </div>
     </article>
-
+    
+    
+    
     <article
       class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="static"
@@ -603,7 +607,9 @@
         <span style="font-size:12px;color:var(--text-secondary);">France métropolitaine et Corse · 2022</span>
       </div>
     </article>
-
+    
+    
+    
     <article
       class="spotify-media-card shelf-card shelf-card--wide map-card"
       data-map-kind="interactive"
@@ -651,7 +657,7 @@
     
     <article
       class="spotify-media-card shelf-card"
-
+      
       data-modal-type="video"
       data-modal-title="[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)"
       data-modal-badge="YouTube"
@@ -660,7 +666,7 @@
       data-modal-desc="Aucune vidéo n&#39;était présente dans le dossier importé. Ajoutez vos propres liens YouTube ou Vimeo directement depuis /admin -&gt; Audiovisuel (URL)."
       tabindex="0"
       role="button"
-
+      
     >
       <div class="spotify-media-thumb">
         <img src="static/demo/cover-documentaire.png" alt="[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)" loading="lazy" />
@@ -688,245 +694,170 @@
       <p class="eyebrow">06 · COMPÉTENCES</p>
       <h2 class="section-title">Compétences</h2>
     </div>
+    <div class="shelf-controls-row">
+      <select id="skillFilterSelect" class="pill-select" aria-label="Filtrer les compétences">
+        <option value="all">Toutes les catégories</option>
+        
+        <option value="cat-urbanisme">Urbanisme et aménagement</option>
+        
+        <option value="cat-sig">SIG et cartographie</option>
+        
+        <option value="cat-env">Environnement et risques</option>
+        
+        <option value="cat-recherche">Recherche et analyse</option>
+        
+        <option value="cat-audio">Création visuelle &amp; outils numériques</option>
+        
+        
+        <option value="toolkit">Boîte à outils technique</option>
+        
+      </select>
+      <button type="button" class="btn-circle-dark" data-shelf-prev="skillsShelf" aria-label="Catégories précédentes">←</button>
+      <button type="button" class="btn-circle-dark" data-shelf-next="skillsShelf" aria-label="Catégories suivantes">→</button>
+    </div>
   </div>
 
-  <div class="skills-grid">
+  <div class="spotify-shelf" id="skillsShelf">
     
-    <article class="skill-cat-card" data-skill-category>
-      <div class="skill-cat-head">
-        <div class="skill-cat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <button
+      type="button"
+      class="exp-shelf-card skill-shelf-card"
+      data-skill-cat-id="cat-urbanisme"
+      data-modal-type="skills"
+      data-modal-title="Urbanisme et aménagement"
+      data-modal-badge="COMPÉTENCES"
+      data-skill-desc="Planification stratégique urbaine, littorale et maritime."
+      data-skill-items='["Planification territoriale \u0026 maritime", "Am\u00e9nagement littoral", "Politiques publiques territoriales", "Diagnostic territorial", "Droit de l\u0027urbanisme \u0026 littoral"]'
+      data-skill-details='["SCoT, Directive 2014/89/UE, POEM et documents cadres", "Enjeux littoraux, recomposition et ancrage des r\u00e9serves naturelles", "Analyse r\u00e9glementaire compar\u00e9e (France, Gr\u00e8ce, Espagne, Italie)", "Donn\u00e9es territoriales, benchmark et perception des acteurs (DAT)", "Cadres juridiques environnementaux et protection c\u00f4ti\u00e8re"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <div class="skill-cat-icon" style="width:36px;height:36px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="tag-chip cyan">5 compétences</span>
         </div>
-        <div>
-          <h3 style="margin:0;font-size:16.5px;">Urbanisme et aménagement</h3>
-          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">Planification stratégique urbaine, littorale et maritime.</p>
-        </div>
-      </div>
-
-      <div class="skill-items-wrap">
+        <h3 style="margin:0;font-size:16.5px;line-height:1.35;color:var(--text-base);">Urbanisme et aménagement</h3>
         
-        <button
-          type="button"
-          class="skill-pill active"
-          data-skill-desc="SCoT, Directive 2014/89/UE, POEM et documents cadres"
-        >Planification territoriale &amp; maritime</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Enjeux littoraux, recomposition et ancrage des réserves naturelles"
-        >Aménagement littoral</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Analyse réglementaire comparée (France, Grèce, Espagne, Italie)"
-        >Politiques publiques territoriales</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Données territoriales, benchmark et perception des acteurs (DAT)"
-        >Diagnostic territorial</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Cadres juridiques environnementaux et protection côtière"
-        >Droit de l&#39;urbanisme &amp; littoral</button>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">Planification stratégique urbaine, littorale et maritime.</p>
         
       </div>
-
-      <div class="skill-detail-box" data-skill-output>
-        SCoT, Directive 2014/89/UE, POEM et documents cadres
-      </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les compétences →</span>
+    </button>
     
-    <article class="skill-cat-card" data-skill-category>
-      <div class="skill-cat-head">
-        <div class="skill-cat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <button
+      type="button"
+      class="exp-shelf-card skill-shelf-card"
+      data-skill-cat-id="cat-sig"
+      data-modal-type="skills"
+      data-modal-title="SIG et cartographie"
+      data-modal-badge="COMPÉTENCES"
+      data-skill-desc="Analyse spatiale et production cartographique sous QGIS."
+      data-skill-items='["QGIS (7/10)", "Cartographie th\u00e9matique", "Indicateurs spatiaux", "Gestion de donn\u00e9es g\u00e9ographiques"]'
+      data-skill-details='["Analyse isochrone, croisements de p\u00e9rim\u00e8tres SCoT et mise en page", "Conception de planches cartographiques lisibles et l\u00e9gend\u00e9es", "Indicateurs appliqu\u00e9s \u00e0 la planification spatiale maritime", "Structuration de couches territoriales et sources OpenStreetMap / IGN"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <div class="skill-cat-icon" style="width:36px;height:36px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="tag-chip cyan">4 compétences</span>
         </div>
-        <div>
-          <h3 style="margin:0;font-size:16.5px;">SIG et cartographie</h3>
-          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">Analyse spatiale et production cartographique sous QGIS.</p>
-        </div>
-      </div>
-
-      <div class="skill-items-wrap">
+        <h3 style="margin:0;font-size:16.5px;line-height:1.35;color:var(--text-base);">SIG et cartographie</h3>
         
-        <button
-          type="button"
-          class="skill-pill active"
-          data-skill-desc="Analyse isochrone, croisements de périmètres SCoT et mise en page"
-        >QGIS (7/10)</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Conception de planches cartographiques lisibles et légendées"
-        >Cartographie thématique</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Indicateurs appliqués à la planification spatiale maritime"
-        >Indicateurs spatiaux</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Structuration de couches territoriales et sources OpenStreetMap / IGN"
-        >Gestion de données géographiques</button>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">Analyse spatiale et production cartographique sous QGIS.</p>
         
       </div>
-
-      <div class="skill-detail-box" data-skill-output>
-        Analyse isochrone, croisements de périmètres SCoT et mise en page
-      </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les compétences →</span>
+    </button>
     
-    <article class="skill-cat-card" data-skill-category>
-      <div class="skill-cat-head">
-        <div class="skill-cat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <button
+      type="button"
+      class="exp-shelf-card skill-shelf-card"
+      data-skill-cat-id="cat-env"
+      data-modal-type="skills"
+      data-modal-title="Environnement et risques"
+      data-modal-badge="COMPÉTENCES"
+      data-skill-desc="Vulnérabilités naturelles, biodiversité littorale et gestion des risques."
+      data-skill-items='["Gestion des risques naturels", "Vuln\u00e9rabilit\u00e9 territoriale", "Gestion des espaces littoraux", "\u00c9conomie bleue \u0026 environnement"]'
+      data-skill-details='["\u00c9tudes de cas sur les cyclones (Isaias 2020) et s\u00e9ismes (Bam 2003)", "Analyse des dommages sur les r\u00e9seaux, l\u0027habitat et la sant\u00e9 publique", "R\u00e9serve Naturelle de la Baie de Somme, ZNIEFF, Natura 2000", "Compatibilit\u00e9 de l\u0027aquaculture et pr\u00e9servation du milieu marin"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <div class="skill-cat-icon" style="width:36px;height:36px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="tag-chip cyan">4 compétences</span>
         </div>
-        <div>
-          <h3 style="margin:0;font-size:16.5px;">Environnement et risques</h3>
-          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">Vulnérabilités naturelles, biodiversité littorale et gestion des risques.</p>
-        </div>
-      </div>
-
-      <div class="skill-items-wrap">
+        <h3 style="margin:0;font-size:16.5px;line-height:1.35;color:var(--text-base);">Environnement et risques</h3>
         
-        <button
-          type="button"
-          class="skill-pill active"
-          data-skill-desc="Études de cas sur les cyclones (Isaias 2020) et séismes (Bam 2003)"
-        >Gestion des risques naturels</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Analyse des dommages sur les réseaux, l&#39;habitat et la santé publique"
-        >Vulnérabilité territoriale</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Réserve Naturelle de la Baie de Somme, ZNIEFF, Natura 2000"
-        >Gestion des espaces littoraux</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Compatibilité de l&#39;aquaculture et préservation du milieu marin"
-        >Économie bleue &amp; environnement</button>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">Vulnérabilités naturelles, biodiversité littorale et gestion des risques.</p>
         
       </div>
-
-      <div class="skill-detail-box" data-skill-output>
-        Études de cas sur les cyclones (Isaias 2020) et séismes (Bam 2003)
-      </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les compétences →</span>
+    </button>
     
-    <article class="skill-cat-card" data-skill-category>
-      <div class="skill-cat-head">
-        <div class="skill-cat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <button
+      type="button"
+      class="exp-shelf-card skill-shelf-card"
+      data-skill-cat-id="cat-recherche"
+      data-modal-type="skills"
+      data-modal-title="Recherche et analyse"
+      data-modal-badge="COMPÉTENCES"
+      data-skill-desc="Méthodologie universitaire, synthèse critique et rédaction."
+      data-skill-items='["Recherche bibliographique", "Analyse documentaire", "Synth\u00e8se scientifique", "R\u00e9daction de m\u00e9moires \u0026 rapports"]'
+      data-skill-details='["Corpus scientifiques, rapports europ\u00e9ens et sources institutionnelles", "Comp\u00e9tences acquises en Licence d\u0027Histoire Art \u0026 Patrimoine (Mention Bien)", "Comparaisons internationales multi-scalaires", "M\u00e9moire M1 (69 p.) et Diagnostic d\u0027Ancrage Territorial (160 p.)"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <div class="skill-cat-icon" style="width:36px;height:36px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="tag-chip cyan">4 compétences</span>
         </div>
-        <div>
-          <h3 style="margin:0;font-size:16.5px;">Recherche et analyse</h3>
-          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">Méthodologie universitaire, synthèse critique et rédaction.</p>
-        </div>
-      </div>
-
-      <div class="skill-items-wrap">
+        <h3 style="margin:0;font-size:16.5px;line-height:1.35;color:var(--text-base);">Recherche et analyse</h3>
         
-        <button
-          type="button"
-          class="skill-pill active"
-          data-skill-desc="Corpus scientifiques, rapports européens et sources institutionnelles"
-        >Recherche bibliographique</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Compétences acquises en Licence d&#39;Histoire Art &amp; Patrimoine (Mention Bien)"
-        >Analyse documentaire</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Comparaisons internationales multi-scalaires"
-        >Synthèse scientifique</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Mémoire M1 (69 p.) et Diagnostic d&#39;Ancrage Territorial (160 p.)"
-        >Rédaction de mémoires &amp; rapports</button>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">Méthodologie universitaire, synthèse critique et rédaction.</p>
         
       </div>
-
-      <div class="skill-detail-box" data-skill-output>
-        Corpus scientifiques, rapports européens et sources institutionnelles
-      </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les compétences →</span>
+    </button>
     
-    <article class="skill-cat-card" data-skill-category>
-      <div class="skill-cat-head">
-        <div class="skill-cat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <button
+      type="button"
+      class="exp-shelf-card skill-shelf-card"
+      data-skill-cat-id="cat-audio"
+      data-modal-type="skills"
+      data-modal-title="Création visuelle &amp; outils numériques"
+      data-modal-badge="COMPÉTENCES"
+      data-skill-desc="Édition graphique, modélisation 3D et mise en page éditoriale."
+      data-skill-items='["Suite Adobe (8/10)", "Blender (6/10)", "Suite Google \u0026 bureautique (8/10)", "Langues : Anglais (8/10) \u00b7 Grec (4/10)"]'
+      data-skill-details='["Mise en page \u00e9ditoriale, retouche et infographie", "Mod\u00e9lisation 3D et repr\u00e9sentation spatiale", "R\u00e9daction collaborative, chiffrage et pr\u00e9sentation", "Mobilit\u00e9 acad\u00e9mique internationale et recherche en Gr\u00e8ce"]'
+    >
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+        <div class="exp-shelf-head">
+          <div class="skill-cat-icon" style="width:36px;height:36px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="tag-chip cyan">4 compétences</span>
         </div>
-        <div>
-          <h3 style="margin:0;font-size:16.5px;">Création visuelle &amp; outils numériques</h3>
-          <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-secondary);">Édition graphique, modélisation 3D et mise en page éditoriale.</p>
-        </div>
-      </div>
-
-      <div class="skill-items-wrap">
+        <h3 style="margin:0;font-size:16.5px;line-height:1.35;color:var(--text-base);">Création visuelle &amp; outils numériques</h3>
         
-        <button
-          type="button"
-          class="skill-pill active"
-          data-skill-desc="Mise en page éditoriale, retouche et infographie"
-        >Suite Adobe (8/10)</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Modélisation 3D et représentation spatiale"
-        >Blender (6/10)</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Rédaction collaborative, chiffrage et présentation"
-        >Suite Google &amp; bureautique (8/10)</button>
-        
-        <button
-          type="button"
-          class="skill-pill "
-          data-skill-desc="Mobilité académique internationale et recherche en Grèce"
-        >Langues : Anglais (8/10) · Grec (4/10)</button>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.45;">Édition graphique, modélisation 3D et mise en page éditoriale.</p>
         
       </div>
-
-      <div class="skill-detail-box" data-skill-output>
-        Mise en page éditoriale, retouche et infographie
-      </div>
-    </article>
+      <span style="font-size:12px;font-weight:700;color:var(--accent-cyan);">Voir les compétences →</span>
+    </button>
     
   </div>
 
-  <!-- Boîte à outils -->
+  <!-- Boîte à outils (compacte sur une ligne défilante) -->
   
-  <div>
-    <p class="eyebrow" style="margin-bottom:12px;">BOÎTE À OUTILS TECHNIQUE</p>
-    <div class="toolkit-grid">
+  <div id="toolkitRow">
+    <p class="eyebrow" style="margin-bottom:10px;">BOÎTE À OUTILS TECHNIQUE</p>
+    <div class="spotify-shelf" id="toolkitShelf">
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">QG</div>
         <div>
           <div style="font-size:14px;font-weight:700;">QGIS</div>
@@ -934,7 +865,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">AD</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Suite Adobe</div>
@@ -942,7 +873,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">BL</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Blender</div>
@@ -950,7 +881,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">GG</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Suite Google</div>
@@ -958,7 +889,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">WR</div>
         <div>
           <div style="font-size:14px;font-weight:700;">LibreOffice / LaTeX</div>
@@ -966,7 +897,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">LF</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Leaflet / WebSIG</div>
@@ -974,7 +905,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">EN</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Anglais</div>
@@ -982,7 +913,7 @@
         </div>
       </div>
       
-      <div class="toolkit-card">
+      <div class="toolkit-card toolkit-shelf-card">
         <div class="toolkit-code">EL</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Grec</div>

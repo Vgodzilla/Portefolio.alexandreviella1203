@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initShowcaseCarousel();
   initProjectFilters();
   initMapFilters();
+  initSkillFilters();
   initExperienceFilters();
   initShelfControls();
   initInteractiveSkills();
@@ -181,6 +182,29 @@ function initMapFilters() {
   });
 }
 
+function initSkillFilters() {
+  const select = document.getElementById("skillFilterSelect");
+  const shelf = document.getElementById("skillsShelf");
+  const cards = Array.from(document.querySelectorAll(".skill-shelf-card"));
+  const toolkitRow = document.getElementById("toolkitRow");
+  if (!select) return;
+
+  select.addEventListener("change", () => {
+    const val = select.value || "all";
+    if (val === "toolkit") {
+      if (shelf) shelf.style.display = "none";
+      if (toolkitRow) toolkitRow.style.display = "";
+      return;
+    }
+    if (shelf) shelf.style.display = "";
+    cards.forEach((c) => {
+      const show = val === "all" || c.dataset.skillCatId === val;
+      c.style.display = show ? "" : "none";
+    });
+    if (toolkitRow) toolkitRow.style.display = val === "all" ? "" : "none";
+  });
+}
+
 function initExperienceFilters() {
   const select = document.getElementById("expFilterSelect");
   const cards = Array.from(document.querySelectorAll(".exp-shelf-card"));
@@ -272,7 +296,7 @@ function initUniversalModal() {
     titleEl.textContent = title || "Aperçu";
     badgeEl.textContent = badge || "MÉDIA";
 
-    if (type !== "experience" && (external || src)) {
+    if (type !== "experience" && type !== "skills" && (external || src)) {
       extEl.href = external || src;
       extEl.style.display = "inline-flex";
     } else {
@@ -280,7 +304,40 @@ function initUniversalModal() {
     }
 
     bodyEl.innerHTML = "";
-    if (type === "experience") {
+    if (type === "skills") {
+      const catDesc = trigger.dataset.skillDesc || "";
+      let names = [];
+      let details = [];
+      try { names = JSON.parse(trigger.dataset.skillItems || "[]"); } catch (_) {}
+      try { details = JSON.parse(trigger.dataset.skillDetails || "[]"); } catch (_) {}
+
+      if (catDesc) {
+        const p = document.createElement("p");
+        p.style.cssText = "margin:0 0 6px;font-size:14.5px;color:var(--text-muted);line-height:1.55;";
+        p.textContent = catDesc;
+        bodyEl.appendChild(p);
+      }
+
+      const panel = document.createElement("div");
+      panel.className = "modal-meta-panel";
+      panel.style.gap = "12px";
+      names.forEach((name, idx) => {
+        const item = document.createElement("div");
+        item.style.cssText = "padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.06);";
+        const titleNode = document.createElement("div");
+        titleNode.style.cssText = "font-weight:700;font-size:14.5px;color:var(--accent-cyan);margin-bottom:3px;";
+        titleNode.textContent = name;
+        item.appendChild(titleNode);
+        if (details[idx]) {
+          const dNode = document.createElement("div");
+          dNode.style.cssText = "font-size:13.5px;color:var(--text-secondary);line-height:1.5;";
+          dNode.textContent = details[idx];
+          item.appendChild(dNode);
+        }
+        panel.appendChild(item);
+      });
+      bodyEl.appendChild(panel);
+    } else if (type === "experience") {
       const org = trigger.dataset.expOrg || "";
       const dates = trigger.dataset.expDates || "";
       const loc = trigger.dataset.expLocation || "";
