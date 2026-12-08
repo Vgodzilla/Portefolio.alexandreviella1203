@@ -1006,15 +1006,26 @@
   ],
   "videos": [
     {
-      "id": "vid-demo-placeholder",
-      "title": "[Exemple] Emplacement prêt pour vos futures vidéos (YouTube / Vimeo)",
-      "description": "Aucune vidéo n'était présente dans le dossier importé. Ajoutez vos propres liens YouTube ou Vimeo directement depuis /admin -> Audiovisuel (URL).",
-      "video_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "thumbnail_url": "/static/demo/cover-documentaire.png",
-      "date": "À personnaliser",
-      "category": "Présentations de projets",
+      "id": "vid-parc-accueil",
+      "title": "Rencontre avec la Chargée de l’Accueil et de l’Administration du Domaine du Parc National",
+      "description": "Dans le cadre de mon documentaire prévu pour 2023, j’ai eu l’opportunité d’interviewer la Chargée de l’accueil et de l’administration du domaine du parc national le temps d’une matinée. À travers son regard et son expérience, elle m’a partagé la réalité de son métier : entre préservation de l’environnement et sensibilisation du public.",
+      "video_url": "https://youtu.be/4BAyZlRVwdg?si=eFvZRxwFzPbA4wOJ",
+      "thumbnail_url": "",
+      "date": "2023",
+      "category": "Vidéos documentaires",
       "order": 1,
-      "is_demo": true
+      "is_demo": false
+    },
+    {
+      "id": "vid-garde-parc-cauterets",
+      "title": "Rencontre sur le terrain : immersion dans le quotidien d’une garde parc à Cauterets (2022)",
+      "description": "J’ai eu l’opportunité de passer une matinée aux côtés d’une garde parc afin qu’elle me montre plus en détail son métier. Entre surveillance de la faune et de la flore, entretien des sentiers et sensibilisation des visiteurs, j’ai pu découvrir l’étendue de ses missions et l’importance de son travail pour la préservation de l’environnement. Cette immersion m’a permis de mieux comprendre les enjeux de la protection des espaces naturels et le rôle essentiel des gardes parcs sur le terrain.",
+      "video_url": "https://youtu.be/HyD3RvqMrQE?si=jvYpmqYO6jkoffoK",
+      "thumbnail_url": "",
+      "date": "2022",
+      "category": "Reportages de terrain",
+      "order": 2,
+      "is_demo": false
     }
   ],
   "experiences": [
