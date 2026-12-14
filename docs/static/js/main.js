@@ -415,6 +415,12 @@ function initUniversalModal() {
       hint.style.cssText = "font-size:12px;color:var(--text-secondary);";
       hint.textContent = "Si votre navigateur bloque l'aperçu PDF intégré, utilisez le bouton « Ouvrir l'onglet » ci-dessus.";
       bodyEl.appendChild(hint);
+      appendMetaPanel([
+        ["", desc],
+        ["Territoire", territory],
+        ["Méthodologie", method],
+        ["Sources", sources],
+      ]);
     } else if (type === "video") {
       const wrap = document.createElement("div");
       wrap.className = "modal-video-wrap";

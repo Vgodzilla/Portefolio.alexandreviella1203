@@ -43,7 +43,7 @@
     },
     {
       "id": "kf-cartes",
-      "value": "07",
+      "value": "08",
       "label": "Cartes & planches SIG",
       "detail": "Baie de Somme, aléas en France, Grèce, Venezuela & phénomènes",
       "is_demo": false
@@ -775,6 +775,23 @@
       "is_demo": false
     },
     {
+      "id": "map-baric-toulouse-pdf",
+      "title": "Explosion de Barič (Belgrade) & transposition des rayons sur Toulouse (AZF 2001)",
+      "description": "Planche cartographique en 2 pages présentant les repères de distance autour du site Prva Iskra à Barič près de Belgrade (12 décembre 2026 : 14 morts, 1 727 blessés, ~6 000 évacués ; rayons 0,3 à 20 km) puis leur transposition schématique à Toulouse en regard des repères AZF 2001 (31 morts, 26 000 logements endommagés à moins de 3 km).",
+      "map_kind": "static",
+      "format_label": "PDF · 2 pages",
+      "analysis_type": "Cartographie des risques",
+      "territory": "Barič / Belgrade (Serbie) & Toulouse (France)",
+      "methodology": "Tampons concentriques schématiques (0,3 · 0,75 · 2 · 5 · 10 · 20 km) sous QGIS comparés aux repères AZF (1, 2, 4, 7 km) sur fond OpenStreetMap.",
+      "data_sources": "BARPI / ARIA (fiche 21329) · France 24 / AFP (14 déc. 2026) · Projet QGIS · OpenStreetMap (ODbL / CC BY-SA)",
+      "preview_image": "/static/uploads/portfolio_import/carte-baric-toulouse-thumb.jpg",
+      "asset_url": "/static/uploads/portfolio_import/carte-baric-toulouse-azf-2026.pdf",
+      "external_url": "",
+      "year": "2026",
+      "order": 2,
+      "is_demo": false
+    },
+    {
       "id": "map-inondations-france",
       "title": "Principales zones touchées par les inondations en France (2023–2026)",
       "description": "Synthèse cartographique des épisodes d'inondation recensés en France entre janvier 2023 et mai 2026 (niveaux d'impact de faiblement à très fortement touché) avec chronologie des crues majeures (Hauts-de-France, Normandie, Vallée du Rhône, Arc méditerranéen, Corse, Sud-Ouest).",
@@ -788,7 +805,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-inondations-france-2023-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 2,
+      "order": 3,
       "is_demo": false
     },
     {
@@ -805,7 +822,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-catastrophes-france-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 3,
+      "order": 4,
       "is_demo": false
     },
     {
@@ -822,7 +839,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-incendie-gironde-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 4,
+      "order": 5,
       "is_demo": false
     },
     {
@@ -839,7 +856,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-incendies-grece-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 5,
+      "order": 6,
       "is_demo": false
     },
     {
@@ -856,7 +873,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-seisme-venezuela-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 6,
+      "order": 7,
       "is_demo": false
     },
     {
@@ -873,7 +890,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-eclipse-perseides-2025.jpg",
       "external_url": "",
       "year": "2025",
-      "order": 7,
+      "order": 8,
       "is_demo": false
     }
   ],
