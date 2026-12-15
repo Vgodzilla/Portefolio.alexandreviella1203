@@ -36,14 +36,14 @@
   "key_figures": [
     {
       "id": "kf-projets",
-      "value": "8",
+      "value": "07",
       "label": "Projets & études",
       "detail": "Mémoire , DAT, étude de risque et études de cas",
       "is_demo": false
     },
     {
       "id": "kf-cartes",
-      "value": "08",
+      "value": "09",
       "label": "Cartes & planches SIG",
       "detail": "Baie de Somme, aléas en France, Grèce, Venezuela & phénomènes",
       "is_demo": false
@@ -311,6 +311,63 @@
   ],
   "projects": [
     {
+      "id": "prj-theraphosa-atlas",
+      "slug": "premiere-carte-mygales-theraphosa",
+      "title": "Première carte sur les mygales de types Theraphosa",
+      "subtitle": "Atlas Mondial Interactif des Mygales — Plateforme WebSIG dédiée au genre Theraphosa",
+      "project_nature": "Atlas cartographique interactif (WebSIG)",
+      "category": "Cartographie / SIG",
+      "categories": [
+        "Cartographie / SIG",
+        "Environnement",
+        "Recherche scientifique"
+      ],
+      "period": "2026",
+      "territory": "Amérique du Sud (Bassin amazonien, Plateau des Guyanes) — Atlas mondial interactif",
+      "scale": "Continentale et mondiale (WebSIG interactif)",
+      "cover_image": "/static/uploads/portfolio_import/cover-theraphosa-atlas.png",
+      "summary": "Première carte interactive dédiée exclusivement aux mygales du genre Theraphosa : un atlas mondial interactif permettant d'explorer la répartition géographique et les espèces de ce genre directement en ligne.",
+      "keywords": [
+        "Theraphosa",
+        "Atlas interactif",
+        "WebSIG",
+        "Biodiversité",
+        "Cartographie"
+      ],
+      "featured": true,
+      "order": 1,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-th-ctx",
+          "type": "context",
+          "title": "Présentation du projet",
+          "enabled": true,
+          "content": "Réalisation et mise en ligne d'un atlas mondial interactif consacré aux mygales de type Theraphosa, constituant une première carte interactive centrée sur ce genre.",
+          "items": []
+        },
+        {
+          "id": "b-th-mth",
+          "type": "methodology",
+          "title": "Approche cartographique & WebSIG",
+          "enabled": true,
+          "content": "Structuration des données spatiales de répartition et déploiement d'une interface cartographique interactive accessible directement sur le web.",
+          "items": []
+        }
+      ],
+      "maps": [],
+      "photos": [],
+      "documents": [],
+      "external_links": [
+        {
+          "label": "Ouvrir l'Atlas Mondial Interactif des Mygales",
+          "url": "https://cartes-des-mygales.onrender.com/"
+        }
+      ],
+      "linked_video_urls": [],
+      "interactive_map_url": "https://cartes-des-mygales.onrender.com/"
+    },
+    {
       "id": "prj-memoire-psm",
       "slug": "indicateurs-spatiaux-planification-maritime-france-grece",
       "title": "Évaluation des enjeux de planification spatiale maritime (France & Grèce)",
@@ -330,7 +387,7 @@
       "summary": "Mémoire de Master 1 (69 pages) réalisé dans le cadre du stage de recherche à l'Université de Thessalie (Volos, Grèce), comparant les dispositifs de gestion maritime et les indicateurs environnementaux entre la France et la Grèce.",
       "keywords": [],
       "featured": true,
-      "order": 1,
+      "order": 2,
       "is_demo": false,
       "blocks": [
         {
@@ -405,7 +462,7 @@
       "summary": "Diagnostic d'Ancrage Territorial (160 pages) mené en Master 1 sous la direction de Mme Mao et M. Wattez, couplé à l'analyse cartographique sous QGIS de l'aire d'étude, du SCoT et des isochrones d'accessibilité.",
       "keywords": [],
       "featured": true,
-      "order": 2,
+      "order": 3,
       "is_demo": false,
       "blocks": [
         {
@@ -472,7 +529,7 @@
       "summary": "Dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone Isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous QGIS.",
       "keywords": [],
       "featured": true,
-      "order": 3,
+      "order": 4,
       "is_demo": false,
       "blocks": [
         {
@@ -533,7 +590,7 @@
       "summary": "Dossier d'étude de 14 pages analysant l'impact d'un séisme majeur sur les réseaux essentiels, l'habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme.",
       "keywords": [],
       "featured": false,
-      "order": 4,
+      "order": 5,
       "is_demo": false,
       "blocks": [
         {
@@ -587,7 +644,7 @@
       "summary": "Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l'arbitrage spatial des usages aquacoles fait et non publié dans mon projet de mémoire final",
       "keywords": [],
       "featured": false,
-      "order": 5,
+      "order": 6,
       "is_demo": false,
       "blocks": [
         {
@@ -652,7 +709,7 @@
         "Gestion durable"
       ],
       "featured": true,
-      "order": 6,
+      "order": 7,
       "is_demo": false,
       "blocks": [
         {
@@ -758,6 +815,23 @@
   ],
   "gis_maps": [
     {
+      "id": "map-theraphosa-interactive",
+      "title": "Première carte sur les mygales de types Theraphosa",
+      "description": "Atlas Mondial Interactif des Mygales concentré uniquement sur les mygales de type Theraphosa, déployé sous forme de carte web interactive.",
+      "map_kind": "interactive",
+      "format_label": "WebSIG · Interactif",
+      "analysis_type": "Cartographie thématique",
+      "territory": "Atlas mondial (Amérique du Sud / Bassin amazonien & Guyanes)",
+      "methodology": "Carte web interactive dédiée à l'exploration spatiale des mygales du genre Theraphosa.",
+      "data_sources": "Atlas Mondial Interactif des Mygales (cartes-des-mygales.onrender.com)",
+      "preview_image": "/static/uploads/portfolio_import/cover-theraphosa-atlas.png",
+      "asset_url": "https://cartes-des-mygales.onrender.com/",
+      "external_url": "https://cartes-des-mygales.onrender.com/",
+      "year": "2026",
+      "order": 1,
+      "is_demo": false
+    },
+    {
       "id": "map-baie-somme-perimetre",
       "title": "Aire d'étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme",
       "description": "Carte produite dans le cadre du Diagnostic d'Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme, croisant l'aire d'étude communale, le périmètre du SCoT et les temps d'accès routiers.",
@@ -771,7 +845,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
       "external_url": "",
       "year": "2025–2026",
-      "order": 1,
+      "order": 2,
       "is_demo": false
     },
     {
@@ -788,7 +862,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-baric-toulouse-azf-2026.pdf",
       "external_url": "",
       "year": "2026",
-      "order": 2,
+      "order": 3,
       "is_demo": false
     },
     {
@@ -805,7 +879,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-inondations-france-2023-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 3,
+      "order": 4,
       "is_demo": false
     },
     {
@@ -822,7 +896,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-catastrophes-france-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 4,
+      "order": 5,
       "is_demo": false
     },
     {
@@ -839,7 +913,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-incendie-gironde-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 5,
+      "order": 6,
       "is_demo": false
     },
     {
@@ -856,7 +930,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-incendies-grece-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 6,
+      "order": 7,
       "is_demo": false
     },
     {
@@ -873,7 +947,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-seisme-venezuela-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 7,
+      "order": 8,
       "is_demo": false
     },
     {
@@ -890,7 +964,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-eclipse-perseides-2025.jpg",
       "external_url": "",
       "year": "2025",
-      "order": 8,
+      "order": 9,
       "is_demo": false
     }
   ],
