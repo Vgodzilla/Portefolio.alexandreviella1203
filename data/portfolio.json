@@ -36,14 +36,14 @@
   "key_figures": [
     {
       "id": "kf-projets",
-      "value": "07",
+      "value": "08",
       "label": "Projets & études",
       "detail": "Mémoire , DAT, étude de risque et études de cas",
       "is_demo": false
     },
     {
       "id": "kf-cartes",
-      "value": "09",
+      "value": "10",
       "label": "Cartes & planches SIG",
       "detail": "Baie de Somme, aléas en France, Grèce, Venezuela & phénomènes",
       "is_demo": false
@@ -368,6 +368,80 @@
       "interactive_map_url": "https://cartes-des-mygales.onrender.com/"
     },
     {
+      "id": "prj-feux-foret-france-2026",
+      "slug": "feux-de-foret-france-2026-risques-couts-reconstruction",
+      "title": "Feux de forêt en France en 2026 : l'année qui déplace les limites du risque",
+      "subtitle": "Dossier d'analyse territoriale, bilan cartographique SIG, coûts assurantiels et reconstruction",
+      "project_nature": "Dossier d'étude & cartographie des risques",
+      "category": "Environnement",
+      "categories": [
+        "Environnement",
+        "Cartographie / SIG",
+        "Urbanisme",
+        "Recherche scientifique"
+      ],
+      "period": "2026 (État des sources : 26 décembre 2026)",
+      "territory": "France métropolitaine & Corse (Gironde / Saumos, Landes, Var, Drôme, Fontainebleau...)",
+      "scale": "Nationale, départementale et locale (interface habitat–forêt)",
+      "cover_image": "/static/uploads/portfolio_import/carte-feux-foret-france-2026.jpg",
+      "summary": "Dossier de 9 pages et planche cartographique SIG analysant la saison 2026 des feux de forêt en France (100 700 ha parcourus dont 78 400 ha de forêt, 563 M€ de dommages assurés) : facteurs climatiques et humains, débroussaillement et enjeux d'urbanisme pour la reconstruction.",
+      "keywords": [
+        "Feux de forêt",
+        "France 2026",
+        "Saumos",
+        "Risques naturels",
+        "Débroussaillement",
+        "SIG"
+      ],
+      "featured": true,
+      "order": 2,
+      "is_demo": false,
+      "blocks": [
+        {
+          "id": "b-ff-ctx",
+          "type": "context",
+          "title": "1. L'essentiel d'une année hors norme",
+          "enabled": true,
+          "content": "En 2026, plus de 100 700 hectares de végétation ont brûlé en France (dont 78 400 ha de forêt, environ 3,36 fois la surface de 2025 et +40 % par rapport à 2022). Plus de 24 500 départs de feu ont été recensés (97 % contenus avant 10 ha), mais 9 grands feux de plus de 1 000 ha concentrent environ 59 % des surfaces brûlées, dominés par l'incendie de Saumos / Le Porge en Gironde (37 296 ha selon l'ONF, soit 37 % du total national).",
+          "items": []
+        },
+        {
+          "id": "b-ff-prb",
+          "type": "problem",
+          "title": "2. Facteurs de propagation & vulnérabilités",
+          "enabled": true,
+          "content": "Trois facteurs se sont cumulés : un été record (24,0 °C en moyenne, pluie à −40 %, sols très secs), des épisodes venteux accélérant la propagation et la présence humaine au contact des massifs (9 feux sur 10 d'origine humaine). Plus de 1 100 constructions ont été très touchées ; selon l'ONF, 90 % des maisons détruites se situaient sur des terrains non ou mal débroussaillés (seules 30 % des obligations de débroussaillement sur 50 m seraient respectées dans les Landes de Gascogne).",
+          "items": []
+        },
+        {
+          "id": "b-ff-res",
+          "type": "results",
+          "title": "3. Coûts, assurance & enjeux d'urbanisme pour la reconstruction",
+          "enabled": true,
+          "content": "Les dommages assurés atteignent 563 M€ au 16 octobre pour la Gironde, les Landes et le Var seuls (environ sept fois les 80 M€ de l'été 2022 à l'échelle nationale), avec ~30 000 personnes évacuées et 30 M€ de pertes d'activité dès août pour plus de 1 800 entreprises. Sur le plan de l'urbanisme et du relogement (notamment au Porge), être indemnisé ne garantit pas le droit de reconstruire à l'identique lorsque le risque impose des restrictions, soulignant l'urgence d'articuler habitat, fréquentation estivale littorale et règles de prévention.",
+          "items": []
+        }
+      ],
+      "maps": [
+        {
+          "url": "/static/uploads/portfolio_import/carte-feux-foret-france-2026.jpg",
+          "caption": "Feux de forêt en France en 2026 — Surfaces brûlées par département et focus Saumos / Le Porge (37 191 ha)"
+        }
+      ],
+      "photos": [],
+      "documents": [
+        {
+          "title": "Feux de forêt en France — Dossier 2026 (9 pages, PDF)",
+          "url": "/static/uploads/portfolio_import/dossier-feux-foret-france-2026.pdf",
+          "file_type": "PDF",
+          "size_label": "9 pages"
+        }
+      ],
+      "external_links": [],
+      "linked_video_urls": [],
+      "interactive_map_url": ""
+    },
+    {
       "id": "prj-memoire-psm",
       "slug": "indicateurs-spatiaux-planification-maritime-france-grece",
       "title": "Évaluation des enjeux de planification spatiale maritime (France & Grèce)",
@@ -387,7 +461,7 @@
       "summary": "Mémoire de Master 1 (69 pages) réalisé dans le cadre du stage de recherche à l'Université de Thessalie (Volos, Grèce), comparant les dispositifs de gestion maritime et les indicateurs environnementaux entre la France et la Grèce.",
       "keywords": [],
       "featured": true,
-      "order": 2,
+      "order": 3,
       "is_demo": false,
       "blocks": [
         {
@@ -462,7 +536,7 @@
       "summary": "Diagnostic d'Ancrage Territorial (160 pages) mené en Master 1 sous la direction de Mme Mao et M. Wattez, couplé à l'analyse cartographique sous QGIS de l'aire d'étude, du SCoT et des isochrones d'accessibilité.",
       "keywords": [],
       "featured": true,
-      "order": 3,
+      "order": 4,
       "is_demo": false,
       "blocks": [
         {
@@ -529,7 +603,7 @@
       "summary": "Dossier de recherche de 16 pages analysant les conséquences multi-aléas du cyclone Isaias (submersions côtières, crues, coupures de réseaux) et les propositions méthodologiques sous QGIS.",
       "keywords": [],
       "featured": true,
-      "order": 4,
+      "order": 5,
       "is_demo": false,
       "blocks": [
         {
@@ -590,7 +664,7 @@
       "summary": "Dossier d'étude de 14 pages analysant l'impact d'un séisme majeur sur les réseaux essentiels, l'habitat, la désorganisation urbaine et les vulnérabilités sanitaires à court et long terme.",
       "keywords": [],
       "featured": false,
-      "order": 5,
+      "order": 6,
       "is_demo": false,
       "blocks": [
         {
@@ -644,7 +718,7 @@
       "summary": "Ensemble de trois études comparatives analysant la transposition de la Directive 2014/89/UE (POEM espagnols, décret italien 201/2016) et l'arbitrage spatial des usages aquacoles fait et non publié dans mon projet de mémoire final",
       "keywords": [],
       "featured": false,
-      "order": 6,
+      "order": 7,
       "is_demo": false,
       "blocks": [
         {
@@ -709,7 +783,7 @@
         "Gestion durable"
       ],
       "featured": true,
-      "order": 7,
+      "order": 8,
       "is_demo": false,
       "blocks": [
         {
@@ -832,6 +906,23 @@
       "is_demo": false
     },
     {
+      "id": "map-feux-foret-france-2026",
+      "title": "Feux de forêt en France en 2026 — Surfaces brûlées et grands foyers",
+      "description": "Cartographie nationale des surfaces brûlées par département et des grands foyers (> 800 ha) en 2026 (Copernicus EFFIS mai–déc. 2026 : 74 078 ha dont 43 100 ha de forêt ; bilan annuel ONF > 100 700 ha), avec zoom satellite sur l'incendie de Saumos / Le Porge (37 191 ha).",
+      "map_kind": "static",
+      "format_label": "JPG HD",
+      "analysis_type": "Cartographie des risques",
+      "territory": "France métropolitaine & Corse (focus Gironde — Saumos / Le Porge)",
+      "methodology": "Agrégation départementale par classes de surfaces brûlées, cercles proportionnels EFFIS et focus Esri World Imagery (RGF93 / Lambert-93, EPSG:2154).",
+      "data_sources": "Copernicus EFFIS · VigieFeux (1er mai–17 déc. 2026) · ONF · IGN / Admin Express · Esri World Imagery",
+      "preview_image": "/static/uploads/portfolio_import/carte-feux-foret-france-2026.jpg",
+      "asset_url": "/static/uploads/portfolio_import/carte-feux-foret-france-2026.jpg",
+      "external_url": "",
+      "year": "2026",
+      "order": 2,
+      "is_demo": false
+    },
+    {
       "id": "map-baie-somme-perimetre",
       "title": "Aire d'étude, SCoT et isochrones (20 / 30 / 40 min) — Baie de Somme",
       "description": "Carte produite dans le cadre du Diagnostic d'Ancrage Territorial (DAT) de la Réserve Naturelle de la Baie de Somme, croisant l'aire d'étude communale, le périmètre du SCoT et les temps d'accès routiers.",
@@ -845,7 +936,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-perimetre-v1.png",
       "external_url": "",
       "year": "2025–2026",
-      "order": 2,
+      "order": 3,
       "is_demo": false
     },
     {
@@ -862,7 +953,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-baric-toulouse-azf-2026.pdf",
       "external_url": "",
       "year": "2026",
-      "order": 3,
+      "order": 4,
       "is_demo": false
     },
     {
@@ -879,7 +970,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-inondations-france-2023-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 4,
+      "order": 5,
       "is_demo": false
     },
     {
@@ -896,7 +987,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-catastrophes-france-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 5,
+      "order": 6,
       "is_demo": false
     },
     {
@@ -913,7 +1004,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-incendie-gironde-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 6,
+      "order": 7,
       "is_demo": false
     },
     {
@@ -930,7 +1021,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-incendies-grece-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 7,
+      "order": 8,
       "is_demo": false
     },
     {
@@ -947,7 +1038,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-seisme-venezuela-2026.jpg",
       "external_url": "",
       "year": "2026",
-      "order": 8,
+      "order": 9,
       "is_demo": false
     },
     {
@@ -964,7 +1055,7 @@
       "asset_url": "/static/uploads/portfolio_import/carte-eclipse-perseides-2025.jpg",
       "external_url": "",
       "year": "2025",
-      "order": 9,
+      "order": 10,
       "is_demo": false
     }
   ],
